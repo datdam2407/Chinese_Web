@@ -87,15 +87,15 @@ export function VoicePickerControl() {
         aria-haspopup="dialog"
         aria-controls="voice-picker-popover"
         title="Chọn giọng đọc & tốc độ phát âm tiếng Trung"
-        className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+        className={`p-2 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
           open
             ? 'bg-emerald-50 text-emerald-900 border-emerald-300'
             : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-200'
         }`}
       >
-        <Volume2 className="w-4 h-4 text-emerald-800" aria-hidden="true" />
-        <span className="hidden sm:inline">{activeOption.shortLabel}</span>
-        <span className="font-mono tabular-nums text-[11px] px-1.5 py-0.5 rounded bg-white border border-slate-200 text-amber-700">
+        <Volume2 className="w-4 h-4 text-emerald-800 shrink-0" aria-hidden="true" />
+        <span className="hidden 2xl:inline">{activeOption.shortLabel}</span>
+        <span className="hidden sm:inline font-mono tabular-nums text-[11px] px-1.5 py-0.5 rounded bg-white border border-slate-200 text-amber-700">
           {speed}x
         </span>
       </button>
@@ -105,7 +105,7 @@ export function VoicePickerControl() {
           id="voice-picker-popover"
           role="dialog"
           aria-label="Cài đặt giọng đọc tiếng Trung"
-          className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200 shadow-xl p-4 space-y-4 z-50"
+          className="fixed inset-x-3 top-[4.5rem] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl border border-slate-200 shadow-2xl shadow-slate-900/10 p-4 space-y-4 z-50"
         >
           <div className="flex items-start justify-between gap-2">
             <div>

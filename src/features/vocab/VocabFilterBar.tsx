@@ -112,19 +112,19 @@ export function VocabFilterBar({
 
       {/* Topic Filter Bar */}
       {availableTopics.length > 0 && (
-        <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center gap-2.5">
+        <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center gap-2.5 min-w-0">
           <label
             htmlFor="vocab-topic-select"
             className="text-xs font-semibold text-slate-600 whitespace-nowrap shrink-0"
           >
             Lọc theo chủ đề:
           </label>
-          <div className="flex-1 flex flex-wrap items-center gap-1.5">
+          <div className="flex-1 min-w-0 flex flex-wrap items-center gap-2">
             <select
               id="vocab-topic-select"
               value={topicFilter}
               onChange={(e) => onChangeTopic(e.target.value)}
-              className="w-full sm:w-auto min-w-[260px] px-3 py-2 text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"
+              className="w-full sm:w-auto sm:min-w-[260px] max-w-full px-3 py-2 text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"
             >
               <option value="ALL">
                 Tất cả chủ đề ({fmt(totalLevelCount)} từ)
@@ -150,17 +150,17 @@ export function VocabFilterBar({
       )}
 
       {/* Sub-filters: Batch selector + Mastery status */}
-      <div className="pt-3 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div className="pt-3 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3 min-w-0">
         {batchCount > 1 ? (
           useCompactPagination ? (
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
               <label
                 htmlFor="vocab-batch-select"
                 className="text-xs font-semibold text-slate-500 whitespace-nowrap"
               >
                 Nhóm học ({batchCount} nhóm):
               </label>
-              <div className="inline-flex items-center gap-1.5">
+              <div className="inline-flex items-center gap-1.5 min-w-0 max-w-full">
                 <button
                   type="button"
                   disabled={currentNumericBatch <= 0}
@@ -168,7 +168,7 @@ export function VocabFilterBar({
                     onChangeBatch(Math.max(0, currentNumericBatch - 1))
                   }
                   aria-label="Nhóm học trước"
-                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
                 >
                   <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -177,7 +177,7 @@ export function VocabFilterBar({
                   id="vocab-batch-select"
                   value={currentNumericBatch}
                   onChange={(e) => onChangeBatch(Number(e.target.value))}
-                  className="px-3 py-1.5 text-xs font-semibold tabular-nums bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"
+                  className="min-w-0 max-w-full px-2.5 sm:px-3 py-1.5 text-xs font-semibold tabular-nums bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"
                 >
                   {Array.from({ length: batchCount }, (_, idx) => {
                     const start = idx * BATCH_SIZE + 1;

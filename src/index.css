@@ -10,8 +10,18 @@
 }
 
 @layer base {
+  html {
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
     font-family: var(--font-sans);
+    background-color: #f7f9f8;
+    color: #0f172a;
+    overflow-x: clip;
   }
 
   .chinese-text {

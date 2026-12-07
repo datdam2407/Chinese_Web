@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import {
+  extractShortGloss,
+  getHanziiWordUrl,
+  resolveVocabExample,
+} from '../features/vocab/vocabExampleHelper';
 import { resolveSceneInfo } from '../features/vocab/vocabSceneMatcher';
 import type { VocabItem } from '../types/learning';
 
@@ -91,5 +96,44 @@ describe('Vietnamese-meaning flashcard illustration matcher', () => {
     expect(
       resolveSceneInfo(makeVocab({ hanzi: '医院', meaning: 'bệnh viện' }))
     ).toMatchObject({ category: 'health' });
+  });
+});
+
+describe('contextual bilingual example helper', () => {
+  it('preserves curated examples untouched when present', () => {
+    const curated = resolveVocabExample(
+      makeVocab({
+        hanzi: '理想',
+        pinyin: 'lǐxiǎng',
+        exCn: '你的理想是什么？',
+        exPy: 'Nǐ de lǐxiǎng shì shénme?',
+        exVi: 'Ước mơ của bạn là gì?',
+      })
+    );
+    expect(curated.isGenerated).toBe(false);
+    expect(curated.exCn).toBe('你的理想是什么？');
+  });
+
+  it('generates natural bilingual Chinese+Pinyin+Vietnamese examples when exCn is empty', () => {
+    const generated = resolveVocabExample(
+      makeVocab({
+        id: 'hsk4-456',
+        level: 'HSK 4',
+        hanzi: '礼貌',
+        pinyin: 'lǐmào',
+        pos: 'Danh từ / Tính từ',
+        meaning: '(Danh từ) Lễ phép, phép lịch sự; (Tính từ) Lịch sự, lễ phép',
+      })
+    );
+    expect(generated.isGenerated).toBe(true);
+    expect(generated.exCn).toContain('礼貌');
+    expect(generated.exPy).toContain('lǐmào');
+    expect(generated.exVi.length).toBeGreaterThan(10);
+    expect(extractShortGloss('(Danh từ) Lễ phép, phép lịch sự; (Tính từ) Lịch sự')).toBe(
+      'lễ phép, phép lịch sự'
+    );
+    expect(getHanziiWordUrl('礼貌')).toBe(
+      'https://hanzii.net/search/word/%E7%A4%BC%E8%B2%8C?hl=vi'
+    );
   });
 });

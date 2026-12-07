@@ -6,10 +6,6 @@ import { GRAMMAR_DATA, GRAMMAR_QUIZZES } from '../data/grammarData';
 import { KANGXI_RADICALS_214 } from '../data/radicals214Data';
 import { READING_PASSAGES } from '../data/selfStudyData';
 import { TEXTBOOKS_DATA } from '../data/textbooksData';
-import {
-  HSK20_REFERENCE_PDFS,
-  HSK30_OFFICIAL_PDFS,
-} from '../data/hskPdfResourcesData';
 import { HSK_LEVEL_ORDER, loadVocabByLevel } from '../data/vocabLoader';
 import {
   HSK30_TIER_SUMMARY,
@@ -47,9 +43,6 @@ describe('learning data integrity', () => {
         expect(item.meaning, `Replacement char on ${item.id}`).not.toContain('\ufffd');
       }
     }
-
-    expect(HSK30_OFFICIAL_PDFS.length).toBe(9);
-    expect(HSK20_REFERENCE_PDFS.length).toBe(7);
   });
 
   it('contains all 214 Kangxi radicals with unique STT 1..214 and accurate pinyin for #7', () => {

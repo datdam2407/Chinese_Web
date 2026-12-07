@@ -131,7 +131,7 @@ function AppShell() {
   return (
     <div
       data-pinyin={pinyinVisible ? 'visible' : 'hidden'}
-      className="min-h-screen flex flex-col bg-slate-50 text-slate-900"
+      className="min-h-screen flex flex-col bg-[#f7f9f8] text-slate-900"
     >
       <a
         href="#main-content"

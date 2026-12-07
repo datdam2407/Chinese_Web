@@ -64,7 +64,7 @@ export function HomeSection({
   return (
     <div className="space-y-14 pb-16">
       {/* Hero Banner */}
-      <div className="bg-white border-b border-slate-200 pt-10 pb-12 md:pt-14 md:pb-16">
+      <div className="relative overflow-hidden bg-gradient-to-b from-emerald-50/60 via-white to-white border-b border-slate-200/90 pt-10 pb-12 md:pt-14 md:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             {/* Left Copy */}
@@ -80,7 +80,7 @@ export function HomeSection({
 
               <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
                 Trang web là bộ công cụ tra cứu và thực hành độc lập gồm 11 chuyên mục:
-                từ Giáo trình tham khảo, Phát âm – Thanh điệu, 214 Bộ thủ, Từ vựng Flashcard,
+                từ Giáo trình tham khảo, Phát âm – Thanh điệu, 214 Bộ thủ, Từ vựng Flashcard HSK 3.0,
                 Ngữ pháp, 11 chủ đề Giao tiếp đến Kho đề thi HSK 1–6 và Cẩm nang văn hóa.
               </p>
 
@@ -88,7 +88,7 @@ export function HomeSection({
                 <RouteLink
                   route={{ tab: 'de-thi-hsk', examLevel: 'ALL' }}
                   onNavigate={onNavigate}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm sm:text-base shadow-sm shadow-emerald-900/15 transition-all hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
                 >
                   <FolderDown className="w-5 h-5" aria-hidden="true" />
                   <span>Vào kho đề thi HSK</span>
@@ -96,7 +96,7 @@ export function HomeSection({
                 <RouteLink
                   route={{ tab: 'tu-vung', vocabLevel: 'HSK 1' }}
                   onNavigate={onNavigate}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 font-semibold text-sm sm:text-base transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-emerald-50/70 text-slate-800 border border-slate-200/90 hover:border-emerald-300 font-semibold text-sm sm:text-base shadow-xs transition-all hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
                 >
                   <Layers className="w-5 h-5 text-amber-700" aria-hidden="true" />
                   <span>Học từ vựng Flashcard</span>
@@ -106,7 +106,7 @@ export function HomeSection({
 
             {/* Right Quick Tools Card */}
             <div className="lg:col-span-5 flex">
-              <div className="w-full bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200 flex flex-col justify-between space-y-5">
+              <div className="w-full bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 shadow-sm shadow-slate-900/[0.03] flex flex-col justify-between space-y-5">
                 <div>
                   <p className="text-xs font-semibold text-amber-700">
                     Truy cập nhanh công cụ
@@ -204,7 +204,7 @@ export function HomeSection({
             return (
               <div
                 key={card.title}
-                className="bg-white rounded-xl p-6 border border-slate-200 hover:border-emerald-700 transition-colors flex flex-col justify-between gap-4"
+                className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:border-emerald-700/70 hover:shadow-md hover:shadow-emerald-950/[0.04] transition-all flex flex-col justify-between gap-4"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-3">

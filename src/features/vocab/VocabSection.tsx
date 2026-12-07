@@ -15,7 +15,6 @@ import {
   TOTAL_VOCAB_COUNT,
 } from '../../data/vocabStats';
 import type { VocabLevel } from '../../types/learning';
-import { HskPdfLibraryPanel } from './HskPdfLibraryPanel';
 import { VocabCardGrid } from './VocabCardGrid';
 import { VocabFilterBar } from './VocabFilterBar';
 import { VocabFlashcard } from './VocabFlashcard';
@@ -57,13 +56,13 @@ export function VocabSection({
   }, [setAutoSpeak]);
 
   return (
-    <section className="py-8 md:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <section className="py-7 md:py-11 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       {/* Header & Mode Switcher */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 min-w-0">
           <p className="text-xs font-semibold text-emerald-800">
-            Chuẩn HSK 3.0 chính thức CTI (Cấp 1–9 · {fmt(TOTAL_VOCAB_COUNT)} từ)
-            · Đã thuộc{' '}
+            Kho từ vựng chuẩn HSK 3.0 (Cấp 1–9 · {fmt(TOTAL_VOCAB_COUNT)} từ) ·
+            Đã thuộc{' '}
             <span className="tabular-nums font-mono">
               {fmt(deck.currentScopeMasteredCount)} /{' '}
               {fmt(deck.levelTopicSearchList.length)}
@@ -73,13 +72,12 @@ export function VocabSection({
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight [text-wrap:balance]">
             Từ vựng tiếng Trung HSK 3.0 &amp; Flashcard
           </h1>
-          <p className="text-sm text-slate-600 max-w-2xl">
-            Cập nhật trọn bộ {fmt(TOTAL_VOCAB_COUNT)} từ theo đề cương CTI mới
-            (CLEC 11/2025): Sơ cấp HSK 1–3 ({fmt(HSK30_TIER_SUMMARY.elementary)}{' '}
-            từ), Trung cấp HSK 4–6 ({fmt(HSK30_TIER_SUMMARY.intermediate)} từ)
-            và Cao cấp HSK 7–9 ({fmt(HSK30_TIER_SUMMARY.advanced)} từ), kèm
-            Flashcard minh họa theo nghĩa tiếng Việt &amp; giọng đọc chuẩn bản
-            xứ.
+          <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">
+            Hệ thống {fmt(TOTAL_VOCAB_COUNT)} từ theo khung năng lực HSK 3.0 mới:
+            Sơ cấp HSK 1–3 ({fmt(HSK30_TIER_SUMMARY.elementary)} từ), Trung cấp
+            HSK 4–6 ({fmt(HSK30_TIER_SUMMARY.intermediate)} từ) và Cao cấp HSK
+            7–9 ({fmt(HSK30_TIER_SUMMARY.advanced)} từ), kèm câu ví dụ song ngữ,
+            giọng đọc bản xứ và Flashcard minh họa theo nghĩa tiếng Việt.
           </p>
         </div>
 
@@ -220,11 +218,8 @@ export function VocabSection({
         onChangeMasteryFilter={deck.handleMasteryFilterChange}
       />
 
-      {/* Official HSK 3.0 & HSK 2.0 PDF Download Library */}
-      <HskPdfLibraryPanel />
-
       {/* Collapsible Study Tips */}
-      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <div className="bg-white rounded-xl border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] overflow-hidden">
         <button
           type="button"
           onClick={() => setShowTips((prev) => !prev)}

@@ -11,7 +11,7 @@ export function ToastContainer({ toasts }: ToastContainerProps) {
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"
+      className="fixed top-20 right-3 sm:right-6 z-50 flex flex-col gap-2 pointer-events-none max-w-[calc(100vw-1.5rem)] sm:max-w-sm"
     >
       {toasts.map((toast) => (
         <div

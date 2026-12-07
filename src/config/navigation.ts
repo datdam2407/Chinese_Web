@@ -121,14 +121,14 @@ export const NAV_GROUPS: NavGroup[] = [
   },
   {
     id: 'dialogue',
-    label: 'Chủ Đề Giao Tiếp',
+    label: 'Giao tiếp',
     matchTabs: ['giao-tiep'],
     defaultRoute: { tab: 'giao-tiep', dialogueId: 'giao-tiep-hang-ngay' },
     items: DIALOGUE_LINKS,
   },
   {
     id: 'hsk-exams',
-    label: 'Đề Thi & Đáp Án HSK',
+    label: 'Đề thi HSK',
     matchTabs: ['de-thi-hsk'],
     defaultRoute: { tab: 'de-thi-hsk', examLevel: 'ALL' },
     items: [

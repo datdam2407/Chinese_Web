@@ -1,5 +1,6 @@
-import { Check, Volume1, Volume2 } from 'lucide-react';
+import { Check, ExternalLink, Volume1, Volume2 } from 'lucide-react';
 import type { IndexedVocabItem } from '../../data/vocabLoader';
+import { getHanziiWordUrl, resolveVocabExample } from './vocabExampleHelper';
 import { VocabIllustration } from './VocabIllustration';
 
 interface VocabCardGridProps {
@@ -18,24 +19,24 @@ export function VocabCardGrid({
   onSpeak,
 }: VocabCardGridProps) {
   return (
-    <div className="p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {items.map((item, idx) => {
         const isMastered = masteredSet.has(item.id);
         const isReview = reviewSet.has(item.id);
-        const hasExample = Boolean(item.exCn);
+        const example = resolveVocabExample(item);
 
         return (
           <article
             key={item.id}
-            className={`rounded-xl p-4 border flex flex-col justify-between gap-3.5 hover:border-emerald-700 transition-colors ${
+            className={`rounded-xl p-4 border flex flex-col justify-between gap-3.5 hover:border-emerald-700 hover:shadow-md hover:shadow-emerald-950/5 transition-all ${
               isMastered
-                ? 'bg-emerald-50/30 border-emerald-200'
-                : 'bg-slate-50/60 border-slate-200'
+                ? 'bg-emerald-50/35 border-emerald-200'
+                : 'bg-slate-50/50 border-slate-200/90'
             }`}
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <div className="text-xs text-slate-500 font-medium">
+                <div className="text-xs text-slate-500 font-medium truncate">
                   <span className="font-mono tabular-nums text-slate-400 mr-1.5">
                     #{idx + 1}
                   </span>
@@ -46,7 +47,7 @@ export function VocabCardGrid({
                   <span>{item.pos}</span>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => onToggleMastered(item.id)}
@@ -82,18 +83,18 @@ export function VocabCardGrid({
               <div className="flex items-center gap-3.5">
                 <VocabIllustration item={item} size="sm" />
                 <div className="min-w-0">
-                  <div className="flex items-baseline gap-2.5 flex-wrap">
+                  <div className="flex items-baseline gap-2 flex-wrap">
                     <span
                       lang="zh-Hans"
                       className="chinese-text text-2xl sm:text-3xl font-bold text-slate-900"
                     >
                       {item.hanzi}
                     </span>
-                    <span className="pinyin-text text-sm font-semibold text-amber-700">
+                    <span className="pinyin-text text-sm font-semibold text-amber-700 break-words">
                       {item.pinyin}
                     </span>
                   </div>
-                  <div className="text-sm font-semibold text-slate-800 mt-0.5">
+                  <div className="text-sm font-semibold text-slate-800 mt-0.5 leading-snug">
                     {item.meaning}
                   </div>
                   {isReview && (
@@ -105,35 +106,43 @@ export function VocabCardGrid({
               </div>
             </div>
 
-            {hasExample && (
-              <div className="pt-3 border-t border-slate-200/80 space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    lang="zh-Hans"
-                    className="chinese-text text-sm font-medium text-slate-900"
-                  >
-                    {item.exCn}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onSpeak(item.exCn)}
-                    title="Nghe câu ví dụ"
-                    aria-label={`Nghe câu ví dụ ${item.exCn}`}
-                    className="text-slate-400 hover:text-emerald-800 shrink-0 p-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
-                  >
-                    <Volume1 className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
-                {item.exPy && (
-                  <div className="pinyin-text text-xs text-amber-700">
-                    {item.exPy}
-                  </div>
-                )}
-                {item.exVi && (
-                  <div className="text-xs text-slate-600">{item.exVi}</div>
-                )}
+            <div className="pt-3 border-t border-slate-200/80 space-y-1">
+              <div className="flex items-start justify-between gap-2">
+                <span
+                  lang="zh-Hans"
+                  className="chinese-text text-sm font-medium text-slate-900 leading-snug"
+                >
+                  {example.exCn}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onSpeak(example.exCn)}
+                  title="Nghe câu ví dụ"
+                  aria-label={`Nghe câu ví dụ ${example.exCn}`}
+                  className="text-slate-400 hover:text-emerald-800 shrink-0 p-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                >
+                  <Volume1 className="w-4 h-4" aria-hidden="true" />
+                </button>
               </div>
-            )}
+              {example.exPy && (
+                <div className="pinyin-text text-xs text-amber-700">
+                  {example.exPy}
+                </div>
+              )}
+              <div className="flex items-baseline justify-between gap-2 text-xs text-slate-600">
+                <span>{example.exVi}</span>
+                <a
+                  href={getHanziiWordUrl(item.hanzi)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Tra thêm ví dụ trên Hanzii"
+                  className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-emerald-800 hover:underline shrink-0"
+                >
+                  <span>Hanzii</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </article>
         );
       })}
