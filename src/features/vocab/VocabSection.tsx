@@ -1,0 +1,415 @@
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  ChevronDown,
+  LayoutGrid,
+  Lightbulb,
+  RotateCw,
+  Table2,
+} from 'lucide-react';
+import { useCallback, useState } from 'react';
+import { VOCAB_LEVEL_COUNTS } from '../../data/vocabStats';
+import type { VocabLevel } from '../../types/learning';
+import { VocabCardGrid } from './VocabCardGrid';
+import { VocabFilterBar } from './VocabFilterBar';
+import { VocabFlashcard } from './VocabFlashcard';
+import { VocabTableView } from './VocabTableView';
+import { useVocabDeck } from './useVocabDeck';
+
+interface VocabSectionProps {
+  levelFilter: VocabLevel;
+  onChangeLevel: (level: VocabLevel) => void;
+  onSpeak: (text: string) => void;
+}
+
+export function VocabSection({
+  levelFilter,
+  onChangeLevel,
+  onSpeak,
+}: VocabSectionProps) {
+  const [showTips, setShowTips] = useState(false);
+  const deck = useVocabDeck(levelFilter);
+  const { setIsFlipped, setReverseFace, setAutoSpeak } = deck;
+
+  const toggleFlip = useCallback(() => {
+    setIsFlipped((prev) => !prev);
+  }, [setIsFlipped]);
+
+  const resetFlip = useCallback(() => {
+    setIsFlipped(false);
+  }, [setIsFlipped]);
+
+  const toggleReverseFace = useCallback(() => {
+    setReverseFace((prev) => !prev);
+    setIsFlipped(false);
+  }, [setReverseFace, setIsFlipped]);
+
+  const toggleAutoSpeak = useCallback(() => {
+    setAutoSpeak((prev) => !prev);
+  }, [setAutoSpeak]);
+
+  return (
+    <section className="py-8 md:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      {/* Header & Mode Switcher */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+        <div className="space-y-1.5">
+          <p className="text-xs font-semibold text-emerald-800">
+            Kho từ vựng chuẩn HSK 1–6 · Đã thuộc{' '}
+            <span className="tabular-nums font-mono">
+              {deck.currentScopeMasteredCount} /{' '}
+              {deck.levelTopicSearchList.length}
+            </span>{' '}
+            từ ({deck.masteredPercent}%)
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight [text-wrap:balance]">
+            Từ vựng tiếng Trung &amp; Luyện tập Flashcard
+          </h1>
+          <p className="text-sm text-slate-600 max-w-2xl">
+            Tổng hợp {VOCAB_LEVEL_COUNTS['HSK 1']} từ HSK 1,{' '}
+            {VOCAB_LEVEL_COUNTS['HSK 2']} từ HSK 2,{' '}
+            {VOCAB_LEVEL_COUNTS['HSK 3']} từ mới HSK 3 và bộ từ trọng tâm HSK
+            4–6, hỗ trợ tra cứu tức thì và luyện Flashcard 3D có hình minh họa.
+          </p>
+        </div>
+
+        {/* Controls: Display Mode & Flashcard CTA */}
+        <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-end">
+          <div
+            role="group"
+            aria-label="Chế độ hiển thị danh sách"
+            className="inline-flex p-1 rounded-xl bg-slate-200/75"
+          >
+            <button
+              type="button"
+              aria-pressed={
+                deck.viewMode === 'list' && deck.listStyle === 'table'
+              }
+              onClick={() => {
+                deck.setViewMode('list');
+                deck.setListStyle('table');
+              }}
+              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+                deck.viewMode === 'list' && deck.listStyle === 'table'
+                  ? 'bg-white text-emerald-800 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <Table2 className="w-4 h-4" aria-hidden="true" />
+              <span>Bảng từ vựng</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={
+                deck.viewMode === 'list' && deck.listStyle === 'cards'
+              }
+              onClick={() => {
+                deck.setViewMode('list');
+                deck.setListStyle('cards');
+              }}
+              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+                deck.viewMode === 'list' && deck.listStyle === 'cards'
+                  ? 'bg-white text-emerald-800 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <LayoutGrid className="w-4 h-4" aria-hidden="true" />
+              <span>Thẻ từ</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() =>
+              deck.setViewMode((prev) =>
+                prev === 'flashcard' ? 'list' : 'flashcard'
+              )
+            }
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+              deck.viewMode === 'flashcard'
+                ? 'bg-slate-900 text-white hover:bg-slate-800'
+                : 'bg-emerald-800 text-white hover:bg-emerald-900 shadow-xs'
+            }`}
+          >
+            <RotateCw className="w-4 h-4" aria-hidden="true" />
+            <span>
+              {deck.viewMode === 'flashcard'
+                ? 'Quay lại bảng từ'
+                : 'Luyện tập Flashcard'}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* Mastery Progress Strip */}
+      <div className="bg-white rounded-xl border border-slate-200 px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3 flex-1 min-w-0">
+          <BookOpen
+            className="w-4 h-4 text-emerald-800 shrink-0"
+            aria-hidden="true"
+          />
+          <div className="flex-1 min-w-0 space-y-1.5">
+            <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-700">
+              <span>Tiến độ ghi nhớ trong bộ lọc hiện tại</span>
+              <span className="tabular-nums font-mono text-emerald-800">
+                Đã thuộc {deck.currentScopeMasteredCount} /{' '}
+                {deck.levelTopicSearchList.length} từ
+              </span>
+            </div>
+            <div
+              role="progressbar"
+              aria-valuenow={deck.masteredPercent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Tiến độ thuộc từ vựng"
+              className="w-full h-2 rounded-full bg-slate-100 overflow-hidden"
+            >
+              <div
+                className="h-full bg-emerald-700 transition-all duration-300"
+                style={{ width: `${deck.masteredPercent}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4 text-xs text-slate-600 shrink-0 tabular-nums">
+          <span>
+            Cần ôn lại:{' '}
+            <strong className="font-mono text-amber-700">
+              {deck.currentScopeReviewCount}
+            </strong>
+          </span>
+          <span aria-hidden="true" className="text-slate-300">
+            |
+          </span>
+          <span>
+            Đang hiển thị:{' '}
+            <strong className="font-mono text-slate-900">
+              {deck.filteredList.length}
+            </strong>
+          </span>
+        </div>
+      </div>
+
+      {/* Filter & Search Bar */}
+      <VocabFilterBar
+        levelFilter={levelFilter}
+        onChangeLevel={onChangeLevel}
+        searchQuery={deck.searchQuery}
+        onChangeSearch={deck.handleSearchChange}
+        topicFilter={deck.topicFilter}
+        onChangeTopic={deck.handleTopicChange}
+        availableTopics={deck.availableTopics}
+        totalLevelCount={deck.levelItems.length}
+        totalScopedCount={deck.levelTopicSearchList.length}
+        filteredCount={deck.filteredList.length}
+        batchIndex={deck.batchIndex}
+        batchCount={deck.batchCount}
+        onChangeBatch={deck.handleBatchChange}
+        masteryFilter={deck.masteryFilter}
+        onChangeMasteryFilter={deck.handleMasteryFilterChange}
+      />
+
+      {/* Collapsible Study Tips */}
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowTips((prev) => !prev)}
+          aria-expanded={showTips}
+          className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+        >
+          <div className="flex items-center gap-2.5 text-sm font-bold text-slate-900">
+            <Lightbulb
+              className="w-4 h-4 text-amber-700 shrink-0"
+              aria-hidden="true"
+            />
+            <span>
+              Mẹo học nhanh từ vựng HSK theo chủ đề &amp; Flashcard hình ảnh
+            </span>
+          </div>
+          <ChevronDown
+            aria-hidden="true"
+            className={`w-4 h-4 text-slate-500 transition-transform ${
+              showTips ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
+
+        {showTips && (
+          <div className="px-5 pb-5 pt-2 border-t border-slate-100 grid md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div className="font-bold text-emerald-800">
+                01. Gom nhóm theo ngữ cảnh chủ đề
+              </div>
+              <p>
+                Học trọn một chủ đề (như Gia đình, Giao thông, Thời gian) giúp
+                não bộ liên kết các từ trái nghĩa và cặp chỉ hướng tự nhiên hơn.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div className="font-bold text-emerald-800">
+                02. Nghe &amp; nhẩm theo câu ví dụ
+              </div>
+              <p>
+                Bấm nút nghe phát âm chữ Hán ở mặt trước rồi lật thẻ để nghe
+                trọn câu ví dụ, nắm cách đặt từ đúng vị trí ngữ pháp.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div className="font-bold text-emerald-800">
+                03. Lọc &quot;Cần ôn lại&quot; mỗi tối
+              </div>
+              <p>
+                Đánh dấu các từ hay quên là &quot;Cần ôn lại&quot; và bật chế độ
+                xáo trộn thẻ để kiểm tra lại phản xạ nhận mặt chữ sau 1 ngày.
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Main Content */}
+      {deck.activeDeck.length === 0 ? (
+        <div className="text-center py-12 bg-white rounded-xl border border-dashed border-slate-300 text-slate-500 text-sm space-y-2.5">
+          <p>Không có từ vựng nào khớp với bộ lọc hiện tại.</p>
+          <div className="flex items-center justify-center gap-4">
+            {deck.masteryFilter !== 'all' && (
+              <button
+                type="button"
+                onClick={() => deck.handleMasteryFilterChange('all')}
+                className="text-xs font-semibold text-emerald-800 hover:underline underline-offset-4"
+              >
+                Xem tất cả trạng thái
+              </button>
+            )}
+            {(deck.searchQuery || deck.topicFilter !== 'ALL') && (
+              <button
+                type="button"
+                onClick={deck.clearSearchAndTopic}
+                className="text-xs font-semibold text-emerald-800 hover:underline underline-offset-4"
+              >
+                Xóa bộ lọc tìm kiếm
+              </button>
+            )}
+          </div>
+        </div>
+      ) : deck.viewMode === 'list' ? (
+        <div className="space-y-8">
+          {deck.groupedByTopic.map((group) => {
+            const masteredInGroup = group.items.filter((i) =>
+              deck.masteredSet.has(i.id)
+            ).length;
+            const firstTopic = group.items.find((i) => i.topic)?.topic;
+
+            return (
+              <section
+                key={group.topic}
+                className="bg-white rounded-xl border border-slate-200 overflow-hidden"
+              >
+                <div className="px-5 py-4 bg-slate-50/80 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-base sm:text-lg font-bold text-slate-900">
+                      {group.topic}
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                      {group.items.length} từ vựng · Đã thuộc {masteredInGroup}/
+                      {group.items.length}
+                    </p>
+                  </div>
+
+                  {firstTopic && (
+                    <button
+                      type="button"
+                      onClick={() => deck.startFlashcardForTopic(firstTopic)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-800 text-emerald-800 hover:text-white border border-emerald-200 hover:border-emerald-800 text-xs font-semibold transition-colors whitespace-nowrap self-start sm:self-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                    >
+                      <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Luyện Flashcard chủ đề này</span>
+                    </button>
+                  )}
+                </div>
+
+                {deck.listStyle === 'table' ? (
+                  <VocabTableView
+                    topic={group.topic}
+                    items={group.items}
+                    masteredSet={deck.masteredSet}
+                    reviewSet={deck.reviewSet}
+                    onToggleMastered={deck.toggleMastered}
+                    onSpeak={onSpeak}
+                  />
+                ) : (
+                  <VocabCardGrid
+                    items={group.items}
+                    masteredSet={deck.masteredSet}
+                    reviewSet={deck.reviewSet}
+                    onToggleMastered={deck.toggleMastered}
+                    onSpeak={onSpeak}
+                  />
+                )}
+              </section>
+            );
+          })}
+
+          {/* Quick Bottom Batch Pagination */}
+          {deck.batchCount > 1 && deck.batchIndex !== 'ALL' && (
+            <div className="flex items-center justify-between bg-white px-5 py-3.5 rounded-xl border border-slate-200">
+              <button
+                type="button"
+                disabled={deck.batchIndex <= 0}
+                onClick={() => {
+                  deck.handleBatchChange(Math.max(0, Number(deck.batchIndex) - 1));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Nhóm trước</span>
+              </button>
+              <span className="text-xs font-mono tabular-nums text-slate-600 font-semibold">
+                Nhóm {deck.batchIndex + 1} / {deck.batchCount}
+              </span>
+              <button
+                type="button"
+                disabled={deck.batchIndex >= deck.batchCount - 1}
+                onClick={() => {
+                  deck.handleBatchChange(
+                    Math.min(deck.batchCount - 1, Number(deck.batchIndex) + 1)
+                  );
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <span>Nhóm tiếp</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </div>
+      ) : (
+        <VocabFlashcard
+          deck={deck.activeDeck}
+          currentIndex={deck.flashcardIndex}
+          onChangeIndex={deck.setFlashcardIndex}
+          isFlipped={deck.isFlipped}
+          onToggleFlip={toggleFlip}
+          onResetFlip={resetFlip}
+          isShuffled={deck.isShuffled}
+          onToggleShuffle={deck.handleToggleShuffle}
+          reverseFace={deck.reverseFace}
+          onToggleReverseFace={toggleReverseFace}
+          autoSpeak={deck.autoSpeak}
+          onToggleAutoSpeak={toggleAutoSpeak}
+          masteredSet={deck.masteredSet}
+          reviewSet={deck.reviewSet}
+          onMarkMastered={deck.markAsMastered}
+          onToggleMastered={deck.toggleMastered}
+          onMarkReview={deck.markForReview}
+          onSpeak={onSpeak}
+        />
+      )}
+    </section>
+  );
+}
+
+export default VocabSection;

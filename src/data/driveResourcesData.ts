@@ -14,11 +14,6 @@ export interface DriveHskLevelPack {
   exams: DriveLinkItem[];
 }
 
-export const DRIVE_ROOT_FOLDER = {
-  id: '1fZKaQ2dEts4Ij6C2ZwoUFWOsCuyizH4K',
-  url: 'https://drive.google.com/drive/folders/1fZKaQ2dEts4Ij6C2ZwoUFWOsCuyizH4K?usp=sharing',
-};
-
 export const DRIVE_TEXTBOOK_ROOT_FOLDER = {
   id: '1ACq24oFQAPyfdZpHFkb6V19Km4vmRP0S',
   url: 'https://drive.google.com/drive/folders/1ACq24oFQAPyfdZpHFkb6V19Km4vmRP0S',

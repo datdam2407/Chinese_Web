@@ -12,7 +12,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我爷爷八十岁了。",
     "exPy": "Wǒ yéye bāshí suì le.",
     "exVi": "Ông nội tôi tám mươi tuổi rồi.",
-    "imagePrompt": "Flat vector illustration of smiling elderly grandfather holding a walking cane, light background, no text",
     "imageKeyword": "grandfather elderly family"
   },
   {
@@ -26,7 +25,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "奶奶在家做饭。",
     "exPy": "Nǎinai zài jiā zuòfàn.",
     "exVi": "Bà nội đang nấu cơm ở nhà.",
-    "imagePrompt": "Flat vector illustration of kind grandmother wearing glasses and warm cardigan, light background, no text",
     "imageKeyword": "grandmother elderly family"
   },
   {
@@ -40,7 +38,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "她丈夫是医生。",
     "exPy": "Tā zhàngfu shì yīshēng.",
     "exVi": "Chồng cô ấy là bác sĩ.",
-    "imagePrompt": "Flat vector illustration of a smiling young husband wearing casual shirt, light background, no text",
     "imageKeyword": "husband man portrait"
   },
   {
@@ -54,7 +51,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "她是我妻子。",
     "exPy": "Tā shì wǒ qīzi.",
     "exVi": "Cô ấy là vợ tôi.",
-    "imagePrompt": "Flat vector illustration of a gentle smiling wife holding a bouquet, light background, no text",
     "imageKeyword": "wife woman portrait"
   },
   {
@@ -68,7 +64,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "那个男孩儿很高。",
     "exPy": "Nàge nánháir hěn gāo.",
     "exVi": "Cậu bé kia cao quá.",
-    "imagePrompt": "Flat vector illustration of a cheerful little boy waving his hand, light background, no text",
     "imageKeyword": "young boy child"
   },
   {
@@ -82,7 +77,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这个女孩儿很漂亮。",
     "exPy": "Zhège nǚháir hěn piàoliang.",
     "exVi": "Cô bé này rất xinh.",
-    "imagePrompt": "Flat vector illustration of cute little girl with pigtails smiling brightly, light background, no text",
     "imageKeyword": "young girl child"
   },
   {
@@ -96,7 +90,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "小孩儿都爱玩。",
     "exPy": "Xiǎoháir dōu ài wán.",
     "exVi": "Trẻ con đứa nào cũng thích chơi.",
-    "imagePrompt": "Flat vector illustration of two happy children playing together with toys, light background, no text",
     "imageKeyword": "children kids playing"
   },
   {
@@ -110,7 +103,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我自己去吧。",
     "exPy": "Wǒ zìjǐ qù ba.",
     "exVi": "Để tôi tự đi.",
-    "imagePrompt": "Flat vector illustration of person pointing to themselves looking in mirror, light background, no text",
     "imageKeyword": "self mirror person"
   },
   {
@@ -124,7 +116,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你姓什么？",
     "exPy": "Nǐ xìng shénme?",
     "exVi": "Bạn họ gì?",
-    "imagePrompt": "Flat vector illustration of person writing a family surname on card, light background, no text",
     "imageKeyword": "surname name card"
   },
   {
@@ -138,7 +129,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "请写你的姓名。",
     "exPy": "Qǐng xiě nǐ de xìngmíng.",
     "exVi": "Hãy viết họ tên của bạn.",
-    "imagePrompt": "Flat vector illustration of identification badge with portrait and blank lines, light background, no text",
     "imageKeyword": "id card name"
   },
   {
@@ -152,7 +142,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他考了第一名。",
     "exPy": "Tā kǎo le dì-yī míng.",
     "exVi": "Cậu ấy thi được hạng nhất.",
-    "imagePrompt": "Flat vector illustration of student winning first place with gold medal, light background, no text",
     "imageKeyword": "first place rank"
   },
   {
@@ -166,7 +155,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我来介绍一下。",
     "exPy": "Wǒ lái jièshào yíxià.",
     "exVi": "Để tôi giới thiệu một chút.",
-    "imagePrompt": "Flat vector illustration of two colleagues shaking hands introducing each other, light background, no text",
     "imageKeyword": "introduction handshake people"
   },
   {
@@ -180,7 +168,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "今天是我的生日。",
     "exPy": "Jīntiān shì wǒ de shēngrì.",
     "exVi": "Hôm nay là sinh nhật tôi.",
-    "imagePrompt": "Flat vector illustration of festive birthday cake with lit glowing candles, light background, no text",
     "imageKeyword": "birthday cake celebration"
   },
   {
@@ -194,7 +181,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你有什么爱好？",
     "exPy": "Nǐ yǒu shénme àihào?",
     "exVi": "Bạn có sở thích gì?",
-    "imagePrompt": "Flat vector illustration of hobby collection showing paintbrush guitar and camera, light background, no text",
     "imageKeyword": "hobby art music"
   },
   {
@@ -208,7 +194,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他从小就爱运动。",
     "exPy": "Tā cóngxiǎo jiù ài yùndòng.",
     "exVi": "Anh ấy mê thể thao từ nhỏ.",
-    "imagePrompt": "Flat vector illustration of timeline showing a child growing while running, light background, no text",
     "imageKeyword": "childhood growing up"
   },
   {
@@ -222,7 +207,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我小时候很爱笑。",
     "exPy": "Wǒ xiǎoshíhou hěn ài xiào.",
     "exVi": "Hồi nhỏ tôi rất hay cười.",
-    "imagePrompt": "Flat vector illustration of a child playing with wooden blocks, light background, no text",
     "imageKeyword": "childhood toys play"
   },
   {
@@ -236,7 +220,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他个子很高。",
     "exPy": "Tā gèzi hěn gāo.",
     "exVi": "Anh ấy cao ráo.",
-    "imagePrompt": "Flat vector illustration of person standing beside a height measurement ruler, light background, no text",
     "imageKeyword": "height stature person"
   },
   {
@@ -250,7 +233,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你身体好吗？",
     "exPy": "Nǐ shēntǐ hǎo ma?",
     "exVi": "Bạn có khỏe không?",
-    "imagePrompt": "Flat vector illustration of healthy person stretching arms in morning sunlight, light background, no text",
     "imageKeyword": "healthy body fitness"
   },
   {
@@ -264,7 +246,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "吃饭前要洗手。",
     "exPy": "Chīfàn qián yào xǐ shǒu.",
     "exVi": "Trước khi ăn phải rửa tay.",
-    "imagePrompt": "Flat vector illustration of clean hands washing under gentle running water, light background, no text",
     "imageKeyword": "hand washing clean"
   },
   {
@@ -278,7 +259,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我头疼。",
     "exPy": "Wǒ tóu téng.",
     "exVi": "Tôi đau đầu.",
-    "imagePrompt": "Flat vector illustration of a person holding their head in thought, light background, no text",
     "imageKeyword": "head portrait care"
   },
   {
@@ -292,7 +272,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他的眼睛大大的。",
     "exPy": "Tā de yǎnjing dàdà de.",
     "exVi": "Mắt anh ấy to tròn.",
-    "imagePrompt": "Flat vector illustration of a close up of wide eyes, light background, no text",
     "imageKeyword": "eye vision look"
   },
   {
@@ -306,7 +285,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我身体不舒服。",
     "exPy": "Wǒ shēntǐ bù shūfu.",
     "exVi": "Tôi thấy không khỏe.",
-    "imagePrompt": "Flat vector illustration of a person relaxing in an armchair, light background, no text",
     "imageKeyword": "comfortable relax chair"
   },
   {
@@ -320,7 +298,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我的手很疼。",
     "exPy": "Wǒ de shǒu hěn téng.",
     "exVi": "Tay tôi đau quá.",
-    "imagePrompt": "Flat vector illustration of a person holding an aching sore wrist, light background, no text",
     "imageKeyword": "pain ache care"
   },
   {
@@ -334,7 +311,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我今天很累。",
     "exPy": "Wǒ jīntiān hěn lèi.",
     "exVi": "Hôm nay tôi rất mệt.",
-    "imagePrompt": "Flat vector illustration of tired office worker yawning at a desk, light background, no text",
     "imageKeyword": "tired fatigue rest"
   },
   {
@@ -348,7 +324,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "家里有药吗？",
     "exPy": "Jiā lǐ yǒu yào ma?",
     "exVi": "Trong nhà có thuốc không?",
-    "imagePrompt": "Flat vector illustration of medical pills beside a white medicine bottle, light background, no text",
     "imageKeyword": "medicine pills pharmacy"
   },
   {
@@ -362,7 +337,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我去药店买药。",
     "exPy": "Wǒ qù yàodiàn mǎi yào.",
     "exVi": "Tôi đi hiệu thuốc mua thuốc.",
-    "imagePrompt": "Flat vector illustration of a pharmacy storefront with green cross, light background, no text",
     "imageKeyword": "pharmacy drugstore medicine"
   },
   {
@@ -376,7 +350,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我喝咖啡。",
     "exPy": "Wǒ hē kāfēi.",
     "exVi": "Tôi uống cà phê.",
-    "imagePrompt": "Flat vector illustration of steaming ceramic cup of dark roasted coffee, light background, no text",
     "imageKeyword": "coffee cup cafe"
   },
   {
@@ -390,7 +363,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你要红茶吗？",
     "exPy": "Nǐ yào hóngchá ma?",
     "exVi": "Bạn uống hồng trà không?",
-    "imagePrompt": "Flat vector illustration of porcelain cup filled with warm amber tea, light background, no text",
     "imageKeyword": "black tea cup"
   },
   {
@@ -404,7 +376,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我喜欢喝绿茶。",
     "exPy": "Wǒ xǐhuan hē lǜchá.",
     "exVi": "Tôi thích uống trà xanh.",
-    "imagePrompt": "Flat vector illustration of a glass teacup with green tea leaves, light background, no text",
     "imageKeyword": "green tea leaf"
   },
   {
@@ -418,7 +389,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我想喝奶茶。",
     "exPy": "Wǒ xiǎng hē nǎichá.",
     "exVi": "Tôi muốn uống trà sữa.",
-    "imagePrompt": "Flat vector illustration of tall cup of bubble milk tea, light background, no text",
     "imageKeyword": "milk tea boba"
   },
   {
@@ -432,7 +402,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我不吃肉。",
     "exPy": "Wǒ bù chī ròu.",
     "exVi": "Tôi không ăn thịt.",
-    "imagePrompt": "Flat vector illustration of fresh cut of steak on wooden board, light background, no text",
     "imageKeyword": "meat steak food"
   },
   {
@@ -446,7 +415,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我爱吃鱼。",
     "exPy": "Wǒ ài chī yú.",
     "exVi": "Tôi rất thích ăn cá.",
-    "imagePrompt": "Flat vector illustration of a fresh silver fish swimming in water, light background, no text",
     "imageKeyword": "fish seafood ocean"
   },
   {
@@ -460,7 +428,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我们去饭馆吃饭吧。",
     "exPy": "Wǒmen qù fànguǎn chīfàn ba.",
     "exVi": "Chúng ta ra quán ăn cơm nhé.",
-    "imagePrompt": "Flat vector illustration of a local restaurant dining room with tables, light background, no text",
     "imageKeyword": "restaurant diner dining"
   },
   {
@@ -474,7 +441,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我们点菜吧。",
     "exPy": "Wǒmen diǎn cài ba.",
     "exVi": "Chúng ta gọi món nhé.",
-    "imagePrompt": "Flat vector illustration of diner pointing at dishes on a menu, light background, no text",
     "imageKeyword": "order food menu"
   },
   {
@@ -488,7 +454,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "商场里人很多。",
     "exPy": "Shāngchǎng lǐ rén hěn duō.",
     "exVi": "Trong trung tâm thương mại rất đông người.",
-    "imagePrompt": "Flat vector illustration of multi story shopping mall interior with escalators, light background, no text",
     "imageKeyword": "shopping mall store"
   },
   {
@@ -502,7 +467,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你花了多少钱？",
     "exPy": "Nǐ huā le duōshao qián?",
     "exVi": "Bạn đã tiêu bao nhiêu tiền?",
-    "imagePrompt": "Flat vector illustration of hand paying coins and banknotes at counter, light background, no text",
     "imageKeyword": "spend money payment"
   },
   {
@@ -516,7 +480,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我有一万块。",
     "exPy": "Wǒ yǒu yí wàn kuài.",
     "exVi": "Tôi có mười nghìn tệ.",
-    "imagePrompt": "Flat vector illustration of a large stack of bundled paper banknotes, light background, no text",
     "imageKeyword": "ten thousand money"
   },
   {
@@ -530,7 +493,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这条裤子很贵。",
     "exPy": "Zhè tiáo kùzi hěn guì.",
     "exVi": "Cái quần này đắt quá.",
-    "imagePrompt": "Flat vector illustration of a pair of folded blue denim trousers, light background, no text",
     "imageKeyword": "pants trousers clothing"
   },
   {
@@ -544,7 +506,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我的包在哪儿？",
     "exPy": "Wǒ de bāo zài nǎr?",
     "exVi": "Túi của tôi đâu rồi?",
-    "imagePrompt": "Flat vector illustration of a stylish leather handbag with zipper detail, light background, no text",
     "imageKeyword": "handbag purse bag"
   },
   {
@@ -558,7 +519,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我的手表坏了。",
     "exPy": "Wǒ de shǒubiǎo huài le.",
     "exVi": "Đồng hồ của tôi hỏng rồi.",
-    "imagePrompt": "Flat vector illustration of a classic round wristwatch with leather strap, light background, no text",
     "imageKeyword": "wristwatch clock time"
   },
   {
@@ -572,7 +532,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我送你一本书。",
     "exPy": "Wǒ sòng nǐ yì běn shū.",
     "exVi": "Tôi tặng bạn một cuốn sách.",
-    "imagePrompt": "Flat vector illustration of a person handing a wrapped gift box, light background, no text",
     "imageKeyword": "gift present give"
   },
   {
@@ -586,7 +545,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他拿了我的书。",
     "exPy": "Tā ná le wǒ de shū.",
     "exVi": "Anh ấy đã lấy sách của tôi.",
-    "imagePrompt": "Flat vector illustration of a hand picking up a hardcover book, light background, no text",
     "imageKeyword": "hold take hand"
   },
   {
@@ -600,7 +558,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你喜欢什么颜色？",
     "exPy": "Nǐ xǐhuan shénme yánsè?",
     "exVi": "Bạn thích màu gì?",
-    "imagePrompt": "Flat vector illustration of a vibrant artist palette covered with paints, light background, no text",
     "imageKeyword": "color palette paint"
   },
   {
@@ -614,7 +571,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我要白色的。",
     "exPy": "Wǒ yào báisè de.",
     "exVi": "Tôi lấy cái màu trắng.",
-    "imagePrompt": "Flat vector illustration of pure white ceramic vase on pale table, light background, no text",
     "imageKeyword": "white color minimal"
   },
   {
@@ -628,7 +584,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他的车是黑色的。",
     "exPy": "Tā de chē shì hēisè de.",
     "exVi": "Xe của anh ấy màu đen.",
-    "imagePrompt": "Flat vector illustration of sleek black sedan parked on clean street, light background, no text",
     "imageKeyword": "black color car"
   },
   {
@@ -642,7 +597,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我喜欢红色。",
     "exPy": "Wǒ xǐhuan hóngsè.",
     "exVi": "Tôi thích màu đỏ.",
-    "imagePrompt": "Flat vector illustration of a bright red paper lantern glowing softly, light background, no text",
     "imageKeyword": "red color lantern"
   },
   {
@@ -656,7 +610,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这件衣服是绿色的。",
     "exPy": "Zhè jiàn yīfu shì lǜsè de.",
     "exVi": "Chiếc áo này màu xanh lá.",
-    "imagePrompt": "Flat vector illustration of green tree leaves in soft sunlight, light background, no text",
     "imageKeyword": "green color leaf"
   },
   {
@@ -670,7 +623,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "下午天晴了。",
     "exPy": "Xiàwǔ tiān qíng le.",
     "exVi": "Buổi chiều trời đã nắng lên.",
-    "imagePrompt": "Flat vector illustration of a golden sun shining in sky, light background, no text",
     "imageKeyword": "sunny weather sky"
   },
   {
@@ -684,7 +636,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "今天有点儿阴。",
     "exPy": "Jīntiān yǒudiǎnr yīn.",
     "exVi": "Hôm nay trời hơi âm u.",
-    "imagePrompt": "Flat vector illustration of gray rain clouds covering morning sky, light background, no text",
     "imageKeyword": "cloudy overcast weather"
   },
   {
@@ -698,7 +649,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这些花很漂亮。",
     "exPy": "Zhèxiē huā hěn piàoliang.",
     "exVi": "Những bông hoa này rất đẹp.",
-    "imagePrompt": "Flat vector illustration of blooming pink and yellow flowers vase, light background, no text",
     "imageKeyword": "flower blossom bloom"
   },
   {
@@ -712,7 +662,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "外面有一只鸟。",
     "exPy": "Wàimiàn yǒu yì zhī niǎo.",
     "exVi": "Bên ngoài có một con chim.",
-    "imagePrompt": "Flat vector illustration of a songbird perched on a tree branch, light background, no text",
     "imageKeyword": "bird wildlife nature"
   },
   {
@@ -726,7 +675,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我们班有二十个人。",
     "exPy": "Wǒmen bān yǒu èrshí ge rén.",
     "exVi": "Lớp chúng tôi có hai mươi người.",
-    "imagePrompt": "Flat vector illustration of group of students sitting inside one classroom, light background, no text",
     "imageKeyword": "school class students"
   },
   {
@@ -740,7 +688,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "老师在教室里。",
     "exPy": "Lǎoshī zài jiàoshì lǐ.",
     "exVi": "Thầy giáo đang ở trong lớp học.",
-    "imagePrompt": "Flat vector illustration of a clean classroom with desks and chalkboard, light background, no text",
     "imageKeyword": "classroom school desk"
   },
   {
@@ -754,7 +701,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我弟弟上高中了。",
     "exPy": "Wǒ dìdi shàng gāozhōng le.",
     "exVi": "Em trai tôi lên cấp ba rồi.",
-    "imagePrompt": "Flat vector illustration of high school building with students carrying backpacks, light background, no text",
     "imageKeyword": "high school campus"
   },
   {
@@ -768,7 +714,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "九月一号开学。",
     "exPy": "Jiǔ yuè yī hào kāixué.",
     "exVi": "Ngày 1 tháng 9 khai giảng.",
-    "imagePrompt": "Flat vector illustration of students walking through school gates in autumn, light background, no text",
     "imageKeyword": "school opening campus"
   },
   {
@@ -782,7 +727,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "老师教我们汉语。",
     "exPy": "Lǎoshī jiāo wǒmen Hànyǔ.",
     "exVi": "Thầy giáo dạy chúng tôi tiếng Trung.",
-    "imagePrompt": "Flat vector illustration of teacher explaining a lesson at the chalkboard, light background, no text",
     "imageKeyword": "teacher teaching class"
   },
   {
@@ -796,7 +740,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我考了一百分。",
     "exPy": "Wǒ kǎo le yìbǎi fēn.",
     "exVi": "Tôi thi được một trăm điểm.",
-    "imagePrompt": "Flat vector illustration of student writing answers on an exam paper, light background, no text",
     "imageKeyword": "exam test writing"
   },
   {
@@ -810,7 +753,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "明天有考试。",
     "exPy": "Míngtiān yǒu kǎoshì.",
     "exVi": "Ngày mai có bài thi.",
-    "imagePrompt": "Flat vector illustration of graded test paper with pen and desk, light background, no text",
     "imageKeyword": "examination quiz paper"
   },
   {
@@ -824,7 +766,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这个题我不会。",
     "exPy": "Zhège tí wǒ bú huì.",
     "exVi": "Câu này tôi không biết làm.",
-    "imagePrompt": "Flat vector illustration of question mark floating above a test sheet, light background, no text",
     "imageKeyword": "question problem quiz"
   },
   {
@@ -838,7 +779,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这个词是什么意思？",
     "exPy": "Zhège cí shì shénme yìsi?",
     "exVi": "Từ này nghĩa là gì?",
-    "imagePrompt": "Flat vector illustration of vocabulary flashcard showing a highlighted word box, light background, no text",
     "imageKeyword": "vocabulary word flashcard"
   },
   {
@@ -852,7 +792,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我懂你的意思。",
     "exPy": "Wǒ dǒng nǐ de yìsi.",
     "exVi": "Tôi hiểu ý bạn.",
-    "imagePrompt": "Flat vector illustration of a glowing lightbulb symbolizing meaning and idea, light background, no text",
     "imageKeyword": "meaning idea concept"
   },
   {
@@ -866,7 +805,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你懂了吗？",
     "exPy": "Nǐ dǒng le ma?",
     "exVi": "Bạn hiểu chưa?",
-    "imagePrompt": "Flat vector illustration of a student nodding after understanding a lesson, light background, no text",
     "imageKeyword": "understand lightbulb learn"
   },
   {
@@ -880,7 +818,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你记得我吗？",
     "exPy": "Nǐ jìde wǒ ma?",
     "exVi": "Bạn còn nhớ tôi không?",
-    "imagePrompt": "Flat vector illustration of brain icon holding a memorable snapshot card, light background, no text",
     "imageKeyword": "remember memory mind"
   },
   {
@@ -894,7 +831,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我忘了他的名字。",
     "exPy": "Wǒ wàng le tā de míngzi.",
     "exVi": "Tôi quên tên anh ấy rồi.",
-    "imagePrompt": "Flat vector illustration of person scratching head trying to recall something, light background, no text",
     "imageKeyword": "forget memory confused"
   },
   {
@@ -908,7 +844,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "书包里有什么？",
     "exPy": "Shūbāo lǐ yǒu shénme?",
     "exVi": "Trong cặp sách có gì?",
-    "imagePrompt": "Flat vector illustration of a canvas school backpack with front pocket, light background, no text",
     "imageKeyword": "backpack schoolbag bag"
   },
   {
@@ -922,7 +857,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这是你的本子吗？",
     "exPy": "Zhè shì nǐ de běnzi ma?",
     "exVi": "Đây là vở của bạn à?",
-    "imagePrompt": "Flat vector illustration of spiral bound notebook resting beside a pen, light background, no text",
     "imageKeyword": "notebook journal paper"
   },
   {
@@ -936,7 +870,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我没有笔。",
     "exPy": "Wǒ méiyǒu bǐ.",
     "exVi": "Tôi không có bút.",
-    "imagePrompt": "Flat vector illustration of sleek blue fountain pen on clean paper, light background, no text",
     "imageKeyword": "pen writing stationery"
   },
   {
@@ -950,7 +883,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "车站在前面。",
     "exPy": "Chēzhàn zài qiánmiàn.",
     "exVi": "Bến xe ở phía trước.",
-    "imagePrompt": "Flat vector illustration of bus stop sign beside a waiting bench, light background, no text",
     "imageKeyword": "bus station stop"
   },
   {
@@ -964,7 +896,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "地铁站在哪儿？",
     "exPy": "Dìtiě zhàn zài nǎr?",
     "exVi": "Ga tàu điện ngầm ở đâu?",
-    "imagePrompt": "Flat vector illustration of a metro platform sign along train track, light background, no text",
     "imageKeyword": "train platform station"
   },
   {
@@ -978,7 +909,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我坐地铁上班。",
     "exPy": "Wǒ zuò dìtiě shàngbān.",
     "exVi": "Tôi đi tàu điện ngầm đi làm.",
-    "imagePrompt": "Flat vector illustration of sleek subway train arriving at underground station, light background, no text",
     "imageKeyword": "subway metro train"
   },
   {
@@ -992,7 +922,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我们坐公交车去吧。",
     "exPy": "Wǒmen zuò gōngjiāochē qù ba.",
     "exVi": "Chúng ta đi xe buýt nhé.",
-    "imagePrompt": "Flat vector illustration of a city transit bus driving down street, light background, no text",
     "imageKeyword": "city bus transport"
   },
   {
@@ -1006,7 +935,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我们打车去机场。",
     "exPy": "Wǒmen dǎchē qù jīchǎng.",
     "exVi": "Chúng ta bắt taxi ra sân bay.",
-    "imagePrompt": "Flat vector illustration of person waving to hail a yellow taxi, light background, no text",
     "imageKeyword": "hail taxi cab"
   },
   {
@@ -1020,7 +948,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "飞机到机场了。",
     "exPy": "Fēijī dào jīchǎng le.",
     "exVi": "Máy bay đã đến sân bay.",
-    "imagePrompt": "Flat vector illustration of an international airport terminal with airplane, light background, no text",
     "imageKeyword": "airport terminal flight"
   },
   {
@@ -1034,7 +961,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "机票买了吗？",
     "exPy": "Jīpiào mǎi le ma?",
     "exVi": "Vé máy bay mua chưa?",
-    "imagePrompt": "Flat vector illustration of printed airline boarding pass with airplane icon, light background, no text",
     "imageKeyword": "plane ticket boarding"
   },
   {
@@ -1048,7 +974,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "票在我这儿。",
     "exPy": "Piào zài wǒ zhèr.",
     "exVi": "Vé ở chỗ tôi.",
-    "imagePrompt": "Flat vector illustration of a paper admission ticket with perforated edge, light background, no text",
     "imageKeyword": "ticket pass stub"
   },
   {
@@ -1062,7 +987,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "门票多少钱？",
     "exPy": "Ménpiào duōshao qián?",
     "exVi": "Vé vào cửa bao nhiêu tiền?",
-    "imagePrompt": "Flat vector illustration of two museum entrance tickets held in hand, light background, no text",
     "imageKeyword": "entrance ticket museum"
   },
   {
@@ -1076,7 +1000,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我不认识路。",
     "exPy": "Wǒ bú rènshi lù.",
     "exVi": "Tôi không biết đường.",
-    "imagePrompt": "Flat vector illustration of winding paved road stretching toward distant hills, light background, no text",
     "imageKeyword": "road street path"
   },
   {
@@ -1090,7 +1013,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你在路上吗？",
     "exPy": "Nǐ zài lùshang ma?",
     "exVi": "Bạn đang trên đường à?",
-    "imagePrompt": "Flat vector illustration of traveler walking along a sunny city sidewalk, light background, no text",
     "imageKeyword": "on the way"
   },
   {
@@ -1104,7 +1026,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我走路去学校。",
     "exPy": "Wǒ zǒulù qù xuéxiào.",
     "exVi": "Tôi đi bộ đến trường.",
-    "imagePrompt": "Flat vector illustration of a pedestrian walking briskly on a crosswalk, light background, no text",
     "imageKeyword": "walking foot path"
   },
   {
@@ -1118,7 +1039,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我喜欢旅游。",
     "exPy": "Wǒ xǐhuan lǚyóu.",
     "exVi": "Tôi thích đi du lịch.",
-    "imagePrompt": "Flat vector illustration of traveler with backpack camera and scenic mountains, light background, no text",
     "imageKeyword": "travel tourism vacation"
   },
   {
@@ -1132,7 +1052,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我想出国旅游。",
     "exPy": "Wǒ xiǎng chūguó lǚyóu.",
     "exVi": "Tôi muốn đi du lịch nước ngoài.",
-    "imagePrompt": "Flat vector illustration of passport and globe next to packed suitcase, light background, no text",
     "imageKeyword": "abroad international travel"
   },
   {
@@ -1146,7 +1065,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我住在酒店。",
     "exPy": "Wǒ zhù zài jiǔdiàn.",
     "exVi": "Tôi ở khách sạn.",
-    "imagePrompt": "Flat vector illustration of a hotel lobby with reception desk, light background, no text",
     "imageKeyword": "hotel lobby stay"
   },
   {
@@ -1160,7 +1078,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他是外国人。",
     "exPy": "Tā shì wàiguó rén.",
     "exVi": "Anh ấy là người nước ngoài.",
-    "imagePrompt": "Flat vector illustration of a colorful world globe showing different continents, light background, no text",
     "imageKeyword": "foreign country globe"
   },
   {
@@ -1174,7 +1091,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "鸟飞走了。",
     "exPy": "Niǎo fēizǒu le.",
     "exVi": "Con chim bay đi mất rồi.",
-    "imagePrompt": "Flat vector illustration of a white bird soaring across blue sky, light background, no text",
     "imageKeyword": "flying bird sky"
   },
   {
@@ -1188,7 +1104,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "前面有一家饭店。",
     "exPy": "Qiánmiàn yǒu yì jiā fàndiàn.",
     "exVi": "Phía trước có một nhà hàng.",
-    "imagePrompt": "Flat vector illustration of directional arrow pointing toward an object ahead, light background, no text",
     "imageKeyword": "front forward direction"
   },
   {
@@ -1202,7 +1117,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他在我后面。",
     "exPy": "Tā zài wǒ hòumiàn.",
     "exVi": "Anh ấy ở sau tôi.",
-    "imagePrompt": "Flat vector illustration of directional arrow pointing behind a standing box, light background, no text",
     "imageKeyword": "back behind position"
   },
   {
@@ -1216,7 +1130,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "书在床上面。",
     "exPy": "Shū zài chuáng shàngmiàn.",
     "exVi": "Sách ở trên giường.",
-    "imagePrompt": "Flat vector illustration of red book resting on top of bed, light background, no text",
     "imageKeyword": "top above position"
   },
   {
@@ -1230,7 +1143,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "猫在桌子下面。",
     "exPy": "Māo zài zhuōzi xiàmiàn.",
     "exVi": "Con mèo ở dưới gầm bàn.",
-    "imagePrompt": "Flat vector illustration of a cat sitting underneath a wooden table, light background, no text",
     "imageKeyword": "under below position"
   },
   {
@@ -1244,7 +1156,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "里面有人吗？",
     "exPy": "Lǐmiàn yǒu rén ma?",
     "exVi": "Bên trong có ai không?",
-    "imagePrompt": "Flat vector illustration of cozy room interior through open doorway, light background, no text",
     "imageKeyword": "inside interior room"
   },
   {
@@ -1258,7 +1169,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "外面下雨了。",
     "exPy": "Wàimiàn xià yǔ le.",
     "exVi": "Bên ngoài trời mưa rồi.",
-    "imagePrompt": "Flat vector illustration of sunlit garden trees visible outside a window, light background, no text",
     "imageKeyword": "outside exterior view"
   },
   {
@@ -1272,7 +1182,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "医院在学校旁边。",
     "exPy": "Yīyuàn zài xuéxiào pángbiān.",
     "exVi": "Bệnh viện ở cạnh trường học.",
-    "imagePrompt": "Flat vector illustration of two neighboring buildings standing side by side, light background, no text",
     "imageKeyword": "beside next to"
   },
   {
@@ -1286,7 +1195,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他在左，我在右。",
     "exPy": "Tā zài zuǒ, wǒ zài yòu.",
     "exVi": "Anh ấy bên trái, tôi bên phải.",
-    "imagePrompt": "Flat vector illustration of crisp directional arrow pointing toward the left, light background, no text",
     "imageKeyword": "left direction arrow"
   },
   {
@@ -1300,7 +1208,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "请往右看。",
     "exPy": "Qǐng wǎng yòu kàn.",
     "exVi": "Mời nhìn sang bên phải.",
-    "imagePrompt": "Flat vector illustration of crisp directional arrow pointing toward the right, light background, no text",
     "imageKeyword": "right direction arrow"
   },
   {
@@ -1314,7 +1221,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "左边是我的房间。",
     "exPy": "Zuǒbian shì wǒ de fángjiān.",
     "exVi": "Bên trái là phòng của tôi.",
-    "imagePrompt": "Flat vector illustration of a bedroom located on the left side, light background, no text",
     "imageKeyword": "left side direction"
   },
   {
@@ -1328,7 +1234,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我坐在你右边。",
     "exPy": "Wǒ zuò zài nǐ yòubian.",
     "exVi": "Tôi ngồi bên phải bạn.",
-    "imagePrompt": "Flat vector illustration of wooden chair positioned on the right side, light background, no text",
     "imageKeyword": "right side direction"
   },
   {
@@ -1342,7 +1247,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我家的门是红色的。",
     "exPy": "Wǒ jiā de mén shì hóngsè de.",
     "exVi": "Cửa nhà tôi màu đỏ.",
-    "imagePrompt": "Flat vector illustration of red wooden front door with brass handle, light background, no text",
     "imageKeyword": "door entrance gate"
   },
   {
@@ -1356,7 +1260,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我在门口等你。",
     "exPy": "Wǒ zài ménkǒu děng nǐ.",
     "exVi": "Tôi đợi bạn ở trước cửa.",
-    "imagePrompt": "Flat vector illustration of friend waiting outside the main entrance doorway, light background, no text",
     "imageKeyword": "doorway entrance waiting"
   },
   {
@@ -1370,7 +1273,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他住三楼。",
     "exPy": "Tā zhù sān lóu.",
     "exVi": "Anh ấy ở tầng ba.",
-    "imagePrompt": "Flat vector illustration of a neat three story apartment building facade, light background, no text",
     "imageKeyword": "building floor apartment"
   },
   {
@@ -1384,7 +1286,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "洗手间在哪儿？",
     "exPy": "Xǐshǒujiān zài nǎr?",
     "exVi": "Nhà vệ sinh ở đâu?",
-    "imagePrompt": "Flat vector illustration of a clean modern restroom sink and mirror, light background, no text",
     "imageKeyword": "restroom bathroom toilet"
   },
   {
@@ -1398,7 +1299,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我还在床上。",
     "exPy": "Wǒ hái zài chuáng shang.",
     "exVi": "Tôi vẫn còn trên giường.",
-    "imagePrompt": "Flat vector illustration of tidy wooden bed with soft white pillows, light background, no text",
     "imageKeyword": "bed bedroom sleep"
   },
   {
@@ -1412,7 +1312,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "超市很近，走路去吧。",
     "exPy": "Chāoshì hěn jìn, zǒulù qù ba.",
     "exVi": "Siêu thị gần lắm, đi bộ đi.",
-    "imagePrompt": "Flat vector illustration of house and nearby supermarket just steps apart, light background, no text",
     "imageKeyword": "near close distance"
   },
   {
@@ -1426,7 +1325,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "机场很远吗？",
     "exPy": "Jīchǎng hěn yuǎn ma?",
     "exVi": "Sân bay có xa không?",
-    "imagePrompt": "Flat vector illustration of long winding road leading toward distant airport, light background, no text",
     "imageKeyword": "far distant horizon"
   },
   {
@@ -1440,7 +1338,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我家离这儿不远。",
     "exPy": "Wǒ jiā lí zhèr bù yuǎn.",
     "exVi": "Nhà tôi cách đây không xa.",
-    "imagePrompt": "Flat vector illustration of dotted line measuring distance between two houses, light background, no text",
     "imageKeyword": "distance apart away"
   },
   {
@@ -1454,7 +1351,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "桌子上面有书。",
     "exPy": "Zhuōzi shàngmiàn yǒu shū.",
     "exVi": "Trên bàn có sách.",
-    "imagePrompt": "Flat vector illustration of a cube highlighting its top surface plane, light background, no text",
     "imageKeyword": "surface side direction"
   },
   {
@@ -1468,7 +1364,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他走出了教室。",
     "exPy": "Tā zǒuchū le jiàoshì.",
     "exVi": "Anh ấy đã đi ra khỏi lớp học.",
-    "imagePrompt": "Flat vector illustration of student stepping outward through a classroom door, light background, no text",
     "imageKeyword": "exit go out"
   },
   {
@@ -1482,7 +1377,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "请进！",
     "exPy": "Qǐng jìn!",
     "exVi": "Mời vào!",
-    "imagePrompt": "Flat vector illustration of person welcoming guests stepping inside a room, light background, no text",
     "imageKeyword": "enter go in"
   },
   {
@@ -1496,7 +1390,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他从房间里出来了。",
     "exPy": "Tā cóng fángjiān lǐ chūlái le.",
     "exVi": "Anh ấy từ trong phòng đi ra.",
-    "imagePrompt": "Flat vector illustration of person walking out of room doorway, light background, no text",
     "imageKeyword": "come out exit"
   },
   {
@@ -1510,7 +1403,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他出去了。",
     "exPy": "Tā chūqù le.",
     "exVi": "Anh ấy ra ngoài rồi.",
-    "imagePrompt": "Flat vector illustration of person walking outdoors away from front door, light background, no text",
     "imageKeyword": "go out outside"
   },
   {
@@ -1524,7 +1416,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "外面冷，进来吧。",
     "exPy": "Wàimiàn lěng, jìnlái ba.",
     "exVi": "Ngoài trời lạnh, vào trong đi.",
-    "imagePrompt": "Flat vector illustration of friend stepping inside from chilly outdoor weather, light background, no text",
     "imageKeyword": "come in enter"
   },
   {
@@ -1538,7 +1429,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我们进去看看。",
     "exPy": "Wǒmen jìnqù kànkan.",
     "exVi": "Chúng ta vào trong xem thử.",
-    "imagePrompt": "Flat vector illustration of two friends walking inward into a cafe, light background, no text",
     "imageKeyword": "go inside enter"
   },
   {
@@ -1552,7 +1442,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "爸爸回来了。",
     "exPy": "Bàba huílái le.",
     "exVi": "Bố về rồi.",
-    "imagePrompt": "Flat vector illustration of father arriving back home carrying a bag, light background, no text",
     "imageKeyword": "come back return"
   },
   {
@@ -1566,7 +1455,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他回去了。",
     "exPy": "Tā huíqù le.",
     "exVi": "Anh ấy về rồi.",
-    "imagePrompt": "Flat vector illustration of person walking back toward their distant home, light background, no text",
     "imageKeyword": "go back return"
   },
   {
@@ -1580,7 +1468,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "快上来！",
     "exPy": "Kuài shànglái!",
     "exVi": "Mau lên đây!",
-    "imagePrompt": "Flat vector illustration of person climbing stairs upward toward the viewer, light background, no text",
     "imageKeyword": "come up stairs"
   },
   {
@@ -1594,7 +1481,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我们上去吧。",
     "exPy": "Wǒmen shàngqù ba.",
     "exVi": "Chúng ta lên trên đó đi.",
-    "imagePrompt": "Flat vector illustration of two people walking up building stairs, light background, no text",
     "imageKeyword": "go up stairs"
   },
   {
@@ -1608,7 +1494,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "下来吧！",
     "exPy": "Xiàlái ba!",
     "exVi": "Xuống đây đi!",
-    "imagePrompt": "Flat vector illustration of someone walking down stairs toward the ground, light background, no text",
     "imageKeyword": "come down stairs"
   },
   {
@@ -1622,7 +1507,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你下去看看。",
     "exPy": "Nǐ xiàqù kànkan.",
     "exVi": "Bạn xuống dưới xem thử.",
-    "imagePrompt": "Flat vector illustration of person stepping downward to check lower level, light background, no text",
     "imageKeyword": "go down stairs"
   },
   {
@@ -1636,7 +1520,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他跑过来了。",
     "exPy": "Tā pǎo guòlái le.",
     "exVi": "Anh ấy chạy lại đây rồi.",
-    "imagePrompt": "Flat vector illustration of smiling friend jogging closer across the street, light background, no text",
     "imageKeyword": "come over approach"
   },
   {
@@ -1650,7 +1533,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他起来了。",
     "exPy": "Tā qǐlái le.",
     "exVi": "Anh ấy dậy rồi.",
-    "imagePrompt": "Flat vector illustration of a person standing up from a chair, light background, no text",
     "imageKeyword": "get up stand"
   },
   {
@@ -1664,7 +1546,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我们走过去吧。",
     "exPy": "Wǒmen zǒu guòqù ba.",
     "exVi": "Chúng ta đi bộ qua đó nhé.",
-    "imagePrompt": "Flat vector illustration of two pedestrians walking across city street, light background, no text",
     "imageKeyword": "go over cross"
   },
   {
@@ -1678,7 +1559,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "过了这条路就到了。",
     "exPy": "Guò le zhè tiáo lù jiù dào le.",
     "exVi": "Qua con đường này là tới nơi.",
-    "imagePrompt": "Flat vector illustration of a pedestrian crossing a clear striped crosswalk, light background, no text",
     "imageKeyword": "cross pass street"
   },
   {
@@ -1692,7 +1572,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我七点出门。",
     "exPy": "Wǒ qī diǎn chūmén.",
     "exVi": "Tôi ra khỏi nhà lúc bảy giờ.",
-    "imagePrompt": "Flat vector illustration of person stepping out the front door morning, light background, no text",
     "imageKeyword": "leave home exit"
   },
   {
@@ -1706,7 +1585,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "狗跑出去了。",
     "exPy": "Gǒu pǎo chūqù le.",
     "exVi": "Con chó chạy ra ngoài rồi.",
-    "imagePrompt": "Flat vector illustration of a playful puppy running across green grass, light background, no text",
     "imageKeyword": "run jogging fast"
   },
   {
@@ -1720,7 +1598,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我们走吧。",
     "exPy": "Wǒmen zǒu ba.",
     "exVi": "Chúng ta đi thôi.",
-    "imagePrompt": "Flat vector illustration of friends walking together down sunny street, light background, no text",
     "imageKeyword": "walk stroll go"
   },
   {
@@ -1734,7 +1611,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "别动！",
     "exPy": "Bié dòng!",
     "exVi": "Đừng động đậy!",
-    "imagePrompt": "Flat vector illustration of a hand reaching out showing slight motion, light background, no text",
     "imageKeyword": "move action touch"
   },
   {
@@ -1748,7 +1624,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你往哪儿走？",
     "exPy": "Nǐ wǎng nǎr zǒu?",
     "exVi": "Bạn đi về hướng nào?",
-    "imagePrompt": "Flat vector illustration of signpost pointing forward along a walking path, light background, no text",
     "imageKeyword": "toward direction sign"
   },
   {
@@ -1762,7 +1637,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你喜欢什么运动？",
     "exPy": "Nǐ xǐhuan shénme yùndòng?",
     "exVi": "Bạn thích môn thể thao nào?",
-    "imagePrompt": "Flat vector illustration of sporty person stretching outdoors in sneakers, light background, no text",
     "imageKeyword": "sports exercise fitness"
   },
   {
@@ -1776,7 +1650,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我每天早上跑步。",
     "exPy": "Wǒ měitiān zǎoshang pǎobù.",
     "exVi": "Sáng nào tôi cũng chạy bộ.",
-    "imagePrompt": "Flat vector illustration of runner jogging along a sunny park trail, light background, no text",
     "imageKeyword": "jogging running morning"
   },
   {
@@ -1790,7 +1663,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你会游泳吗？",
     "exPy": "Nǐ huì yóuyǒng ma?",
     "exVi": "Bạn biết bơi không?",
-    "imagePrompt": "Flat vector illustration of a swimmer gliding across blue pool lanes, light background, no text",
     "imageKeyword": "swimming pool water"
   },
   {
@@ -1804,7 +1676,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我游了一个小时。",
     "exPy": "Wǒ yóu le yí gè xiǎoshí.",
     "exVi": "Tôi đã bơi một tiếng.",
-    "imagePrompt": "Flat vector illustration of swimmers enjoying blue water in a pool, light background, no text",
     "imageKeyword": "swim pool water"
   },
   {
@@ -1818,7 +1689,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我们去踢足球吧。",
     "exPy": "Wǒmen qù tī zúqiú ba.",
     "exVi": "Chúng ta đi đá bóng nhé.",
-    "imagePrompt": "Flat vector illustration of friends kicking a classic soccer ball, light background, no text",
     "imageKeyword": "kick football soccer"
   },
   {
@@ -1832,7 +1702,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他很喜欢足球。",
     "exPy": "Tā hěn xǐhuan zúqiú.",
     "exVi": "Anh ấy rất thích bóng đá.",
-    "imagePrompt": "Flat vector illustration of classic leather soccer ball on grass, light background, no text",
     "imageKeyword": "soccer football sport"
   },
   {
@@ -1846,7 +1715,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他在打篮球。",
     "exPy": "Tā zài dǎ lánqiú.",
     "exVi": "Anh ấy đang chơi bóng rổ.",
-    "imagePrompt": "Flat vector illustration of an orange basketball bouncing near a hoop, light background, no text",
     "imageKeyword": "basketball sport court"
   },
   {
@@ -1860,7 +1728,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这个球是谁的？",
     "exPy": "Zhège qiú shì shéi de?",
     "exVi": "Quả bóng này của ai?",
-    "imagePrompt": "Flat vector illustration of colorful round sports ball resting on floor, light background, no text",
     "imageKeyword": "ball sport game"
   },
   {
@@ -1874,7 +1741,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "跳舞是我的爱好。",
     "exPy": "Tiàowǔ shì wǒ de àihào.",
     "exVi": "Khiêu vũ là sở thích của tôi.",
-    "imagePrompt": "Flat vector illustration of two joyful dancers moving gracefully to music, light background, no text",
     "imageKeyword": "dance dancing music"
   },
   {
@@ -1888,7 +1754,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这是我画的。",
     "exPy": "Zhè shì wǒ huà de.",
     "exVi": "Đây là tranh tôi vẽ.",
-    "imagePrompt": "Flat vector illustration of paintbrush sketching colorful trees on white canvas, light background, no text",
     "imageKeyword": "painting drawing art"
   },
   {
@@ -1902,7 +1767,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我每天上网。",
     "exPy": "Wǒ měitiān shàngwǎng.",
     "exVi": "Ngày nào tôi cũng lên mạng.",
-    "imagePrompt": "Flat vector illustration of a person browsing websites on a laptop, light background, no text",
     "imageKeyword": "internet online laptop"
   },
   {
@@ -1916,7 +1780,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我在网上买衣服。",
     "exPy": "Wǒ zài wǎngshang mǎi yīfu.",
     "exVi": "Tôi mua quần áo trên mạng.",
-    "imagePrompt": "Flat vector illustration of shopping cart icon glowing on laptop screen, light background, no text",
     "imageKeyword": "online shopping web"
   },
   {
@@ -1930,7 +1793,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我们打球吧。",
     "exPy": "Wǒmen dǎ qiú ba.",
     "exVi": "Chúng ta chơi bóng nhé.",
-    "imagePrompt": "Flat vector illustration of two friends playing energetic ball game, light background, no text",
     "imageKeyword": "play ball game"
   },
   {
@@ -1944,7 +1806,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "请打开门。",
     "exPy": "Qǐng dǎkāi mén.",
     "exVi": "Hãy mở cửa ra.",
-    "imagePrompt": "Flat vector illustration of two hands swinging open a wooden door, light background, no text",
     "imageKeyword": "open door unlock"
   },
   {
@@ -1958,7 +1819,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我在洗衣服。",
     "exPy": "Wǒ zài xǐ yīfu.",
     "exVi": "Tôi đang giặt quần áo.",
-    "imagePrompt": "Flat vector illustration of clean shirts soaking inside a laundry basin, light background, no text",
     "imageKeyword": "wash laundry clean"
   },
   {
@@ -1972,7 +1832,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我们一起过年。",
     "exPy": "Wǒmen yìqǐ guònián.",
     "exVi": "Chúng ta cùng đón Tết.",
-    "imagePrompt": "Flat vector illustration of cheerful family celebrating Lunar New Year together, light background, no text",
     "imageKeyword": "lunar new year"
   },
   {
@@ -1986,7 +1845,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你能帮我吗？",
     "exPy": "Nǐ néng bāng wǒ ma?",
     "exVi": "Bạn giúp tôi được không?",
-    "imagePrompt": "Flat vector illustration of friend lending a helping hand with boxes, light background, no text",
     "imageKeyword": "help support friend"
   },
   {
@@ -2000,7 +1858,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "谢谢你帮忙。",
     "exPy": "Xièxie nǐ bāngmáng.",
     "exVi": "Cảm ơn bạn đã giúp đỡ.",
-    "imagePrompt": "Flat vector illustration of two colleagues cooperating to finish a task, light background, no text",
     "imageKeyword": "assist teamwork help"
   },
   {
@@ -2014,7 +1871,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "等一下！",
     "exPy": "Děng yíxià!",
     "exVi": "Đợi một chút!",
-    "imagePrompt": "Flat vector illustration of a person glancing at watch while waiting, light background, no text",
     "imageKeyword": "wait waiting queue"
   },
   {
@@ -2028,7 +1884,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你准备好了吗？",
     "exPy": "Nǐ zhǔnbèi hǎo le ma?",
     "exVi": "Bạn chuẩn bị xong chưa?",
-    "imagePrompt": "Flat vector illustration of a traveler packing and checking a list, light background, no text",
     "imageKeyword": "prepare ready checklist"
   },
   {
@@ -2042,7 +1897,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我们开始上课吧。",
     "exPy": "Wǒmen kāishǐ shàngkè ba.",
     "exVi": "Chúng ta bắt đầu vào học nhé.",
-    "imagePrompt": "Flat vector illustration of starting whistle and timer beginning a class, light background, no text",
     "imageKeyword": "start begin launch"
   },
   {
@@ -2056,7 +1910,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我吃完饭了。",
     "exPy": "Wǒ chīwán fàn le.",
     "exVi": "Tôi ăn cơm xong rồi.",
-    "imagePrompt": "Flat vector illustration of an empty clean plate after finishing dinner, light background, no text",
     "imageKeyword": "finish complete done"
   },
   {
@@ -2070,7 +1923,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我告诉你一件事。",
     "exPy": "Wǒ gàosu nǐ yí jiàn shì.",
     "exVi": "Tôi kể bạn nghe một chuyện.",
-    "imagePrompt": "Flat vector illustration of two friends leaning close sharing news, light background, no text",
     "imageKeyword": "tell speak share"
   },
   {
@@ -2084,7 +1936,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你有什么事情吗？",
     "exPy": "Nǐ yǒu shénme shìqing ma?",
     "exVi": "Bạn có việc gì không?",
-    "imagePrompt": "Flat vector illustration of a neat clipboard listing several daily tasks, light background, no text",
     "imageKeyword": "matter task affair"
   },
   {
@@ -2098,7 +1949,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "吃饭时别说话。",
     "exPy": "Chīfàn shí bié shuōhuà.",
     "exVi": "Lúc ăn đừng nói chuyện.",
-    "imagePrompt": "Flat vector illustration of a wall clock marking a specific moment, light background, no text",
     "imageKeyword": "time moment clock"
   },
   {
@@ -2112,7 +1962,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "下周见！",
     "exPy": "Xià zhōu jiàn!",
     "exVi": "Tuần sau gặp nhé!",
-    "imagePrompt": "Flat vector illustration of a weekly calendar page highlighting seven days, light background, no text",
     "imageKeyword": "week calendar schedule"
   },
   {
@@ -2126,7 +1975,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我等了一会儿。",
     "exPy": "Wǒ děng le yíhuìr.",
     "exVi": "Tôi đã đợi một lúc.",
-    "imagePrompt": "Flat vector illustration of a small hourglass showing a brief moment, light background, no text",
     "imageKeyword": "short while moment"
   },
   {
@@ -2140,7 +1988,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他已经走了。",
     "exPy": "Tā yǐjīng zǒu le.",
     "exVi": "Anh ấy đi rồi.",
-    "imagePrompt": "Flat vector illustration of a green checkmark showing a completed task, light background, no text",
     "imageKeyword": "already done complete"
   },
   {
@@ -2154,7 +2001,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我经常喝茶。",
     "exPy": "Wǒ jīngcháng hē chá.",
     "exVi": "Tôi thường uống trà.",
-    "imagePrompt": "Flat vector illustration of a repeating calendar loop indicating frequent habit, light background, no text",
     "imageKeyword": "often frequent habit"
   },
   {
@@ -2168,7 +2014,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我有时去游泳。",
     "exPy": "Wǒ yǒushí qù yóuyǒng.",
     "exVi": "Thỉnh thoảng tôi đi bơi.",
-    "imagePrompt": "Flat vector illustration of scattered calendar dots marking occasional activities, light background, no text",
     "imageKeyword": "sometimes occasional time"
   },
   {
@@ -2182,7 +2027,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我快要到了。",
     "exPy": "Wǒ kuàiyào dào le.",
     "exVi": "Tôi sắp đến rồi.",
-    "imagePrompt": "Flat vector illustration of a train approaching close to station platform, light background, no text",
     "imageKeyword": "soon almost arriving"
   },
   {
@@ -2196,7 +2040,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这是我第一次来。",
     "exPy": "Zhè shì wǒ dì-yī cì lái.",
     "exVi": "Đây là lần đầu tôi đến.",
-    "imagePrompt": "Flat vector illustration of footprints showing numbered sequence of visits, light background, no text",
     "imageKeyword": "time frequency count"
   },
   {
@@ -2210,7 +2053,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他正吃饭呢。",
     "exPy": "Tā zhèng chīfàn ne.",
     "exVi": "Anh ấy đang ăn cơm.",
-    "imagePrompt": "Flat vector illustration of a person actively eating dinner right now, light background, no text",
     "imageKeyword": "ongoing action now"
   },
   {
@@ -2224,7 +2066,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他坐着看书。",
     "exPy": "Tā zuòzhe kàn shū.",
     "exVi": "Anh ấy ngồi đọc sách.",
-    "imagePrompt": "Flat vector illustration of a reader sitting holding an open book, light background, no text",
     "imageKeyword": "continuous state reading"
   },
   {
@@ -2238,7 +2079,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我看过这本书。",
     "exPy": "Wǒ kànguo zhè běn shū.",
     "exVi": "Tôi từng đọc cuốn sách này.",
-    "imagePrompt": "Flat vector illustration of passport stamped from a previous memorable trip, light background, no text",
     "imageKeyword": "experience past memory"
   },
   {
@@ -2252,7 +2092,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他八点就到了。",
     "exPy": "Tā bā diǎn jiù dào le.",
     "exVi": "Mới tám giờ anh ấy đã đến rồi.",
-    "imagePrompt": "Flat vector illustration of clock showing early arrival right on time, light background, no text",
     "imageKeyword": "early promptly then"
   },
   {
@@ -2266,7 +2105,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我每天七点起床。",
     "exPy": "Wǒ měitiān qī diǎn qǐchuáng.",
     "exVi": "Ngày nào tôi cũng dậy lúc bảy giờ.",
-    "imagePrompt": "Flat vector illustration of identical alarm clocks for daily mornings, light background, no text",
     "imageKeyword": "every each daily"
   },
   {
@@ -2280,7 +2118,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你的汉语很不错。",
     "exPy": "Nǐ de Hànyǔ hěn búcuò.",
     "exVi": "Tiếng Trung của bạn khá tốt.",
-    "imagePrompt": "Flat vector illustration of smiling thumbs up sign showing great approval, light background, no text",
     "imageKeyword": "good nice thumbsup"
   },
   {
@@ -2294,7 +2131,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这个字写错了。",
     "exPy": "Zhège zì xiěcuò le.",
     "exVi": "Chữ này viết sai rồi.",
-    "imagePrompt": "Flat vector illustration of red cross mark next to misspelled text, light background, no text",
     "imageKeyword": "wrong error mistake"
   },
   {
@@ -2308,7 +2144,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "手机坏了。",
     "exPy": "Shǒujī huài le.",
     "exVi": "Điện thoại hỏng rồi.",
-    "imagePrompt": "Flat vector illustration of a cracked smartphone screen showing broken gadget, light background, no text",
     "imageKeyword": "broken bad damaged"
   },
   {
@@ -2322,7 +2157,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你快一点儿！",
     "exPy": "Nǐ kuài yìdiǎnr!",
     "exVi": "Bạn nhanh lên chút!",
-    "imagePrompt": "Flat vector illustration of a sleek speeding rocket showing rapid motion, light background, no text",
     "imageKeyword": "fast quick speed"
   },
   {
@@ -2336,7 +2170,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "请说慢一点儿。",
     "exPy": "Qǐng shuō màn yìdiǎnr.",
     "exVi": "Xin nói chậm một chút.",
-    "imagePrompt": "Flat vector illustration of a calm turtle moving along a path, light background, no text",
     "imageKeyword": "slow gentle snail"
   },
   {
@@ -2350,7 +2183,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这条路很长。",
     "exPy": "Zhè tiáo lù hěn cháng.",
     "exVi": "Con đường này rất dài.",
-    "imagePrompt": "Flat vector illustration of long ribbon stretched across a wooden table, light background, no text",
     "imageKeyword": "long length ribbon"
   },
   {
@@ -2364,7 +2196,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你多高？",
     "exPy": "Nǐ duō gāo?",
     "exVi": "Bạn cao bao nhiêu?",
-    "imagePrompt": "Flat vector illustration of a tall pine tree towering above bushes, light background, no text",
     "imageKeyword": "tall high height"
   },
   {
@@ -2378,7 +2209,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "生日快乐！",
     "exPy": "Shēngrì kuàilè!",
     "exVi": "Chúc mừng sinh nhật!",
-    "imagePrompt": "Flat vector illustration of colorful confetti floating around a joyful celebration, light background, no text",
     "imageKeyword": "happy joyful party"
   },
   {
@@ -2392,7 +2222,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这本书很有意思。",
     "exPy": "Zhè běn shū hěn yǒu yìsi.",
     "exVi": "Cuốn sách này rất thú vị.",
-    "imagePrompt": "Flat vector illustration of engrossed reader smiling over an exciting book, light background, no text",
     "imageKeyword": "interesting fun engaging"
   },
   {
@@ -2406,7 +2235,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这个电影没意思。",
     "exPy": "Zhège diànyǐng méi yìsi.",
     "exVi": "Bộ phim này chán quá.",
-    "imagePrompt": "Flat vector illustration of yawning viewer bored by a dull screen, light background, no text",
     "imageKeyword": "boring dull uninterested"
   },
   {
@@ -2420,7 +2248,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "不好意思，我来晚了。",
     "exPy": "Bù hǎoyìsi, wǒ lái wǎn le.",
     "exVi": "Xin lỗi, tôi đến muộn.",
-    "imagePrompt": "Flat vector illustration of a shy person apologizing with bowed head, light background, no text",
     "imageKeyword": "embarrassed sorry polite"
   },
   {
@@ -2434,7 +2261,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "明天可能下雨。",
     "exPy": "Míngtiān kěnéng xià yǔ.",
     "exVi": "Ngày mai có thể sẽ mưa.",
-    "imagePrompt": "Flat vector illustration of a weather cloud with a question icon, light background, no text",
     "imageKeyword": "maybe possible uncertain"
   },
   {
@@ -2448,7 +2274,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "希望你喜欢。",
     "exPy": "Xīwàng nǐ xǐhuan.",
     "exVi": "Hy vọng bạn thích.",
-    "imagePrompt": "Flat vector illustration of a person gazing optimistically toward bright sunrise, light background, no text",
     "imageKeyword": "hope wish dream"
   },
   {
@@ -2462,7 +2287,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你最喜欢什么？",
     "exPy": "Nǐ zuì xǐhuan shénme?",
     "exVi": "Bạn thích gì nhất?",
-    "imagePrompt": "Flat vector illustration of golden crown resting atop a winning podium, light background, no text",
     "imageKeyword": "most best top"
   },
   {
@@ -2476,7 +2300,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他笑了。",
     "exPy": "Tā xiào le.",
     "exVi": "Anh ấy cười.",
-    "imagePrompt": "Flat vector illustration of a joyful person laughing with smile, light background, no text",
     "imageKeyword": "laugh smile happy"
   },
   {
@@ -2490,7 +2313,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这儿真漂亮啊！",
     "exPy": "Zhèr zhēn piàoliang a!",
     "exVi": "Ở đây đẹp thật đấy!",
-    "imagePrompt": "Flat vector illustration of cheerful speaker expressing surprise at scenic view, light background, no text",
     "imageKeyword": "exclamation surprise speech"
   },
   {
@@ -2504,7 +2326,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你汉语说得很好。",
     "exPy": "Nǐ Hànyǔ shuō de hěn hǎo.",
     "exVi": "Bạn nói tiếng Trung rất giỏi.",
-    "imagePrompt": "Flat vector illustration of link arrow connecting an action to praise, light background, no text",
     "imageKeyword": "grammar particle link"
   },
   {
@@ -2518,7 +2339,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他高兴地笑了。",
     "exPy": "Tā gāoxìng de xiào le.",
     "exVi": "Anh ấy cười vui vẻ.",
-    "imagePrompt": "Flat vector illustration of a calm walker moving along garden path, light background, no text",
     "imageKeyword": "adverbial manner soft"
   },
   {
@@ -2532,7 +2352,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我比他高。",
     "exPy": "Wǒ bǐ tā gāo.",
     "exVi": "Tôi cao hơn anh ấy.",
-    "imagePrompt": "Flat vector illustration of two bars side by side comparing heights, light background, no text",
     "imageKeyword": "compare comparison chart"
   },
   {
@@ -2546,7 +2365,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我跟你一起去。",
     "exPy": "Wǒ gēn nǐ yìqǐ qù.",
     "exVi": "Tôi đi cùng bạn.",
-    "imagePrompt": "Flat vector illustration of two friends walking side by side together, light background, no text",
     "imageKeyword": "together with friend"
   },
   {
@@ -2560,7 +2378,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你从哪儿来？",
     "exPy": "Nǐ cóng nǎr lái?",
     "exVi": "Bạn từ đâu đến?",
-    "imagePrompt": "Flat vector illustration of curved arrow starting from a map pin, light background, no text",
     "imageKeyword": "from origin start"
   },
   {
@@ -2574,7 +2391,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "妈妈让我回家。",
     "exPy": "Māma ràng wǒ huí jiā.",
     "exVi": "Mẹ bảo tôi về nhà.",
-    "imagePrompt": "Flat vector illustration of a parent kindly guiding a child homeward, light background, no text",
     "imageKeyword": "let allow guide"
   },
   {
@@ -2588,7 +2404,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "别说话！",
     "exPy": "Bié shuōhuà!",
     "exVi": "Đừng nói chuyện!",
-    "imagePrompt": "Flat vector illustration of a raised hand signaling to stay quiet, light background, no text",
     "imageKeyword": "dont prohibit stop"
   },
   {
@@ -2602,7 +2417,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "很贵，但很好吃。",
     "exPy": "Hěn guì, dàn hěn hǎochī.",
     "exVi": "Đắt nhưng rất ngon.",
-    "imagePrompt": "Flat vector illustration of fork in the road showing contrasting paths, light background, no text",
     "imageKeyword": "but contrast fork"
   },
   {
@@ -2616,7 +2430,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他很累，但是很高兴。",
     "exPy": "Tā hěn lèi, dànshì hěn gāoxìng.",
     "exVi": "Anh ấy mệt nhưng rất vui.",
-    "imagePrompt": "Flat vector illustration of tired runner still smiling after finishing race, light background, no text",
     "imageKeyword": "however contrast smile"
   },
   {
@@ -2630,7 +2443,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "虽然很贵，但是很好。",
     "exPy": "Suīrán hěn guì, dànshì hěn hǎo.",
     "exVi": "Tuy đắt nhưng rất tốt.",
-    "imagePrompt": "Flat vector illustration of balance scale comparing price and high quality, light background, no text",
     "imageKeyword": "although contrast scale"
   },
   {
@@ -2644,7 +2456,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我病了，所以没有来。",
     "exPy": "Wǒ bìng le, suǒyǐ méiyǒu lái.",
     "exVi": "Tôi bị ốm nên không đến.",
-    "imagePrompt": "Flat vector illustration of cause effect arrow between rain umbrella, light background, no text",
     "imageKeyword": "therefore result arrow"
   },
   {
@@ -2658,7 +2469,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "因为下雨，我没有去。",
     "exPy": "Yīnwèi xià yǔ, wǒ méiyǒu qù.",
     "exVi": "Vì trời mưa nên tôi không đi.",
-    "imagePrompt": "Flat vector illustration of raindrops falling outside explaining why someone stayed, light background, no text",
     "imageKeyword": "because reason rain"
   },
   {
@@ -2672,7 +2482,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你去还是我去？",
     "exPy": "Nǐ qù háishi wǒ qù?",
     "exVi": "Bạn đi hay tôi đi?",
-    "imagePrompt": "Flat vector illustration of two signpost arrows offering two clear choices, light background, no text",
     "imageKeyword": "or choice option"
   },
   {
@@ -2686,7 +2495,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "他没有你那么高。",
     "exPy": "Tā méiyǒu nǐ nàme gāo.",
     "exVi": "Anh ấy không cao bằng bạn.",
-    "imagePrompt": "Flat vector illustration of two people gesturing while comparing height levels, light background, no text",
     "imageKeyword": "so that degree"
   },
   {
@@ -2700,7 +2508,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "别那样说。",
     "exPy": "Bié nàyàng shuō.",
     "exVi": "Đừng nói như thế.",
-    "imagePrompt": "Flat vector illustration of hand pointing toward an example across room, light background, no text",
     "imageKeyword": "like that example"
   },
   {
@@ -2714,7 +2521,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "今天这么冷！",
     "exPy": "Jīntiān zhème lěng!",
     "exVi": "Hôm nay lạnh thế!",
-    "imagePrompt": "Flat vector illustration of a thermometer showing surprisingly chilly winter temperature, light background, no text",
     "imageKeyword": "so very chilly"
   },
   {
@@ -2728,7 +2534,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这样写对吗？",
     "exPy": "Zhèyàng xiě duì ma?",
     "exVi": "Viết thế này có đúng không?",
-    "imagePrompt": "Flat vector illustration of a hand demonstrating how to write neatly, light background, no text",
     "imageKeyword": "this way method"
   },
   {
@@ -2742,7 +2547,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "你为什么不来？",
     "exPy": "Nǐ wèi shénme bù lái?",
     "exVi": "Sao bạn không đến?",
-    "imagePrompt": "Flat vector illustration of a curious person pondering a big question mark, light background, no text",
     "imageKeyword": "why question curious"
   },
   {
@@ -2756,7 +2560,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "我们一起去吧。",
     "exPy": "Wǒmen yìqǐ qù ba.",
     "exVi": "Chúng ta cùng đi nhé.",
-    "imagePrompt": "Flat vector illustration of cheerful friends walking arm in arm together, light background, no text",
     "imageKeyword": "together team friends"
   },
   {
@@ -2770,7 +2573,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "这间教室很大。",
     "exPy": "Zhè jiān jiàoshì hěn dà.",
     "exVi": "Phòng học này rất rộng.",
-    "imagePrompt": "Flat vector illustration of a bright clean classroom interior with desks, light background, no text",
     "imageKeyword": "room classroom interior"
   },
   {
@@ -2784,7 +2586,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "那条鱼很大。",
     "exPy": "Nà tiáo yú hěn dà.",
     "exVi": "Con cá kia to quá.",
-    "imagePrompt": "Flat vector illustration of a sleek blue fish swimming smoothly along a winding river, light background, no text",
     "imageKeyword": "long fish river"
   },
   {
@@ -2798,7 +2599,6 @@ export const HSK2_VOCAB_200: VocabItem[] = [
     "exCn": "那位老师是谁？",
     "exPy": "Nà wèi lǎoshī shì shéi?",
     "exVi": "Thầy giáo kia là ai vậy?",
-    "imagePrompt": "Flat vector illustration of a friendly teacher greeted politely with respect, light background, no text",
     "imageKeyword": "person teacher polite"
   }
 ];

@@ -19,7 +19,7 @@ export const KANGXI_RADICALS_214: KangxiRadical[] = [
   { stt: 4, char: "丿", baseChar: "丿", name: "Phiệt", pinyin: "piě", strokes: 1, semanticGroup: "Ký hiệu nét & Khái niệm", meaning: "Nét sổ xiên qua trái", isCommon: false },
   { stt: 5, char: "乙", baseChar: "乙", name: "Ất", pinyin: "yǐ", strokes: 1, semanticGroup: "Thiên nhiên & Thời gian", meaning: "Vị trí thứ hai trong thiên can", isCommon: false },
   { stt: 6, char: "亅", baseChar: "亅", name: "Quyết", pinyin: "jué", strokes: 1, semanticGroup: "Ký hiệu nét & Khái niệm", meaning: "Nét sổ có móc", isCommon: false },
-  { stt: 7, char: "二", baseChar: "二", name: "Nhị", pinyin: "ér", strokes: 2, semanticGroup: "Ký hiệu nét & Khái niệm", meaning: "Số hai", isCommon: false },
+  { stt: 7, char: "二", baseChar: "二", name: "Nhị", pinyin: "èr", strokes: 2, semanticGroup: "Ký hiệu nét & Khái niệm", meaning: "Số hai", isCommon: false },
   { stt: 8, char: "亠", baseChar: "亠", name: "Đầu", pinyin: "tóu", strokes: 2, semanticGroup: "Con người & Cơ thể", meaning: "Nét trên đầu của một chữ", isCommon: false },
   { stt: 9, char: "人", baseChar: "人", name: "Nhân", pinyin: "rén", strokes: 2, semanticGroup: "Con người & Cơ thể", meaning: "Người", isCommon: true },
   { stt: 10, char: "儿", baseChar: "儿", name: "Nhi", pinyin: "ér", strokes: 2, semanticGroup: "Con người & Cơ thể", meaning: "Trẻ con", isCommon: false },

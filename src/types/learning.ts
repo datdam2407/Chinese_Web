@@ -68,7 +68,6 @@ export interface VocabItem {
   exPy: string;
   exVi: string;
   imageUrl?: string;
-  imagePrompt?: string;
   imageKeyword?: string;
 }
 

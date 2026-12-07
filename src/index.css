@@ -2,8 +2,11 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-chinese: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-chinese: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand: #065f46;
+  --color-brand-hover: #064e3b;
+  --color-accent: #b45309;
 }
 
 @layer base {
@@ -20,9 +23,9 @@
   }
 }
 
-/* Global Pinyin toggle state */
-body.hide-pinyin .pinyin-text {
-  display: none !important;
+/* Global Pinyin toggle scoped to app root (no imperative body mutation) */
+[data-pinyin="hidden"] .pinyin-text {
+  display: none;
 }
 
 /* 3D Flashcard flip utilities */
@@ -41,15 +44,6 @@ body.hide-pinyin .pinyin-text {
 
 .rotate-y-180 {
   transform: rotateY(180deg);
-}
-
-/* Hide horizontal scrollbar on compact mobile tab strip */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
