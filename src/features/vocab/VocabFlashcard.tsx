@@ -10,7 +10,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { useCallback, useEffect } from 'react';
-import type { IndexedVocabItem } from '../../data/vocabData';
+import type { IndexedVocabItem } from '../../data/vocabLoader';
 import { VocabIllustration } from './VocabIllustration';
 
 interface VocabFlashcardProps {
@@ -293,32 +293,58 @@ export function VocabFlashcard({
                 </>
               )}
 
-              <div className="mt-4 w-full p-4 rounded-xl bg-slate-800/90 border border-slate-700/80 text-left space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-emerald-300">
-                    Ví dụ minh họa
+              {currentCard.exCn ? (
+                <div className="mt-4 w-full p-4 rounded-xl bg-slate-800/90 border border-slate-700/80 text-left space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-emerald-300">
+                      Ví dụ minh họa
+                    </span>
+                    <button
+                      type="button"
+                      tabIndex={isFlipped ? 0 : -1}
+                      onClick={() => onSpeak(currentCard.exCn)}
+                      className="pointer-events-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-emerald-700 text-xs font-medium text-white transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                    >
+                      <Volume1 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Nghe câu ví dụ</span>
+                    </button>
+                  </div>
+                  <div
+                    lang="zh-Hans"
+                    className="chinese-text text-base sm:text-lg font-medium text-white"
+                  >
+                    {currentCard.exCn}
+                  </div>
+                  {currentCard.exPy && (
+                    <div className="pinyin-text text-xs text-amber-300">
+                      {currentCard.exPy}
+                    </div>
+                  )}
+                  {currentCard.exVi && (
+                    <div className="text-xs text-slate-300">
+                      {currentCard.exVi}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="mt-4 w-full p-3.5 rounded-xl bg-slate-800/90 border border-slate-700/80 flex items-center justify-between gap-3">
+                  <span className="text-xs text-slate-300 text-left">
+                    Nhẩm lại phát âm chuẩn để ghi nhớ sâu mặt chữ{' '}
+                    <strong lang="zh-Hans" className="text-white font-semibold">
+                      {currentCard.hanzi}
+                    </strong>
                   </span>
                   <button
                     type="button"
                     tabIndex={isFlipped ? 0 : -1}
-                    onClick={() => onSpeak(currentCard.exCn)}
-                    className="pointer-events-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-emerald-700 text-xs font-medium text-white transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                    onClick={() => onSpeak(currentCard.hanzi)}
+                    className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-700 hover:bg-emerald-700 text-xs font-medium text-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                   >
-                    <Volume1 className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Nghe câu ví dụ</span>
+                    <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Nghe lại từ</span>
                   </button>
                 </div>
-                <div
-                  lang="zh-Hans"
-                  className="chinese-text text-base sm:text-lg font-medium text-white"
-                >
-                  {currentCard.exCn}
-                </div>
-                <div className="pinyin-text text-xs text-amber-300">
-                  {currentCard.exPy}
-                </div>
-                <div className="text-xs text-slate-300">{currentCard.exVi}</div>
-              </div>
+              )}
             </div>
 
             <span className="relative z-10 pointer-events-none text-xs text-slate-400 shrink-0">

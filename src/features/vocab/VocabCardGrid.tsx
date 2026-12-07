@@ -1,5 +1,5 @@
 import { Check, Volume1, Volume2 } from 'lucide-react';
-import type { IndexedVocabItem } from '../../data/vocabData';
+import type { IndexedVocabItem } from '../../data/vocabLoader';
 import { VocabIllustration } from './VocabIllustration';
 
 interface VocabCardGridProps {
@@ -22,6 +22,7 @@ export function VocabCardGrid({
       {items.map((item, idx) => {
         const isMastered = masteredSet.has(item.id);
         const isReview = reviewSet.has(item.id);
+        const hasExample = Boolean(item.exCn);
 
         return (
           <article
@@ -104,29 +105,35 @@ export function VocabCardGrid({
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-200/80 space-y-1">
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  lang="zh-Hans"
-                  className="chinese-text text-sm font-medium text-slate-900"
-                >
-                  {item.exCn}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onSpeak(item.exCn)}
-                  title="Nghe câu ví dụ"
-                  aria-label={`Nghe câu ví dụ ${item.exCn}`}
-                  className="text-slate-400 hover:text-emerald-800 shrink-0 p-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
-                >
-                  <Volume1 className="w-4 h-4" aria-hidden="true" />
-                </button>
+            {hasExample && (
+              <div className="pt-3 border-t border-slate-200/80 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    lang="zh-Hans"
+                    className="chinese-text text-sm font-medium text-slate-900"
+                  >
+                    {item.exCn}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onSpeak(item.exCn)}
+                    title="Nghe câu ví dụ"
+                    aria-label={`Nghe câu ví dụ ${item.exCn}`}
+                    className="text-slate-400 hover:text-emerald-800 shrink-0 p-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                  >
+                    <Volume1 className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+                {item.exPy && (
+                  <div className="pinyin-text text-xs text-amber-700">
+                    {item.exPy}
+                  </div>
+                )}
+                {item.exVi && (
+                  <div className="text-xs text-slate-600">{item.exVi}</div>
+                )}
               </div>
-              <div className="pinyin-text text-xs text-amber-700">
-                {item.exPy}
-              </div>
-              <div className="text-xs text-slate-600">{item.exVi}</div>
-            </div>
+            )}
           </article>
         );
       })}

@@ -52,9 +52,15 @@ const BASE_DOCUMENT_TITLE =
 
 const VOCAB_HASH_TO_LEVEL: Record<string, VocabLevel> = {
   'tat-ca': 'ALL',
+  'hsk-1-500-tu': 'HSK 1',
+  'hsk-2-771-tu': 'HSK 2',
+  'hsk-3-301-tu': 'HSK 3',
+  'hsk-4-600-tu': 'HSK 4',
+  'hsk-5-1300-tu': 'HSK 5',
+  'hsk-6-2500-tu': 'HSK 6',
+  // Legacy aliases kept for backward-compatible bookmarks
   'hsk-1-150-tu': 'HSK 1',
   'hsk-2-200-tu': 'HSK 2',
-  // Legacy alias kept for backward-compatible bookmarks
   'hsk-2-300-tu': 'HSK 2',
   'hsk-3-600-tu': 'HSK 3',
   'hsk-4-1200-tu': 'HSK 4',
@@ -64,12 +70,12 @@ const VOCAB_HASH_TO_LEVEL: Record<string, VocabLevel> = {
 
 const VOCAB_LEVEL_TO_HASH: Record<VocabLevel, string> = {
   ALL: 'tat-ca',
-  'HSK 1': 'hsk-1-150-tu',
-  'HSK 2': 'hsk-2-200-tu',
-  'HSK 3': 'hsk-3-600-tu',
-  'HSK 4': 'hsk-4-1200-tu',
-  'HSK 5': 'hsk-5-2500-tu',
-  'HSK 6': 'hsk-6-5000-tu',
+  'HSK 1': 'hsk-1-500-tu',
+  'HSK 2': 'hsk-2-771-tu',
+  'HSK 3': 'hsk-3-301-tu',
+  'HSK 4': 'hsk-4-600-tu',
+  'HSK 5': 'hsk-5-1300-tu',
+  'HSK 6': 'hsk-6-2500-tu',
 };
 
 export const TEXTBOOK_ID_TO_LABEL: Record<TextbookId, string> = {

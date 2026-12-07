@@ -1,5 +1,5 @@
 import { Check, Volume1, Volume2 } from 'lucide-react';
-import type { IndexedVocabItem } from '../../data/vocabData';
+import type { IndexedVocabItem } from '../../data/vocabLoader';
 
 interface VocabTableViewProps {
   topic: string;
@@ -48,6 +48,8 @@ export function VocabTableView({
           {items.map((item, idx) => {
             const isMastered = masteredSet.has(item.id);
             const isReview = reviewSet.has(item.id);
+            const hasExample = Boolean(item.exCn);
+
             return (
               <tr
                 key={item.id}
@@ -83,27 +85,39 @@ export function VocabTableView({
                   )}
                 </td>
                 <td className="py-3.5 px-4 align-top space-y-0.5">
-                  <div className="flex items-start gap-2">
-                    <span
-                      lang="zh-Hans"
-                      className="chinese-text text-sm font-medium text-slate-900"
-                    >
-                      {item.exCn}
+                  {hasExample ? (
+                    <>
+                      <div className="flex items-start gap-2">
+                        <span
+                          lang="zh-Hans"
+                          className="chinese-text text-sm font-medium text-slate-900"
+                        >
+                          {item.exCn}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => onSpeak(item.exCn)}
+                          title="Nghe câu ví dụ"
+                          aria-label={`Nghe câu ví dụ ${item.exCn}`}
+                          className="text-slate-400 hover:text-emerald-800 p-0.5 rounded shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                        >
+                          <Volume1 className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                      {item.exPy && (
+                        <div className="pinyin-text text-xs text-amber-700">
+                          {item.exPy}
+                        </div>
+                      )}
+                      {item.exVi && (
+                        <div className="text-xs text-slate-600">{item.exVi}</div>
+                      )}
+                    </>
+                  ) : (
+                    <span className="text-xs text-slate-400 italic">
+                      Chưa có câu ví dụ — bấm nút loa để nghe phát âm từ
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => onSpeak(item.exCn)}
-                      title="Nghe câu ví dụ"
-                      aria-label={`Nghe câu ví dụ ${item.exCn}`}
-                      className="text-slate-400 hover:text-emerald-800 p-0.5 rounded shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
-                    >
-                      <Volume1 className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
-                  <div className="pinyin-text text-xs text-amber-700">
-                    {item.exPy}
-                  </div>
-                  <div className="text-xs text-slate-600">{item.exVi}</div>
+                  )}
                 </td>
                 <td className="py-3.5 px-4 align-top text-right">
                   <div className="inline-flex items-center gap-1.5">

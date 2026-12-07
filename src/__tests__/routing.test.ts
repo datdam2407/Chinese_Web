@@ -22,12 +22,24 @@ describe('routing utilities', () => {
     expect(hashToRoute('#/trang-chu/unknown')).toBeNull();
   });
 
-  it('supports backward-compatible HSK 2 legacy hash alias', () => {
-    const legacy = hashToRoute('#/tu-vung/hsk-2-300-tu');
-    const canonical = hashToRoute('#/tu-vung/hsk-2-200-tu');
-    expect(legacy?.tab).toBe('tu-vung');
-    expect(legacy?.vocabLevel).toBe('HSK 2');
-    expect(canonical).toEqual(legacy);
+  it('supports backward-compatible legacy HSK 1-6 hash aliases', () => {
+    const cases: [string, string, string][] = [
+      ['#/tu-vung/hsk-1-150-tu', '#/tu-vung/hsk-1-500-tu', 'HSK 1'],
+      ['#/tu-vung/hsk-2-200-tu', '#/tu-vung/hsk-2-771-tu', 'HSK 2'],
+      ['#/tu-vung/hsk-2-300-tu', '#/tu-vung/hsk-2-771-tu', 'HSK 2'],
+      ['#/tu-vung/hsk-3-600-tu', '#/tu-vung/hsk-3-301-tu', 'HSK 3'],
+      ['#/tu-vung/hsk-4-1200-tu', '#/tu-vung/hsk-4-600-tu', 'HSK 4'],
+      ['#/tu-vung/hsk-5-2500-tu', '#/tu-vung/hsk-5-1300-tu', 'HSK 5'],
+      ['#/tu-vung/hsk-6-5000-tu', '#/tu-vung/hsk-6-2500-tu', 'HSK 6'],
+    ];
+
+    for (const [legacyHash, canonicalHash, expectedLevel] of cases) {
+      const legacy = hashToRoute(legacyHash);
+      const canonical = hashToRoute(canonicalHash);
+      expect(legacy?.tab).toBe('tu-vung');
+      expect(legacy?.vocabLevel).toBe(expectedLevel);
+      expect(canonical).toEqual(legacy);
+    }
   });
 
   it('returns null for unknown routes (404 handling)', () => {
@@ -74,7 +86,7 @@ describe('routing utilities', () => {
     expect(crumb).toEqual({
       category: 'Từ Vựng',
       page: 'HSK 3',
-      hash: '/tu-vung/hsk-3-600-tu',
+      hash: '/tu-vung/hsk-3-301-tu',
     });
     expect(getPageTitle(vocabHsk3)).toBe('HSK 3 · Từ Vựng — Hán Ngữ Tự Học');
   });

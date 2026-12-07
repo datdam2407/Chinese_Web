@@ -5,11 +5,12 @@ import {
   ChevronDown,
   LayoutGrid,
   Lightbulb,
+  Loader2,
   RotateCw,
   Table2,
 } from 'lucide-react';
 import { useCallback, useState } from 'react';
-import { VOCAB_LEVEL_COUNTS } from '../../data/vocabStats';
+import { TOTAL_VOCAB_COUNT, VOCAB_LEVEL_COUNTS } from '../../data/vocabStats';
 import type { VocabLevel } from '../../types/learning';
 import { VocabCardGrid } from './VocabCardGrid';
 import { VocabFilterBar } from './VocabFilterBar';
@@ -22,6 +23,8 @@ interface VocabSectionProps {
   onChangeLevel: (level: VocabLevel) => void;
   onSpeak: (text: string) => void;
 }
+
+const fmt = (n: number) => n.toLocaleString('vi-VN');
 
 export function VocabSection({
   levelFilter,
@@ -55,10 +58,10 @@ export function VocabSection({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div className="space-y-1.5">
           <p className="text-xs font-semibold text-emerald-800">
-            Kho từ vựng chuẩn HSK 1–6 · Đã thuộc{' '}
+            Kho {fmt(TOTAL_VOCAB_COUNT)} từ vựng chuẩn HSK 1–6 · Đã thuộc{' '}
             <span className="tabular-nums font-mono">
-              {deck.currentScopeMasteredCount} /{' '}
-              {deck.levelTopicSearchList.length}
+              {fmt(deck.currentScopeMasteredCount)} /{' '}
+              {fmt(deck.levelTopicSearchList.length)}
             </span>{' '}
             từ ({deck.masteredPercent}%)
           </p>
@@ -66,10 +69,14 @@ export function VocabSection({
             Từ vựng tiếng Trung &amp; Luyện tập Flashcard
           </h1>
           <p className="text-sm text-slate-600 max-w-2xl">
-            Tổng hợp {VOCAB_LEVEL_COUNTS['HSK 1']} từ HSK 1,{' '}
-            {VOCAB_LEVEL_COUNTS['HSK 2']} từ HSK 2,{' '}
-            {VOCAB_LEVEL_COUNTS['HSK 3']} từ mới HSK 3 và bộ từ trọng tâm HSK
-            4–6, hỗ trợ tra cứu tức thì và luyện Flashcard 3D có hình minh họa.
+            Đồng bộ trọn bộ {fmt(TOTAL_VOCAB_COUNT)} từ vựng: HSK 1 (
+            {fmt(VOCAB_LEVEL_COUNTS['HSK 1'])}), HSK 2 (
+            {fmt(VOCAB_LEVEL_COUNTS['HSK 2'])}), HSK 3 (
+            {fmt(VOCAB_LEVEL_COUNTS['HSK 3'])}), HSK 4 (
+            {fmt(VOCAB_LEVEL_COUNTS['HSK 4'])}), HSK 5 (
+            {fmt(VOCAB_LEVEL_COUNTS['HSK 5'])}) và HSK 6 (
+            {fmt(VOCAB_LEVEL_COUNTS['HSK 6'])}), kèm Flashcard 3D có hình minh
+            họa theo nghĩa tiếng Việt.
           </p>
         </div>
 
@@ -269,7 +276,36 @@ export function VocabSection({
       </div>
 
       {/* Main Content */}
-      {deck.activeDeck.length === 0 ? (
+      {deck.isLoading ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="py-16 bg-white rounded-xl border border-slate-200 flex flex-col items-center justify-center gap-3 text-slate-600"
+        >
+          <Loader2
+            className="w-6 h-6 text-emerald-700 animate-spin"
+            aria-hidden="true"
+          />
+          <p className="text-sm font-medium">
+            Đang tải danh sách từ vựng{' '}
+            {levelFilter === 'ALL' ? 'HSK 1–6' : levelFilter}…
+          </p>
+        </div>
+      ) : deck.loadError ? (
+        <div
+          role="alert"
+          className="text-center py-12 bg-white rounded-xl border border-amber-200 text-slate-700 text-sm space-y-3"
+        >
+          <p className="font-medium text-amber-800">{deck.loadError}</p>
+          <button
+            type="button"
+            onClick={deck.retryLoad}
+            className="px-4 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+          >
+            Thử tải lại
+          </button>
+        </div>
+      ) : deck.activeDeck.length === 0 ? (
         <div className="text-center py-12 bg-white rounded-xl border border-dashed border-slate-300 text-slate-500 text-sm space-y-2.5">
           <p>Không có từ vựng nào khớp với bộ lọc hiện tại.</p>
           <div className="flex items-center justify-center gap-4">

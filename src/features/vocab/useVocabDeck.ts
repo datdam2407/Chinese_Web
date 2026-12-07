@@ -1,5 +1,9 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { VOCAB_DATA, type IndexedVocabItem } from '../../data/vocabData';
+import {
+  getCachedVocab,
+  loadVocabByLevel,
+  type IndexedVocabItem,
+} from '../../data/vocabLoader';
 import { isStringArray, useLocalStorage } from '../../hooks/useLocalStorage';
 import type { VocabLevel } from '../../types/learning';
 import { normalizePinyin } from '../../utils/pinyin';
@@ -8,6 +12,7 @@ export type MasteryFilter = 'all' | 'review' | 'unmastered' | 'mastered';
 export type ListDisplayStyle = 'table' | 'cards';
 
 export const BATCH_SIZE = 40;
+export const MAX_ALL_BATCH_ITEMS = 200;
 const MASTERED_STORAGE_KEY = 'hanngutuhoc_mastered_vocab';
 const REVIEW_STORAGE_KEY = 'hanngutuhoc_review_vocab';
 
@@ -21,13 +26,22 @@ function shuffleIds(ids: string[]): string[] {
 }
 
 export function useVocabDeck(levelFilter: VocabLevel) {
+  const [levelItems, setLevelItems] = useState<readonly IndexedVocabItem[]>(
+    () => getCachedVocab(levelFilter) ?? []
+  );
+  const [isLoading, setIsLoading] = useState<boolean>(
+    () => getCachedVocab(levelFilter) === null
+  );
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [reloadToken, setReloadToken] = useState(0);
+
   const [searchQuery, setSearchQuery] = useState('');
   const deferredQuery = useDeferredValue(searchQuery);
   const [topicFilter, setTopicFilter] = useState<string>('ALL');
   const [viewMode, setViewMode] = useState<'list' | 'flashcard'>('list');
   const [listStyle, setListStyle] = useState<ListDisplayStyle>('table');
   const [masteryFilter, setMasteryFilter] = useState<MasteryFilter>('all');
-  // Default to first batch (40 items) when list exceeds BATCH_SIZE to avoid rendering 680 DOM rows at once
+  // Default to first batch (40 items) so large levels (up to 5,972 words) render effortlessly
   const [batchIndex, setBatchIndex] = useState<number | 'ALL'>(0);
 
   // Flashcard state
@@ -61,22 +75,52 @@ export function useVocabDeck(levelFilter: VocabLevel) {
     setShuffledOrder(null);
   }, []);
 
-  // Reset sub-filters cleanly when HSK level changes
+  const retryLoad = useCallback(() => {
+    setReloadToken((n) => n + 1);
+  }, []);
+
+  // Load selected HSK level chunk dynamically (cached per level)
   useEffect(() => {
+    let cancelled = false;
     setTopicFilter('ALL');
     setBatchIndex(0);
     setFlashcardIndex(0);
     setIsFlipped(false);
     setShuffledOrder(null);
-  }, [levelFilter]);
 
-  // 1. Filter by selected HSK level
-  const levelItems = useMemo(() => {
-    if (levelFilter === 'ALL') return VOCAB_DATA;
-    return VOCAB_DATA.filter((item) => item.level === levelFilter);
-  }, [levelFilter]);
+    const cached = getCachedVocab(levelFilter);
+    if (cached) {
+      setLevelItems(cached);
+      setIsLoading(false);
+      setLoadError(null);
+      return;
+    }
 
-  // 2. Topics available in selected level
+    setIsLoading(true);
+    setLoadError(null);
+
+    loadVocabByLevel(levelFilter)
+      .then((items) => {
+        if (!cancelled) {
+          setLevelItems(items);
+          setIsLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLoadError(
+            'Không thể tải gói từ vựng lúc này. Vui lòng thử tải lại.'
+          );
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [levelFilter, reloadToken]);
+
+  // 1. Topics available in selected level
   const availableTopics = useMemo(() => {
     const counts = new Map<string, number>();
     for (const item of levelItems) {
@@ -84,20 +128,20 @@ export function useVocabDeck(levelFilter: VocabLevel) {
         counts.set(item.topic, (counts.get(item.topic) ?? 0) + 1);
       }
     }
-    return Array.from(counts.entries()).map(([name, count]) => ({
-      name,
-      count,
-    }));
+    return Array.from(counts.entries())
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count);
   }, [levelItems]);
 
-  // 3. Filter by topic + deferred instant search (using pre-indexed search fields)
+  // 2. Filter by topic + deferred instant search (using pre-indexed search fields)
   const levelTopicSearchList = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
     const qNorm = q ? normalizePinyin(q) : '';
 
     return levelItems.filter((item) => {
       const matchTopic =
-        topicFilter === 'ALL' || (item.topic ?? 'Từ vựng cốt lõi') === topicFilter;
+        topicFilter === 'ALL' ||
+        (item.topic ?? 'Từ vựng tổng hợp & Đời sống') === topicFilter;
       if (!matchTopic) return false;
       if (!q) return true;
 
@@ -111,13 +155,16 @@ export function useVocabDeck(levelFilter: VocabLevel) {
     });
   }, [levelItems, topicFilter, deferredQuery]);
 
-  // 4. Batch chunking
+  // 3. Batch chunking (protect DOM from rendering thousands of rows at once)
   const batchCount = Math.ceil(levelTopicSearchList.length / BATCH_SIZE);
+  const canShowAllBatch = levelTopicSearchList.length <= MAX_ALL_BATCH_ITEMS;
   const effectiveBatchIndex: number | 'ALL' =
     batchCount <= 1
       ? 'ALL'
       : batchIndex === 'ALL'
-        ? 'ALL'
+        ? canShowAllBatch
+          ? 'ALL'
+          : 0
         : Math.min(batchIndex, batchCount - 1);
 
   const batchedList = useMemo(() => {
@@ -128,7 +175,7 @@ export function useVocabDeck(levelFilter: VocabLevel) {
     return levelTopicSearchList.slice(start, start + BATCH_SIZE);
   }, [levelTopicSearchList, effectiveBatchIndex, batchCount]);
 
-  // 5. Mastery status filter using O(1) Set lookups
+  // 4. Mastery status filter using O(1) Set lookups
   const filteredList = useMemo(() => {
     if (masteryFilter === 'all') return batchedList;
     if (masteryFilter === 'mastered') {
@@ -140,7 +187,7 @@ export function useVocabDeck(levelFilter: VocabLevel) {
     return batchedList.filter((item) => !masteredSet.has(item.id));
   }, [batchedList, masteryFilter, masteredSet, reviewSet]);
 
-  // 6. Group filtered list by topic
+  // 5. Group filtered list by topic
   const groupedByTopic = useMemo(() => {
     const map = new Map<string, IndexedVocabItem[]>();
     for (const item of filteredList) {
@@ -158,7 +205,7 @@ export function useVocabDeck(levelFilter: VocabLevel) {
     }));
   }, [filteredList]);
 
-  // 7. Stable shuffled deck: preserves remaining order when cards are marked mastered/review!
+  // 6. Stable shuffled deck: preserves remaining order when cards are marked mastered/review
   const activeDeck = useMemo(() => {
     if (!shuffledOrder) return filteredList;
     const byId = new Map(filteredList.map((item) => [item.id, item]));
@@ -170,12 +217,11 @@ export function useVocabDeck(levelFilter: VocabLevel) {
         byId.delete(id);
       }
     }
-    // Append any newly included items cleanly
     byId.forEach((item) => ordered.push(item));
     return ordered;
   }, [filteredList, shuffledOrder]);
 
-  // Clamp index safely when deck shrinks (e.g. marking a card mastered in 'unmastered' filter)
+  // Clamp index safely when deck shrinks
   const safeIndex =
     activeDeck.length > 0 ? Math.min(flashcardIndex, activeDeck.length - 1) : 0;
   const currentCard = activeDeck[safeIndex];
@@ -271,7 +317,7 @@ export function useVocabDeck(levelFilter: VocabLevel) {
   const startFlashcardForTopic = useCallback((topicName?: string) => {
     if (topicName) {
       setTopicFilter(topicName);
-      setBatchIndex('ALL');
+      setBatchIndex(0);
     }
     setFlashcardIndex(0);
     setIsFlipped(false);
@@ -281,6 +327,9 @@ export function useVocabDeck(levelFilter: VocabLevel) {
   }, []);
 
   return {
+    isLoading,
+    loadError,
+    retryLoad,
     searchQuery,
     topicFilter,
     viewMode,
@@ -290,6 +339,7 @@ export function useVocabDeck(levelFilter: VocabLevel) {
     masteryFilter,
     batchIndex: effectiveBatchIndex,
     batchCount,
+    canShowAllBatch,
     flashcardIndex: safeIndex,
     setFlashcardIndex,
     isFlipped,

@@ -150,7 +150,7 @@ export function HomeSection({
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-slate-200">
             <div>
               <div className="text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums font-mono">
-                {TOTAL_VOCAB_COUNT}+
+                {TOTAL_VOCAB_COUNT.toLocaleString('vi-VN')}
               </div>
               <div className="text-xs sm:text-sm text-slate-500 mt-1">
                 Từ vựng Flashcard HSK 1–6

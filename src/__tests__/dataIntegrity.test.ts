@@ -6,19 +6,33 @@ import { GRAMMAR_DATA, GRAMMAR_QUIZZES } from '../data/grammarData';
 import { KANGXI_RADICALS_214 } from '../data/radicals214Data';
 import { READING_PASSAGES } from '../data/selfStudyData';
 import { TEXTBOOKS_DATA } from '../data/textbooksData';
-import { VOCAB_DATA } from '../data/vocabData';
+import { HSK_LEVEL_ORDER, loadVocabByLevel } from '../data/vocabLoader';
 import { TOTAL_VOCAB_COUNT, VOCAB_LEVEL_COUNTS } from '../data/vocabStats';
 
 describe('learning data integrity', () => {
-  it('keeps VOCAB_LEVEL_COUNTS and TOTAL_VOCAB_COUNT synced with VOCAB_DATA', () => {
-    expect(VOCAB_DATA.length).toBe(TOTAL_VOCAB_COUNT);
+  it('keeps VOCAB_LEVEL_COUNTS and TOTAL_VOCAB_COUNT synced with all 6 lazy HSK chunks', async () => {
+    const allVocab = await loadVocabByLevel('ALL');
+    expect(allVocab.length).toBe(TOTAL_VOCAB_COUNT);
+    expect(TOTAL_VOCAB_COUNT).toBe(5972);
 
-    const ids = new Set(VOCAB_DATA.map((v) => v.id));
-    expect(ids.size).toBe(VOCAB_DATA.length);
+    const ids = new Set(allVocab.map((v) => v.id));
+    expect(ids.size).toBe(allVocab.length);
 
-    for (const [level, expectedCount] of Object.entries(VOCAB_LEVEL_COUNTS)) {
-      const actualCount = VOCAB_DATA.filter((v) => v.level === level).length;
-      expect(actualCount, `Mismatch for ${level}`).toBe(expectedCount);
+    for (const level of HSK_LEVEL_ORDER) {
+      const levelItems = await loadVocabByLevel(level);
+      expect(levelItems.length, `Mismatch for ${level}`).toBe(
+        VOCAB_LEVEL_COUNTS[level]
+      );
+      for (const item of levelItems) {
+        expect(item.level).toBe(level);
+        expect(item.hanzi.trim().length, `Empty hanzi on ${item.id}`).toBeGreaterThan(0);
+        expect(item.pinyin.trim().length, `Empty pinyin on ${item.id}`).toBeGreaterThan(0);
+        expect(item.meaning.trim().length, `Empty meaning on ${item.id}`).toBeGreaterThan(0);
+        expect(item.pos.trim().length, `Empty pos on ${item.id}`).toBeGreaterThan(0);
+        expect((item.topic ?? '').trim().length, `Empty topic on ${item.id}`).toBeGreaterThan(0);
+        expect(item.hanzi, `Replacement char on ${item.id}`).not.toContain('\ufffd');
+        expect(item.meaning, `Replacement char on ${item.id}`).not.toContain('\ufffd');
+      }
     }
   });
 

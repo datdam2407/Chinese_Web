@@ -192,27 +192,27 @@ export const DIRECTORY_CARDS: DirectoryCard[] = [
     defaultRoute: { tab: 'tu-vung', vocabLevel: 'HSK 1' },
     links: [
       {
-        label: `HSK 1: ${VOCAB_LEVEL_COUNTS['HSK 1']} từ`,
+        label: `HSK 1: ${VOCAB_LEVEL_COUNTS['HSK 1'].toLocaleString('vi-VN')} từ cơ bản`,
         route: { tab: 'tu-vung', vocabLevel: 'HSK 1' },
       },
       {
-        label: `HSK 2: ${VOCAB_LEVEL_COUNTS['HSK 2']} từ`,
+        label: `HSK 2: ${VOCAB_LEVEL_COUNTS['HSK 2'].toLocaleString('vi-VN')} từ quan trọng`,
         route: { tab: 'tu-vung', vocabLevel: 'HSK 2' },
       },
       {
-        label: `HSK 3: ${VOCAB_LEVEL_COUNTS['HSK 3']} từ mới`,
+        label: `HSK 3: ${VOCAB_LEVEL_COUNTS['HSK 3'].toLocaleString('vi-VN')} từ vựng`,
         route: { tab: 'tu-vung', vocabLevel: 'HSK 3' },
       },
       {
-        label: `HSK 4: ${VOCAB_LEVEL_COUNTS['HSK 4']} từ trọng tâm (đang cập nhật)`,
+        label: `HSK 4: ${VOCAB_LEVEL_COUNTS['HSK 4'].toLocaleString('vi-VN')} từ vựng`,
         route: { tab: 'tu-vung', vocabLevel: 'HSK 4' },
       },
       {
-        label: `HSK 5: ${VOCAB_LEVEL_COUNTS['HSK 5']} từ trọng tâm (đang cập nhật)`,
+        label: `HSK 5: ${VOCAB_LEVEL_COUNTS['HSK 5'].toLocaleString('vi-VN')} từ vựng`,
         route: { tab: 'tu-vung', vocabLevel: 'HSK 5' },
       },
       {
-        label: `HSK 6: ${VOCAB_LEVEL_COUNTS['HSK 6']} từ trọng tâm (đang cập nhật)`,
+        label: `HSK 6: ${VOCAB_LEVEL_COUNTS['HSK 6'].toLocaleString('vi-VN')} từ vựng`,
         route: { tab: 'tu-vung', vocabLevel: 'HSK 6' },
       },
     ],

@@ -7,11 +7,14 @@ import {
   Headphones,
 } from 'lucide-react';
 import { RouteLink } from '../../components/ui/RouteLink';
+import { VOCAB_LEVEL_COUNTS } from '../../data/vocabStats';
 import type { RouteSelection, VocabLevel } from '../../types/learning';
 
 interface IntroSectionProps {
   onNavigate: (route: RouteSelection) => void;
 }
+
+const fmt = (n: number) => n.toLocaleString('vi-VN');
 
 const HSK_OVERVIEW: {
   level: Exclude<VocabLevel, 'ALL'>;
@@ -20,33 +23,33 @@ const HSK_OVERVIEW: {
 }[] = [
   {
     level: 'HSK 1',
-    words: 'Chuẩn 150 từ',
-    desc: 'Hiểu và dùng được các cụm từ, câu đơn giản để giao tiếp cơ bản.',
+    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 1'])} từ cơ bản`,
+    desc: 'Hiểu và dùng được các cụm từ, câu đơn giản để giao tiếp cơ bản hằng ngày.',
   },
   {
     level: 'HSK 2',
-    words: 'Chuẩn 300 từ',
-    desc: 'Trao đổi trực tiếp về những chủ đề quen thuộc hằng ngày.',
+    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 2'])} từ quan trọng`,
+    desc: 'Trao đổi trực tiếp về những chủ đề quen thuộc trong sinh hoạt, học tập và đi lại.',
   },
   {
     level: 'HSK 3',
-    words: 'Chuẩn 600 từ',
-    desc: 'Giao tiếp cơ bản trong học tập, công việc và du lịch tự túc.',
+    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 3'])} từ vựng`,
+    desc: 'Giao tiếp tự tin trong học tập, công việc và du lịch tự túc tại Trung Quốc.',
   },
   {
     level: 'HSK 4',
-    words: 'Chuẩn 1.200 từ',
-    desc: 'Thảo luận nhiều chủ đề và đủ điều kiện xin học bổng Đại học Trung Quốc.',
+    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 4'])} từ vựng`,
+    desc: 'Thảo luận nhiều chủ đề chuyên sâu và đủ điều kiện xin học bổng Đại học Trung Quốc.',
   },
   {
     level: 'HSK 5',
-    words: 'Chuẩn 2.500 từ',
-    desc: 'Đọc báo chí, xem phim tiếng Trung và thuyết trình lưu loát.',
+    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 5'])} từ vựng`,
+    desc: 'Đọc báo chí, xem phim tiếng Trung và thuyết trình lưu loát về chủ đề xã hội.',
   },
   {
     level: 'HSK 6',
-    words: 'Chuẩn 5.000+ từ',
-    desc: 'Nghe hiểu thông tin chuyên sâu và diễn đạt thành thạo cả nói lẫn viết.',
+    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 6'])} từ vựng`,
+    desc: 'Nghe hiểu thông tin học thuật chuyên sâu và diễn đạt thành thạo cả nói lẫn viết.',
   },
 ];
 
