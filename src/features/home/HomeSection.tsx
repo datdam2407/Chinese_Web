@@ -153,7 +153,7 @@ export function HomeSection({
                 {TOTAL_VOCAB_COUNT.toLocaleString('vi-VN')}
               </div>
               <div className="text-xs sm:text-sm text-slate-500 mt-1">
-                Từ vựng Flashcard HSK 1–6
+                Từ vựng Flashcard HSK 3.0 (Cấp 1–9)
               </div>
             </div>
             <div>

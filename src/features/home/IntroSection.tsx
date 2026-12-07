@@ -23,33 +23,38 @@ const HSK_OVERVIEW: {
 }[] = [
   {
     level: 'HSK 1',
-    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 1'])} từ cơ bản`,
-    desc: 'Hiểu và dùng được các cụm từ, câu đơn giản để giao tiếp cơ bản hằng ngày.',
+    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 1'])} từ (Sơ cấp)`,
+    desc: 'Chuẩn CTI HSK 3.0: nắm vững các cụm từ, câu đơn giản để giao tiếp hằng ngày.',
   },
   {
     level: 'HSK 2',
-    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 2'])} từ quan trọng`,
-    desc: 'Trao đổi trực tiếp về những chủ đề quen thuộc trong sinh hoạt, học tập và đi lại.',
+    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 2'])} từ (Sơ cấp)`,
+    desc: 'Mở rộng vốn từ quen thuộc về sinh hoạt, trường lớp, đi lại và mua sắm.',
   },
   {
     level: 'HSK 3',
-    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 3'])} từ vựng`,
-    desc: 'Giao tiếp tự tin trong học tập, công việc và du lịch tự túc tại Trung Quốc.',
+    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 3'])} từ (Sơ cấp)`,
+    desc: 'Hoàn thiện bậc Sơ cấp (tổng 1.084 từ), giao tiếp tự tin khi học tập và du lịch.',
   },
   {
     level: 'HSK 4',
-    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 4'])} từ vựng`,
-    desc: 'Thảo luận nhiều chủ đề chuyên sâu và đủ điều kiện xin học bổng Đại học Trung Quốc.',
+    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 4'])} từ (Trung cấp)`,
+    desc: 'Thảo luận đa chủ đề và đáp ứng nền tảng xin học bổng Đại học Trung Quốc.',
   },
   {
     level: 'HSK 5',
-    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 5'])} từ vựng`,
+    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 5'])} từ (Trung cấp)`,
     desc: 'Đọc báo chí, xem phim tiếng Trung và thuyết trình lưu loát về chủ đề xã hội.',
   },
   {
     level: 'HSK 6',
-    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 6'])} từ vựng`,
-    desc: 'Nghe hiểu thông tin học thuật chuyên sâu và diễn đạt thành thạo cả nói lẫn viết.',
+    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 6'])} từ (Trung cấp)`,
+    desc: 'Hoàn thiện bậc Trung cấp (tổng 4.400 từ mới), diễn đạt linh hoạt cả nói và viết.',
+  },
+  {
+    level: 'HSK 7–9',
+    words: `${fmt(VOCAB_LEVEL_COUNTS['HSK 7–9'])} từ (Cao cấp)`,
+    desc: 'Bậc Cao cấp HSK 3.0 dành cho nghiên cứu học thuật, biên phiên dịch và chuyên ngành.',
   },
 ];
 

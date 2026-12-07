@@ -10,8 +10,12 @@ import {
   Table2,
 } from 'lucide-react';
 import { useCallback, useState } from 'react';
-import { TOTAL_VOCAB_COUNT, VOCAB_LEVEL_COUNTS } from '../../data/vocabStats';
+import {
+  HSK30_TIER_SUMMARY,
+  TOTAL_VOCAB_COUNT,
+} from '../../data/vocabStats';
 import type { VocabLevel } from '../../types/learning';
+import { HskPdfLibraryPanel } from './HskPdfLibraryPanel';
 import { VocabCardGrid } from './VocabCardGrid';
 import { VocabFilterBar } from './VocabFilterBar';
 import { VocabFlashcard } from './VocabFlashcard';
@@ -58,7 +62,8 @@ export function VocabSection({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div className="space-y-1.5">
           <p className="text-xs font-semibold text-emerald-800">
-            Kho {fmt(TOTAL_VOCAB_COUNT)} từ vựng chuẩn HSK 1–6 · Đã thuộc{' '}
+            Chuẩn HSK 3.0 chính thức CTI (Cấp 1–9 · {fmt(TOTAL_VOCAB_COUNT)} từ)
+            · Đã thuộc{' '}
             <span className="tabular-nums font-mono">
               {fmt(deck.currentScopeMasteredCount)} /{' '}
               {fmt(deck.levelTopicSearchList.length)}
@@ -66,17 +71,15 @@ export function VocabSection({
             từ ({deck.masteredPercent}%)
           </p>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight [text-wrap:balance]">
-            Từ vựng tiếng Trung &amp; Luyện tập Flashcard
+            Từ vựng tiếng Trung HSK 3.0 &amp; Flashcard
           </h1>
           <p className="text-sm text-slate-600 max-w-2xl">
-            Đồng bộ trọn bộ {fmt(TOTAL_VOCAB_COUNT)} từ vựng: HSK 1 (
-            {fmt(VOCAB_LEVEL_COUNTS['HSK 1'])}), HSK 2 (
-            {fmt(VOCAB_LEVEL_COUNTS['HSK 2'])}), HSK 3 (
-            {fmt(VOCAB_LEVEL_COUNTS['HSK 3'])}), HSK 4 (
-            {fmt(VOCAB_LEVEL_COUNTS['HSK 4'])}), HSK 5 (
-            {fmt(VOCAB_LEVEL_COUNTS['HSK 5'])}) và HSK 6 (
-            {fmt(VOCAB_LEVEL_COUNTS['HSK 6'])}), kèm Flashcard 3D có hình minh
-            họa theo nghĩa tiếng Việt.
+            Cập nhật trọn bộ {fmt(TOTAL_VOCAB_COUNT)} từ theo đề cương CTI mới
+            (CLEC 11/2025): Sơ cấp HSK 1–3 ({fmt(HSK30_TIER_SUMMARY.elementary)}{' '}
+            từ), Trung cấp HSK 4–6 ({fmt(HSK30_TIER_SUMMARY.intermediate)} từ)
+            và Cao cấp HSK 7–9 ({fmt(HSK30_TIER_SUMMARY.advanced)} từ), kèm
+            Flashcard minh họa theo nghĩa tiếng Việt &amp; giọng đọc chuẩn bản
+            xứ.
           </p>
         </div>
 
@@ -217,6 +220,9 @@ export function VocabSection({
         onChangeMasteryFilter={deck.handleMasteryFilterChange}
       />
 
+      {/* Official HSK 3.0 & HSK 2.0 PDF Download Library */}
+      <HskPdfLibraryPanel />
+
       {/* Collapsible Study Tips */}
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
         <button
@@ -288,7 +294,7 @@ export function VocabSection({
           />
           <p className="text-sm font-medium">
             Đang tải danh sách từ vựng{' '}
-            {levelFilter === 'ALL' ? 'HSK 1–6' : levelFilter}…
+            {levelFilter === 'ALL' ? 'HSK 1–9' : levelFilter}…
           </p>
         </div>
       ) : deck.loadError ? (

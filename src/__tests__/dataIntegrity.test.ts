@@ -6,14 +6,27 @@ import { GRAMMAR_DATA, GRAMMAR_QUIZZES } from '../data/grammarData';
 import { KANGXI_RADICALS_214 } from '../data/radicals214Data';
 import { READING_PASSAGES } from '../data/selfStudyData';
 import { TEXTBOOKS_DATA } from '../data/textbooksData';
+import {
+  HSK20_REFERENCE_PDFS,
+  HSK30_OFFICIAL_PDFS,
+} from '../data/hskPdfResourcesData';
 import { HSK_LEVEL_ORDER, loadVocabByLevel } from '../data/vocabLoader';
-import { TOTAL_VOCAB_COUNT, VOCAB_LEVEL_COUNTS } from '../data/vocabStats';
+import {
+  HSK30_TIER_SUMMARY,
+  TOTAL_VOCAB_COUNT,
+  VOCAB_LEVEL_COUNTS,
+} from '../data/vocabStats';
 
 describe('learning data integrity', () => {
-  it('keeps VOCAB_LEVEL_COUNTS and TOTAL_VOCAB_COUNT synced with all 6 lazy HSK chunks', async () => {
+  it('keeps VOCAB_LEVEL_COUNTS and TOTAL_VOCAB_COUNT synced with all 7 lazy HSK 3.0 chunks (11,084 words)', async () => {
     const allVocab = await loadVocabByLevel('ALL');
     expect(allVocab.length).toBe(TOTAL_VOCAB_COUNT);
-    expect(TOTAL_VOCAB_COUNT).toBe(5972);
+    expect(TOTAL_VOCAB_COUNT).toBe(11084);
+    expect(HSK30_TIER_SUMMARY).toEqual({
+      elementary: 1084,
+      intermediate: 4400,
+      advanced: 5600,
+    });
 
     const ids = new Set(allVocab.map((v) => v.id));
     expect(ids.size).toBe(allVocab.length);
@@ -34,6 +47,9 @@ describe('learning data integrity', () => {
         expect(item.meaning, `Replacement char on ${item.id}`).not.toContain('\ufffd');
       }
     }
+
+    expect(HSK30_OFFICIAL_PDFS.length).toBe(9);
+    expect(HSK20_REFERENCE_PDFS.length).toBe(7);
   });
 
   it('contains all 214 Kangxi radicals with unique STT 1..214 and accurate pinyin for #7', () => {

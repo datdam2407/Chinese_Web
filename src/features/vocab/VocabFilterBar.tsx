@@ -35,6 +35,7 @@ const LEVEL_LABELS: { id: VocabLevel; label: string }[] = [
   { id: 'HSK 4', label: `HSK 4 (${fmt(VOCAB_LEVEL_COUNTS['HSK 4'])})` },
   { id: 'HSK 5', label: `HSK 5 (${fmt(VOCAB_LEVEL_COUNTS['HSK 5'])})` },
   { id: 'HSK 6', label: `HSK 6 (${fmt(VOCAB_LEVEL_COUNTS['HSK 6'])})` },
+  { id: 'HSK 7–9', label: `HSK 7–9 (${fmt(VOCAB_LEVEL_COUNTS['HSK 7–9'])})` },
 ];
 
 const MASTERY_OPTIONS: { id: MasteryFilter; label: string }[] = [

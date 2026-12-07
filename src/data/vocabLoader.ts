@@ -12,6 +12,7 @@ export const HSK_LEVEL_ORDER: readonly ConcreteVocabLevel[] = [
   'HSK 4',
   'HSK 5',
   'HSK 6',
+  'HSK 7–9',
 ];
 
 const levelCache = new Map<ConcreteVocabLevel, readonly IndexedVocabItem[]>();
@@ -47,6 +48,13 @@ async function importLevelChunk(
     case 'HSK 6': {
       const mod = await import('./hsk6VocabData');
       return mod.HSK6_VOCAB;
+    }
+    case 'HSK 7–9': {
+      const [part1, part2] = await Promise.all([
+        import('./hsk7_9Part1Data'),
+        import('./hsk7_9Part2Data'),
+      ]);
+      return [...part1.HSK7_9_PART1_VOCAB, ...part2.HSK7_9_PART2_VOCAB];
     }
   }
 }

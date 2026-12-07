@@ -3,6 +3,7 @@ import { Breadcrumb } from './components/layout/Breadcrumb';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
+import { ScrollToTopButton } from './components/ui/ScrollToTopButton';
 import {
   NotFoundSection,
   SectionFallback,
@@ -270,6 +271,8 @@ function AppShell() {
       </main>
 
       <Footer onNavigate={navigate} />
+
+      <ScrollToTopButton />
 
       {selectedExam && (
         <Suspense fallback={null}>

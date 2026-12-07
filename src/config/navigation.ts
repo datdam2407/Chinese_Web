@@ -110,7 +110,7 @@ export const NAV_GROUPS: NavGroup[] = [
     matchTabs: ['tu-vung', 'bo-thu', 'ngu-phap', 'phat-am'],
     defaultRoute: { tab: 'tu-vung', vocabLevel: 'HSK 1' },
     items: [
-      { label: 'Từ vựng HSK 1–6 (Flashcard)', route: { tab: 'tu-vung', vocabLevel: 'ALL' } },
+      { label: 'Từ vựng HSK 3.0 · Cấp 1–9 (Flashcard)', route: { tab: 'tu-vung', vocabLevel: 'ALL' } },
       { label: 'Bộ Thủ theo số nét', route: { tab: 'bo-thu', radicalMode: 'strokes' } },
       { label: 'Bộ Thủ theo nhóm ý nghĩa', route: { tab: 'bo-thu', radicalMode: 'meaning' } },
       { label: 'Ngữ pháp sơ / trung / cao cấp', route: { tab: 'ngu-phap', grammarLevel: 'ALL' } },
@@ -192,28 +192,32 @@ export const DIRECTORY_CARDS: DirectoryCard[] = [
     defaultRoute: { tab: 'tu-vung', vocabLevel: 'HSK 1' },
     links: [
       {
-        label: `HSK 1: ${VOCAB_LEVEL_COUNTS['HSK 1'].toLocaleString('vi-VN')} từ cơ bản`,
+        label: `HSK 1 (Sơ cấp): ${VOCAB_LEVEL_COUNTS['HSK 1'].toLocaleString('vi-VN')} từ`,
         route: { tab: 'tu-vung', vocabLevel: 'HSK 1' },
       },
       {
-        label: `HSK 2: ${VOCAB_LEVEL_COUNTS['HSK 2'].toLocaleString('vi-VN')} từ quan trọng`,
+        label: `HSK 2 (Sơ cấp): ${VOCAB_LEVEL_COUNTS['HSK 2'].toLocaleString('vi-VN')} từ`,
         route: { tab: 'tu-vung', vocabLevel: 'HSK 2' },
       },
       {
-        label: `HSK 3: ${VOCAB_LEVEL_COUNTS['HSK 3'].toLocaleString('vi-VN')} từ vựng`,
+        label: `HSK 3 (Sơ cấp): ${VOCAB_LEVEL_COUNTS['HSK 3'].toLocaleString('vi-VN')} từ`,
         route: { tab: 'tu-vung', vocabLevel: 'HSK 3' },
       },
       {
-        label: `HSK 4: ${VOCAB_LEVEL_COUNTS['HSK 4'].toLocaleString('vi-VN')} từ vựng`,
+        label: `HSK 4 (Trung cấp): ${VOCAB_LEVEL_COUNTS['HSK 4'].toLocaleString('vi-VN')} từ`,
         route: { tab: 'tu-vung', vocabLevel: 'HSK 4' },
       },
       {
-        label: `HSK 5: ${VOCAB_LEVEL_COUNTS['HSK 5'].toLocaleString('vi-VN')} từ vựng`,
+        label: `HSK 5 (Trung cấp): ${VOCAB_LEVEL_COUNTS['HSK 5'].toLocaleString('vi-VN')} từ`,
         route: { tab: 'tu-vung', vocabLevel: 'HSK 5' },
       },
       {
-        label: `HSK 6: ${VOCAB_LEVEL_COUNTS['HSK 6'].toLocaleString('vi-VN')} từ vựng`,
+        label: `HSK 6 (Trung cấp): ${VOCAB_LEVEL_COUNTS['HSK 6'].toLocaleString('vi-VN')} từ`,
         route: { tab: 'tu-vung', vocabLevel: 'HSK 6' },
+      },
+      {
+        label: `HSK 7–9 (Cao cấp): ${VOCAB_LEVEL_COUNTS['HSK 7–9'].toLocaleString('vi-VN')} từ`,
+        route: { tab: 'tu-vung', vocabLevel: 'HSK 7–9' },
       },
     ],
   },

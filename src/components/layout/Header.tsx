@@ -4,6 +4,7 @@ import { NAV_GROUPS } from '../../config/navigation';
 import type { RouteSelection, TabId } from '../../types/learning';
 import { routeToHash } from '../../utils/routing';
 import { RouteLink } from '../ui/RouteLink';
+import { VoicePickerControl } from './VoicePickerControl';
 
 interface HeaderProps {
   activeTab: TabId;
@@ -171,14 +172,16 @@ export function Header({
             })}
           </nav>
 
-          {/* Zone 3: Pinyin toggle + Mobile drawer trigger */}
+          {/* Zone 3: Voice Picker + Pinyin toggle + Mobile drawer trigger */}
           <div className="flex items-center gap-2 shrink-0">
+            <VoicePickerControl />
+
             <button
               type="button"
               onClick={onTogglePinyin}
               aria-pressed={pinyinVisible}
               title="Bật hoặc tắt hiển thị phiên âm Pinyin trên toàn trang"
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
                 pinyinVisible
                   ? 'bg-emerald-800 text-white hover:bg-emerald-900'
                   : 'bg-slate-100 text-slate-800 border border-slate-300 hover:bg-slate-200'

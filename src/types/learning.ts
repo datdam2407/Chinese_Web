@@ -54,7 +54,8 @@ export type VocabLevel =
   | 'HSK 3'
   | 'HSK 4'
   | 'HSK 5'
-  | 'HSK 6';
+  | 'HSK 6'
+  | 'HSK 7–9';
 
 export interface VocabItem {
   id: string;
