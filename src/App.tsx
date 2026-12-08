@@ -1,5 +1,8 @@
-import { Suspense, useCallback, useState } from 'react';
+import { Suspense, useCallback, useRef, useState } from 'react';
+import { AdBottomAnchor } from './components/ads/AdBottomAnchor';
 import { AdSlot } from './components/ads/AdSlot';
+import { AdVignetteOverlay } from './components/ads/AdVignetteOverlay';
+import { ContentWithAdSidebar } from './components/ads/ContentWithAdSidebar';
 import { Breadcrumb } from './components/layout/Breadcrumb';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
@@ -9,12 +12,21 @@ import {
   NotFoundSection,
   SectionFallback,
 } from './components/ui/SectionFallback';
-import { ADSENSE_SLOTS } from './config/site';
+import {
+  ADSENSE_IS_TEST_MODE,
+  ADSENSE_PREVIEW_ENABLED,
+  ADSENSE_SLOTS,
+} from './config/site';
 import { HomeSection } from './features/home/HomeSection';
 import { useHashRouter } from './hooks/useHashRouter';
 import { isBoolean, useLocalStorage } from './hooks/useLocalStorage';
 import { ToastProvider, useToast } from './hooks/useToast';
-import type { ExamItem, RadicalItem, TextbookItem } from './types/learning';
+import type {
+  ExamItem,
+  RadicalItem,
+  RouteSelection,
+  TextbookItem,
+} from './types/learning';
 import { downloadExamPack, downloadTextbookSummary } from './utils/download';
 import { lazyWithRetry } from './utils/lazyWithRetry';
 import { getBreadcrumbInfo, routeToPath } from './utils/routing';
@@ -75,6 +87,8 @@ const RadicalModal = lazyWithRetry(() =>
 );
 
 const PINYIN_STORAGE_KEY = 'hanngutuhoc_pinyin_visible';
+const VIGNETTE_SESSION_KEY = 'hanngutuhoc_vignette_shown_at';
+const VIGNETTE_COOLDOWN_MS = 180_000;
 
 function AppShell() {
   const { showToast } = useToast();
@@ -87,6 +101,8 @@ function AppShell() {
   const [selectedRadical, setSelectedRadical] = useState<RadicalItem | null>(
     null
   );
+  const [vignetteOpen, setVignetteOpen] = useState(false);
+  const navCountRef = useRef(0);
 
   const handleRouteReset = useCallback(() => {
     setSelectedExam(null);
@@ -94,7 +110,37 @@ function AppShell() {
     stopSpeech();
   }, []);
 
-  const { route, isNotFound, navigate } = useHashRouter(handleRouteReset);
+  const { route, isNotFound, navigate: rawNavigate } =
+    useHashRouter(handleRouteReset);
+
+  const navigate = useCallback(
+    (selection: RouteSelection) => {
+      rawNavigate(selection);
+      if (!ADSENSE_IS_TEST_MODE || !ADSENSE_PREVIEW_ENABLED) return;
+      if (
+        selection.tab === 'chinh-sach-bao-mat' ||
+        selection.tab === 'dieu-khoan-su-dung' ||
+        selection.tab === 'lien-he'
+      ) {
+        return;
+      }
+      navCountRef.current += 1;
+      if (navCountRef.current < 2) return;
+      try {
+        const lastShown = Number(
+          window.sessionStorage.getItem(VIGNETTE_SESSION_KEY) ?? '0'
+        );
+        const now = Date.now();
+        if (!lastShown || now - lastShown > VIGNETTE_COOLDOWN_MS) {
+          window.sessionStorage.setItem(VIGNETTE_SESSION_KEY, String(now));
+          setVignetteOpen(true);
+        }
+      } catch {
+        // Ignore sessionStorage restrictions
+      }
+    },
+    [rawNavigate]
+  );
 
   const handleTogglePinyin = useCallback(() => {
     const next = !pinyinVisible;
@@ -146,6 +192,8 @@ function AppShell() {
 
   const handleCloseExam = useCallback(() => setSelectedExam(null), []);
   const handleCloseRadical = useCallback(() => setSelectedRadical(null), []);
+  const handleCloseVignette = useCallback(() => setVignetteOpen(false), []);
+  const handlePreviewVignette = useCallback(() => setVignetteOpen(true), []);
   const handleGoHome = useCallback(
     () => navigate({ tab: 'trang-chu' }),
     [navigate]
@@ -153,6 +201,15 @@ function AppShell() {
 
   const breadcrumb = isNotFound ? null : getBreadcrumbInfo(route);
   const currentPath = routeToPath(route);
+  const isLegalOrErrorRoute =
+    isNotFound ||
+    route.tab === 'chinh-sach-bao-mat' ||
+    route.tab === 'dieu-khoan-su-dung' ||
+    route.tab === 'lien-he';
+  const hasRightAdSidebar =
+    !isLegalOrErrorRoute &&
+    route.tab !== 'trang-chu' &&
+    route.tab !== 'gioi-thieu';
 
   return (
     <div
@@ -194,102 +251,110 @@ function AppShell() {
               {route.tab === 'gioi-thieu' && (
                 <IntroSection onNavigate={navigate} />
               )}
-              {route.tab === 'giao-trinh' && (
-                <TextbooksSection
-                  activeId={route.textbookId}
-                  onChangeTextbook={(id) =>
-                    navigate({ tab: 'giao-trinh', textbookId: id })
-                  }
-                  onSpeak={handleSpeak}
-                  onDownloadSummary={handleDownloadTextbook}
+              {hasRightAdSidebar && (
+                <ContentWithAdSidebar
+                  routeKey={currentPath}
                   onNavigate={navigate}
-                />
-              )}
-              {route.tab === 'tu-vung' && (
-                <VocabSection
-                  levelFilter={route.vocabLevel}
-                  onChangeLevel={(lvl) =>
-                    navigate({ tab: 'tu-vung', vocabLevel: lvl })
-                  }
-                  onSpeak={handleSpeak}
-                />
-              )}
-              {route.tab === 'bo-thu' && (
-                <RadicalsSection
-                  viewMode={route.radicalMode}
-                  onChangeViewMode={(mode) =>
-                    navigate({ tab: 'bo-thu', radicalMode: mode })
-                  }
-                  onSelectRadical={setSelectedRadical}
-                  onSpeak={handleSpeak}
-                />
-              )}
-              {route.tab === 'ngu-phap' && (
-                <GrammarSection
-                  levelFilter={route.grammarLevel}
-                  onChangeLevel={(lvl) =>
-                    navigate({ tab: 'ngu-phap', grammarLevel: lvl })
-                  }
-                  onSpeak={handleSpeak}
-                />
-              )}
-              {route.tab === 'phat-am' && (
-                <PronunciationSection
-                  subTab={route.pronunciationTab}
-                  onChangeSubTab={(sub) =>
-                    navigate({ tab: 'phat-am', pronunciationTab: sub })
-                  }
-                  onSpeak={handleSpeak}
-                />
-              )}
-              {route.tab === 'giao-tiep' && (
-                <DialogueSection
-                  activeId={route.dialogueId}
-                  onChangeTopic={(id) =>
-                    navigate({ tab: 'giao-tiep', dialogueId: id })
-                  }
-                  onSpeak={handleSpeak}
-                  onSpeakError={handleSpeakError}
-                  pinyinVisible={pinyinVisible}
-                  onTogglePinyin={handleTogglePinyin}
-                />
-              )}
-              {route.tab === 'de-thi-hsk' && (
-                <ExamsSection
-                  levelFilter={route.examLevel}
-                  onChangeLevel={(lvl) =>
-                    navigate({ tab: 'de-thi-hsk', examLevel: lvl })
-                  }
-                  onOpenExam={setSelectedExam}
-                  onDownloadExam={handleDownloadExam}
-                />
-              )}
-              {route.tab === 'cam-nang' && (
-                <SelfStudyGuideSection
-                  subTab={route.guideTab}
-                  onChangeSubTab={(sub) =>
-                    navigate({ tab: 'cam-nang', guideTab: sub })
-                  }
-                  onSpeak={handleSpeak}
-                  onNavigate={navigate}
-                />
-              )}
-              {route.tab === 'du-lich' && (
-                <TravelSection
-                  subTab={route.travelTab}
-                  onChangeSubTab={(sub) =>
-                    navigate({ tab: 'du-lich', travelTab: sub })
-                  }
-                />
-              )}
-              {route.tab === 'du-hoc' && (
-                <StudyAbroadSection
-                  subTab={route.studyTab}
-                  onChangeSubTab={(sub) =>
-                    navigate({ tab: 'du-hoc', studyTab: sub })
-                  }
-                  onNavigate={navigate}
-                />
+                  onPreviewVignette={handlePreviewVignette}
+                >
+                  {route.tab === 'giao-trinh' && (
+                    <TextbooksSection
+                      activeId={route.textbookId}
+                      onChangeTextbook={(id) =>
+                        navigate({ tab: 'giao-trinh', textbookId: id })
+                      }
+                      onSpeak={handleSpeak}
+                      onDownloadSummary={handleDownloadTextbook}
+                      onNavigate={navigate}
+                    />
+                  )}
+                  {route.tab === 'tu-vung' && (
+                    <VocabSection
+                      levelFilter={route.vocabLevel}
+                      onChangeLevel={(lvl) =>
+                        navigate({ tab: 'tu-vung', vocabLevel: lvl })
+                      }
+                      onSpeak={handleSpeak}
+                    />
+                  )}
+                  {route.tab === 'bo-thu' && (
+                    <RadicalsSection
+                      viewMode={route.radicalMode}
+                      onChangeViewMode={(mode) =>
+                        navigate({ tab: 'bo-thu', radicalMode: mode })
+                      }
+                      onSelectRadical={setSelectedRadical}
+                      onSpeak={handleSpeak}
+                    />
+                  )}
+                  {route.tab === 'ngu-phap' && (
+                    <GrammarSection
+                      levelFilter={route.grammarLevel}
+                      onChangeLevel={(lvl) =>
+                        navigate({ tab: 'ngu-phap', grammarLevel: lvl })
+                      }
+                      onSpeak={handleSpeak}
+                    />
+                  )}
+                  {route.tab === 'phat-am' && (
+                    <PronunciationSection
+                      subTab={route.pronunciationTab}
+                      onChangeSubTab={(sub) =>
+                        navigate({ tab: 'phat-am', pronunciationTab: sub })
+                      }
+                      onSpeak={handleSpeak}
+                    />
+                  )}
+                  {route.tab === 'giao-tiep' && (
+                    <DialogueSection
+                      activeId={route.dialogueId}
+                      onChangeTopic={(id) =>
+                        navigate({ tab: 'giao-tiep', dialogueId: id })
+                      }
+                      onSpeak={handleSpeak}
+                      onSpeakError={handleSpeakError}
+                      pinyinVisible={pinyinVisible}
+                      onTogglePinyin={handleTogglePinyin}
+                    />
+                  )}
+                  {route.tab === 'de-thi-hsk' && (
+                    <ExamsSection
+                      levelFilter={route.examLevel}
+                      onChangeLevel={(lvl) =>
+                        navigate({ tab: 'de-thi-hsk', examLevel: lvl })
+                      }
+                      onOpenExam={setSelectedExam}
+                      onDownloadExam={handleDownloadExam}
+                    />
+                  )}
+                  {route.tab === 'cam-nang' && (
+                    <SelfStudyGuideSection
+                      subTab={route.guideTab}
+                      onChangeSubTab={(sub) =>
+                        navigate({ tab: 'cam-nang', guideTab: sub })
+                      }
+                      onSpeak={handleSpeak}
+                      onNavigate={navigate}
+                    />
+                  )}
+                  {route.tab === 'du-lich' && (
+                    <TravelSection
+                      subTab={route.travelTab}
+                      onChangeSubTab={(sub) =>
+                        navigate({ tab: 'du-lich', travelTab: sub })
+                      }
+                    />
+                  )}
+                  {route.tab === 'du-hoc' && (
+                    <StudyAbroadSection
+                      subTab={route.studyTab}
+                      onChangeSubTab={(sub) =>
+                        navigate({ tab: 'du-hoc', studyTab: sub })
+                      }
+                      onNavigate={navigate}
+                    />
+                  )}
+                </ContentWithAdSidebar>
               )}
               {route.tab === 'chinh-sach-bao-mat' && (
                 <PrivacyPolicySection onNavigate={navigate} />
@@ -324,6 +389,13 @@ function AppShell() {
       <Footer onNavigate={navigate} />
 
       <ScrollToTopButton />
+
+      <AdBottomAnchor
+        hidden={isLegalOrErrorRoute || Boolean(selectedExam || selectedRadical)}
+        routeKey={currentPath}
+      />
+
+      <AdVignetteOverlay isOpen={vignetteOpen} onClose={handleCloseVignette} />
 
       {selectedExam && (
         <Suspense fallback={null}>

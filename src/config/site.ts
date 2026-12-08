@@ -13,8 +13,13 @@ export const OG_IMAGE_URL = `${SITE_URL}/og-cover.svg`;
 export const GOOGLE_TEST_ADSENSE_CLIENT = 'ca-pub-3940256099942544';
 export const GOOGLE_TEST_AD_SLOTS = {
   homeHorizontal: '6300978111',
-  vocabHorizontal: '9214589741',
+  vocabInFeed: '9214589741',
+  vocabHorizontal: '6300978111',
   articleInFeed: '5224354917',
+  sidebarSquare: '2934735716',
+  sidebarSkyscraper: '4411468910',
+  bottomAnchor: '9257395921',
+  vignetteOverlay: '1033173712',
   footerMultiplex: '5354046379',
 } as const;
 
@@ -38,12 +43,27 @@ export const ADSENSE_SLOTS = {
   homeHorizontal:
     (import.meta.env.VITE_ADSENSE_SLOT_HOME as string | undefined)?.trim() ||
     GOOGLE_TEST_AD_SLOTS.homeHorizontal,
+  vocabInFeed:
+    (import.meta.env.VITE_ADSENSE_SLOT_INFEED as string | undefined)?.trim() ||
+    GOOGLE_TEST_AD_SLOTS.vocabInFeed,
   vocabHorizontal:
     (import.meta.env.VITE_ADSENSE_SLOT_VOCAB as string | undefined)?.trim() ||
     GOOGLE_TEST_AD_SLOTS.vocabHorizontal,
   articleInFeed:
     (import.meta.env.VITE_ADSENSE_SLOT_ARTICLE as string | undefined)?.trim() ||
     GOOGLE_TEST_AD_SLOTS.articleInFeed,
+  sidebarSquare:
+    (import.meta.env.VITE_ADSENSE_SLOT_SIDEBAR_SQUARE as string | undefined)?.trim() ||
+    GOOGLE_TEST_AD_SLOTS.sidebarSquare,
+  sidebarSkyscraper:
+    (import.meta.env.VITE_ADSENSE_SLOT_SIDEBAR_TALL as string | undefined)?.trim() ||
+    GOOGLE_TEST_AD_SLOTS.sidebarSkyscraper,
+  bottomAnchor:
+    (import.meta.env.VITE_ADSENSE_SLOT_ANCHOR as string | undefined)?.trim() ||
+    GOOGLE_TEST_AD_SLOTS.bottomAnchor,
+  vignetteOverlay:
+    (import.meta.env.VITE_ADSENSE_SLOT_VIGNETTE as string | undefined)?.trim() ||
+    GOOGLE_TEST_AD_SLOTS.vignetteOverlay,
   footerMultiplex:
     (import.meta.env.VITE_ADSENSE_SLOT_MULTIPLEX as string | undefined)?.trim() ||
     GOOGLE_TEST_AD_SLOTS.footerMultiplex,

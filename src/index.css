@@ -70,14 +70,14 @@
 /* Zero-CLS AdSense slot containers */
 .ad-slot-shell {
   width: 100%;
-  margin: 1.5rem auto;
+  margin: 1.25rem auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-radius: 0.75rem;
+  border-radius: 0.875rem;
   background-color: #f8fafc;
-  border: 1px dashed #e2e8f0;
+  border: 1px solid #e2e8f0;
   overflow: hidden;
 }
 
@@ -85,8 +85,25 @@
   min-height: 100px;
 }
 
+.ad-slot-in-feed {
+  min-height: 196px;
+  margin: 0.5rem auto;
+  border: none;
+  background-color: transparent;
+}
+
 .ad-slot-in-article {
-  min-height: 280px;
+  min-height: 240px;
+}
+
+.ad-slot-sidebar-square {
+  min-height: 290px;
+  margin: 0;
+}
+
+.ad-slot-sidebar-skyscraper {
+  min-height: 600px;
+  margin: 0;
 }
 
 .ad-slot-multiplex {
@@ -95,6 +112,6 @@
 
 @media (min-width: 768px) {
   .ad-slot-horizontal {
-    min-height: 120px;
+    min-height: 112px;
   }
 }
