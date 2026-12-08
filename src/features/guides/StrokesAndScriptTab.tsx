@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { AdSlot } from '../../components/ads/AdSlot';
 import { HanziWriterPad } from '../../components/hanzi/HanziWriterPad';
 import { RouteLink } from '../../components/ui/RouteLink';
+import { ADSENSE_SLOTS } from '../../config/site';
 import {
   EIGHT_BASIC_STROKES,
   SCRIPT_COMPARISON,
@@ -221,9 +222,10 @@ export function StrokesAndScriptTab({
       </div>
 
       <AdSlot
-        slotId={(import.meta.env.VITE_ADSENSE_SLOT_ARTICLE as string | undefined) ?? ''}
+        slotId={ADSENSE_SLOTS.articleInFeed}
         variant="in-article"
         routeKey="/cam-nang/but-thuan-va-chu-han"
+        placementLabel="Quảng cáo giữa bài viết (Cách xa khung tập viết 米字格)"
       />
 
       {/* 7 Stroke Order Rules */}

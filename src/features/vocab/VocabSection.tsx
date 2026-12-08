@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Suspense, useCallback, useState } from 'react';
 import { AdSlot } from '../../components/ads/AdSlot';
+import { ADSENSE_SLOTS } from '../../config/site';
 import type { HanziPracticeTarget } from '../../components/hanzi/HanziPracticeModal';
 import type { IndexedVocabItem } from '../../data/vocabLoader';
 import {
@@ -414,9 +415,10 @@ export function VocabSection({
           })}
 
           <AdSlot
-            slotId={(import.meta.env.VITE_ADSENSE_SLOT_VOCAB as string | undefined) ?? ''}
+            slotId={ADSENSE_SLOTS.vocabHorizontal}
             variant="horizontal"
             routeKey={`/tu-vung/${levelFilter}`}
+            placementLabel="Banner cuối bảng Từ vựng (Tắt khi luyện Flashcard)"
           />
 
           {/* Quick Bottom Batch Pagination */}

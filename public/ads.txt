@@ -1,3 +1,4 @@
 # Google AdSense Authorized Digital Sellers for tailieutuhoctiengtrung.com
-# Sau khi được Google AdSense cấp mã Publisher ID, bỏ dấu # ở dòng dưới và thay pub-0000000000000000 bằng mã thật của bạn:
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# Hiện đang dùng ID test mẫu của Google (pub-3940256099942544) trong chế độ xem trước.
+# Khi được Google AdSense phê duyệt, thay pub-3940256099942544 bằng Publisher ID thật của bạn và bỏ dấu # ở dòng dưới:
+# google.com, pub-3940256099942544, DIRECT, f08c47fec0942fa0

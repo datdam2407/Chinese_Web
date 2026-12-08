@@ -1,4 +1,5 @@
 import { Suspense, useCallback, useState } from 'react';
+import { AdSlot } from './components/ads/AdSlot';
 import { Breadcrumb } from './components/layout/Breadcrumb';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
@@ -8,6 +9,7 @@ import {
   NotFoundSection,
   SectionFallback,
 } from './components/ui/SectionFallback';
+import { ADSENSE_SLOTS } from './config/site';
 import { HomeSection } from './features/home/HomeSection';
 import { useHashRouter } from './hooks/useHashRouter';
 import { isBoolean, useLocalStorage } from './hooks/useLocalStorage';
@@ -302,6 +304,22 @@ function AppShell() {
           )}
         </ErrorBoundary>
       </main>
+
+      {!isNotFound &&
+        (route.tab === 'giao-trinh' ||
+          route.tab === 'ngu-phap' ||
+          route.tab === 'cam-nang' ||
+          route.tab === 'du-lich' ||
+          route.tab === 'du-hoc') && (
+          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-6">
+            <AdSlot
+              slotId={ADSENSE_SLOTS.footerMultiplex}
+              variant="multiplex"
+              routeKey={currentPath}
+              placementLabel="Quảng cáo lưới đề xuất cuối bài viết (Multiplex)"
+            />
+          </div>
+        )}
 
       <Footer onNavigate={navigate} />
 

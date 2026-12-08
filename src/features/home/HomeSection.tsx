@@ -5,6 +5,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { DIRECTORY_CARDS } from '../../config/navigation';
+import { ADSENSE_SLOTS } from '../../config/site';
 import { DRIVE_HSK_PACKS } from '../../data/driveResourcesData';
 import { EXAMS_DATA } from '../../data/examsData';
 import { TOTAL_VOCAB_COUNT } from '../../data/vocabStats';
@@ -187,9 +188,10 @@ export function HomeSection({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AdSlot
-          slotId={(import.meta.env.VITE_ADSENSE_SLOT_HOME as string | undefined) ?? ''}
+          slotId={ADSENSE_SLOTS.homeHorizontal}
           variant="horizontal"
           routeKey="/"
+          placementLabel="Banner ngang Trang chủ (Below the Fold)"
         />
       </div>
 
