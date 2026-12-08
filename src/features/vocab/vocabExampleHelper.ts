@@ -8,14 +8,6 @@ export interface ResolvedVocabExample {
   isGenerated: boolean;
 }
 
-/**
- * Direct external lookup link to Hanzii dictionary for deeper exploration
- * (community examples, stroke order, synonyms, grammar notes).
- */
-export function getHanziiWordUrl(hanzi: string): string {
-  return `https://hanzii.net/search/word/${encodeURIComponent(hanzi.trim())}?hl=vi`;
-}
-
 function stableHash(str: string): number {
   let h = 2166136261;
   for (let i = 0; i < str.length; i += 1) {

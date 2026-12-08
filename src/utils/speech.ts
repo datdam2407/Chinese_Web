@@ -1,15 +1,12 @@
 /**
- * Hanzii-inspired Dual-Engine Mandarin Audio Engine.
+ * Dual-Engine Mandarin Audio Engine.
  *
  * Combines:
- * 1. Native Mandarin MP3 playback (Youdao DictVoice for concise words/idioms +
- *    Google Mandarin TTS zh-CN / zh-TW for full sentences and fallback).
+ * 1. Native Mandarin MP3 playback (Youdao DictVoice for concise words/idioms,
+ *    Baidu Mandarin TTS for both words & sentences, and Google Mandarin TTS zh-CN / zh-TW).
  * 2. Automatic offline fallback to OS/Browser Neural SpeechSynthesis voices
- *    (zh-CN / zh-TW female & male voices) whenever network audio is blocked or offline.
- *
- * Note: Hanzii's internal `speech.hanzii.net` API is protected by Hanzii-scoped
- * auth tokens and Origin checks, so this module uses open public Mandarin MP3
- * endpoints + standard Web Speech API while mirroring Hanzii's voice-picker UX.
+ *    (zh-CN / zh-TW female & male voices) with `voiceschanged` caching, pitch
+ *    differentiation, stall timeout protection, and reliable playbackRate enforcement.
  */
 
 export type VoiceProfileId =
@@ -48,17 +45,17 @@ export const VOICE_PROFILES: readonly VoiceProfileOption[] = [
   },
   {
     id: 'browser-female',
-    label: 'Giọng Nữ trình duyệt (Offline)',
+    label: 'Giọng Nữ · Trình duyệt (Offline)',
     shortLabel: 'Nữ AI',
-    description: 'Ưu tiên giọng Neural Nữ (Xiaoxiao / Ting-Ting / Google)',
+    description: 'Giọng Neural Nữ rõ ràng, hoạt động cả khi không có mạng',
     lang: 'zh-CN',
     badge: 'Nữ',
   },
   {
     id: 'browser-male',
-    label: 'Giọng Nam trình duyệt (Offline)',
+    label: 'Giọng Nam · Trình duyệt (Offline)',
     shortLabel: 'Nam AI',
-    description: 'Ưu tiên giọng Neural Nam (Yunxi / Kangkang)',
+    description: 'Giọng Neural Nam trầm ấm, hoạt động cả khi không có mạng',
     lang: 'zh-CN',
     badge: 'Nam',
   },
@@ -76,6 +73,8 @@ export const SPEECH_SPEED_OPTIONS: readonly {
 
 export const VOICE_PROFILE_STORAGE_KEY = 'hanngutuhoc_voice_profile';
 export const SPEECH_SPEED_STORAGE_KEY = 'hanngutuhoc_speech_speed';
+
+const AUDIO_LOAD_TIMEOUT_MS = 3500;
 
 export interface SpeakOptions {
   onEnd?: () => void;
@@ -97,13 +96,32 @@ export function isSpeechSpeed(v: unknown): v is SpeechSpeed {
   return v === 0.7 || v === 0.85 || v === 1 || v === 1.15;
 }
 
+export function formatSpeechSpeed(speed: SpeechSpeed): string {
+  return speed === 1 ? '1.0x' : `${speed}x`;
+}
+
 let activeProfile: VoiceProfileId = 'native-cn';
 let activeSpeed: SpeechSpeed = 0.85;
 let activeAudio: HTMLAudioElement | null = null;
+let activeAudioTimer: number | null = null;
 let activeUtterance: SpeechSynthesisUtterance | null = null;
+let activeSynthTimer: number | null = null;
+let cachedVoices: SpeechSynthesisVoice[] = [];
 let playToken = 0;
 
-function readInitialPreferences(): void {
+function syncBrowserVoices(): void {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  try {
+    const list = window.speechSynthesis.getVoices();
+    if (list.length > 0) {
+      cachedVoices = list;
+    }
+  } catch {
+    // Ignore voice enumeration failures
+  }
+}
+
+function initSpeechRuntime(): void {
   if (typeof window === 'undefined') return;
   try {
     const storedProfile = window.localStorage.getItem(VOICE_PROFILE_STORAGE_KEY);
@@ -119,9 +137,19 @@ function readInitialPreferences(): void {
   } catch {
     // Ignore storage access failures in private browsing
   }
+
+  // Prime Chromium's asynchronous SpeechSynthesis voice list immediately
+  syncBrowserVoices();
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.addEventListener?.('voiceschanged', syncBrowserVoices);
+    } catch {
+      // Ignore event binding errors in older engines
+    }
+  }
 }
 
-readInitialPreferences();
+initSpeechRuntime();
 
 export function getVoiceProfile(): VoiceProfileId {
   return activeProfile;
@@ -170,6 +198,47 @@ export function sanitizeSpeechText(raw: string): string {
     .trim();
 }
 
+/**
+ * Split long Chinese passages (>160 chars) into natural sentence chunks for MP3 TTS.
+ */
+export function splitSpeechChunks(cleanText: string, maxLen = 160): string[] {
+  if (!cleanText) return [];
+  if (cleanText.length <= maxLen) return [cleanText];
+
+  const segments = cleanText
+    .split(/(?<=[。！？；\n])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const chunks: string[] = [];
+  let buffer = '';
+
+  const flushBuffer = () => {
+    if (buffer) {
+      chunks.push(buffer);
+      buffer = '';
+    }
+  };
+
+  for (const seg of segments) {
+    if (seg.length > maxLen) {
+      flushBuffer();
+      for (let i = 0; i < seg.length; i += maxLen) {
+        chunks.push(seg.slice(i, i + maxLen));
+      }
+      continue;
+    }
+
+    if (buffer && buffer.length + seg.length > maxLen) {
+      flushBuffer();
+    }
+    buffer = buffer ? `${buffer}${seg}` : seg;
+  }
+
+  flushBuffer();
+  return chunks.length > 0 ? chunks : [cleanText.slice(0, maxLen)];
+}
+
 const FEMALE_VOICE_HINTS = [
   'xiaoxiao',
   'xiaoyi',
@@ -196,14 +265,26 @@ const MALE_VOICE_HINTS = [
   'male',
 ];
 
-function pickChineseVoice(profile: VoiceProfileId): SpeechSynthesisVoice | null {
+function pickChineseVoice(profile: VoiceProfileId): {
+  voice: SpeechSynthesisVoice | null;
+  matchedGender: boolean;
+  hasAnyZhVoice: boolean;
+} {
   try {
-    const voices = window.speechSynthesis.getVoices();
-    if (!voices.length) return null;
+    syncBrowserVoices();
+    const voices =
+      cachedVoices.length > 0
+        ? cachedVoices
+        : window.speechSynthesis.getVoices();
+    if (!voices.length) {
+      return { voice: null, matchedGender: false, hasAnyZhVoice: false };
+    }
 
     const targetLang = profile === 'native-tw' ? 'zh-tw' : 'zh-cn';
     const zhVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('zh'));
-    if (!zhVoices.length) return null;
+    if (!zhVoices.length) {
+      return { voice: null, matchedGender: false, hasAnyZhVoice: false };
+    }
 
     const hints =
       profile === 'browser-male' ? MALE_VOICE_HINTS : FEMALE_VOICE_HINTS;
@@ -212,20 +293,28 @@ function pickChineseVoice(profile: VoiceProfileId): SpeechSynthesisVoice | null 
       const name = v.name.toLowerCase();
       return hints.some((hint) => name.includes(hint));
     });
-    if (preferredByGender) return preferredByGender;
+    if (preferredByGender) {
+      return {
+        voice: preferredByGender,
+        matchedGender: true,
+        hasAnyZhVoice: true,
+      };
+    }
 
-    return (
+    const byLang =
       zhVoices.find((v) => v.lang.toLowerCase() === targetLang) ??
       zhVoices[0] ??
-      null
-    );
+      null;
+    return { voice: byLang, matchedGender: false, hasAnyZhVoice: true };
   } catch {
-    return null;
+    return { voice: null, matchedGender: false, hasAnyZhVoice: false };
   }
 }
 
 /**
  * Build ordered public Mandarin MP3 URLs for a given text and profile.
+ * Requires `<meta name="referrer" content="no-referrer" />` in index.html so
+ * public hosts accept cross-origin `<audio>` playback cleanly.
  */
 export function buildNativeAudioUrls(
   cleanText: string,
@@ -235,7 +324,14 @@ export function buildNativeAudioUrls(
   const encoded = encodeURIComponent(cleanText);
   const urls: string[] = [];
 
-  if (profile === 'native-cn') {
+  if (profile === 'native-tw') {
+    urls.push(
+      `https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-TW&client=tw-ob&q=${encoded}`
+    );
+    urls.push(
+      `https://fanyi.baidu.com/gettts?lan=zh&text=${encoded}&spd=5&source=web`
+    );
+  } else if (profile === 'native-cn') {
     const isShortPureWord =
       cleanText.length <= 4 && !/[，。！？、；：,.!?;:\s]/.test(cleanText);
     if (isShortPureWord) {
@@ -244,13 +340,26 @@ export function buildNativeAudioUrls(
     urls.push(
       `https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=${encoded}`
     );
-  } else if (profile === 'native-tw') {
     urls.push(
-      `https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-TW&client=tw-ob&q=${encoded}`
+      `https://fanyi.baidu.com/gettts?lan=zh&text=${encoded}&spd=5&source=web`
     );
   }
 
   return urls;
+}
+
+function clearAudioTimer(): void {
+  if (activeAudioTimer !== null && typeof window !== 'undefined') {
+    window.clearTimeout(activeAudioTimer);
+    activeAudioTimer = null;
+  }
+}
+
+function clearSynthTimer(): void {
+  if (activeSynthTimer !== null && typeof window !== 'undefined') {
+    window.clearTimeout(activeSynthTimer);
+    activeSynthTimer = null;
+  }
 }
 
 function speakWithBrowserSynthesis(
@@ -270,69 +379,96 @@ function speakWithBrowserSynthesis(
 
   try {
     window.speechSynthesis.cancel();
+    clearSynthTimer();
+
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = profile === 'native-tw' ? 'zh-TW' : 'zh-CN';
     utterance.rate = rate;
 
-    const voice = pickChineseVoice(profile);
+    const { voice, matchedGender } = pickChineseVoice(profile);
     if (voice) {
       utterance.voice = voice;
     }
 
-    utterance.onend = () => {
+    // Ensure Nữ / Nam profiles sound distinct even on OSes with a single Mandarin voice
+    if (!matchedGender) {
+      if (profile === 'browser-male') {
+        utterance.pitch = 0.82;
+      } else if (profile === 'browser-female') {
+        utterance.pitch = 1.08;
+      }
+    }
+
+    let settled = false;
+    const finish = (isError: boolean) => {
+      if (settled) return;
+      settled = true;
+      clearSynthTimer();
       if (activeUtterance === utterance) {
         activeUtterance = null;
       }
       if (token === playToken) {
-        options.onEnd?.();
+        if (isError) {
+          options.onError?.();
+        } else {
+          options.onEnd?.();
+        }
       }
     };
 
+    utterance.onend = () => finish(false);
+
     utterance.onerror = (event) => {
-      if (activeUtterance === utterance) {
-        activeUtterance = null;
-      }
       if (
         token !== playToken ||
         event.error === 'canceled' ||
         event.error === 'interrupted'
       ) {
+        settled = true;
+        clearSynthTimer();
+        if (activeUtterance === utterance) activeUtterance = null;
         return;
       }
-      options.onError?.();
+      finish(true);
     };
+
+    // Guard against browsers/Linux builds where speechSynthesis never fires onend
+    const maxDurationMs = Math.min(
+      25000,
+      Math.max(4500, Math.round((text.length * 480) / Math.max(0.5, rate)))
+    );
+    activeSynthTimer = window.setTimeout(() => finish(false), maxDurationMs);
 
     activeUtterance = utterance;
     window.speechSynthesis.speak(utterance);
     return true;
   } catch {
+    clearSynthTimer();
     activeUtterance = null;
     return false;
   }
 }
 
-function playAudioUrlQueue(
+function playSingleAudioUrlQueue(
   urls: string[],
   index: number,
-  fallbackText: string,
+  chunkText: string,
   profile: VoiceProfileId,
   rate: number,
   token: number,
-  options: SpeakOptions
+  onChunkDone: () => void,
+  onChunkError: () => void
 ): void {
   if (token !== playToken) return;
 
   const url = urls[index];
   if (!url) {
-    const fallbackOk = speakWithBrowserSynthesis(
-      fallbackText,
-      profile,
-      rate,
-      token,
-      options
-    );
+    const fallbackOk = speakWithBrowserSynthesis(chunkText, profile, rate, token, {
+      onEnd: onChunkDone,
+      onError: onChunkError,
+    });
     if (!fallbackOk && token === playToken) {
-      options.onError?.();
+      onChunkError();
     }
     return;
   }
@@ -340,65 +476,138 @@ function playAudioUrlQueue(
   try {
     const audio = new Audio();
     audio.preload = 'auto';
-    audio.playbackRate = rate;
-    // Do not send Referer header so third-party public audio hosts behave consistently
-    (audio as HTMLAudioElement & { referrerPolicy?: string }).referrerPolicy =
-      'no-referrer';
+    // Set defaultPlaybackRate BEFORE setting src, and re-apply playbackRate AFTER src & on metadata
+    // so Chromium/Safari never reset speed back to 1.0x on load!
+    audio.defaultPlaybackRate = rate;
     audio.src = url;
+    audio.playbackRate = rate;
     activeAudio = audio;
 
     let settled = false;
+    const cleanup = () => {
+      clearAudioTimer();
+      audio.onloadedmetadata = null;
+      audio.onplaying = null;
+      audio.onended = null;
+      audio.onerror = null;
+    };
+
     const handleFailure = () => {
       if (settled || token !== playToken) return;
       settled = true;
+      cleanup();
+      try {
+        audio.pause();
+        audio.src = '';
+      } catch {
+        // Ignore cleanup errors
+      }
       if (activeAudio === audio) {
         activeAudio = null;
       }
-      playAudioUrlQueue(
+      playSingleAudioUrlQueue(
         urls,
         index + 1,
-        fallbackText,
+        chunkText,
         profile,
         rate,
         token,
-        options
+        onChunkDone,
+        onChunkError
       );
+    };
+
+    audio.onloadedmetadata = () => {
+      audio.playbackRate = rate;
+    };
+
+    audio.onplaying = () => {
+      clearAudioTimer();
+      audio.playbackRate = rate;
     };
 
     audio.onended = () => {
       if (settled) return;
       settled = true;
+      cleanup();
       if (activeAudio === audio) {
         activeAudio = null;
       }
       if (token === playToken) {
-        options.onEnd?.();
+        onChunkDone();
       }
     };
 
     audio.onerror = handleFailure;
+
+    // Protect against slow/blocked external audio hosts by falling through promptly
+    activeAudioTimer = window.setTimeout(handleFailure, AUDIO_LOAD_TIMEOUT_MS);
 
     const playPromise = audio.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(handleFailure);
     }
   } catch {
-    playAudioUrlQueue(
+    playSingleAudioUrlQueue(
       urls,
       index + 1,
-      fallbackText,
+      chunkText,
       profile,
       rate,
       token,
-      options
+      onChunkDone,
+      onChunkError
     );
   }
 }
 
+function playNativeChunks(
+  chunks: string[],
+  chunkIndex: number,
+  profile: VoiceProfileId,
+  rate: number,
+  token: number,
+  options: SpeakOptions
+): void {
+  if (token !== playToken) return;
+
+  const chunk = chunks[chunkIndex];
+  if (!chunk) {
+    options.onEnd?.();
+    return;
+  }
+
+  const urls = buildNativeAudioUrls(chunk, profile);
+  playSingleAudioUrlQueue(
+    urls,
+    0,
+    chunk,
+    profile,
+    rate,
+    token,
+    () => {
+      if (chunkIndex + 1 < chunks.length) {
+        playNativeChunks(chunks, chunkIndex + 1, profile, rate, token, options);
+      } else if (token === playToken) {
+        options.onEnd?.();
+      }
+    },
+    () => {
+      if (token === playToken) {
+        options.onError?.();
+      }
+    }
+  );
+}
+
 export function stopSpeech(): void {
   playToken += 1;
+  clearAudioTimer();
+  clearSynthTimer();
   if (activeAudio) {
     try {
+      activeAudio.onloadedmetadata = null;
+      activeAudio.onplaying = null;
       activeAudio.onended = null;
       activeAudio.onerror = null;
       activeAudio.pause();
@@ -442,13 +651,23 @@ export function speakChinese(
     typeof Audio !== 'undefined' &&
     (typeof navigator === 'undefined' || navigator.onLine !== false);
 
+  const chunks = splitSpeechChunks(cleanText);
+
   if (
     canPlayHtmlAudio &&
-    (profile === 'native-cn' || profile === 'native-tw')
+    (profile === 'native-cn' || profile === 'native-tw') &&
+    chunks.length > 0
   ) {
-    const urls = buildNativeAudioUrls(cleanText, profile);
-    if (urls.length > 0) {
-      playAudioUrlQueue(urls, 0, cleanText, profile, rate, token, options);
+    playNativeChunks(chunks, 0, profile, rate, token, options);
+    return true;
+  }
+
+  // For browser-female / browser-male: use OS Chinese voices when available,
+  // or fall back smoothly to native MP3 when online and the OS lacks zh TTS packs
+  if (profile === 'browser-female' || profile === 'browser-male') {
+    const { hasAnyZhVoice } = pickChineseVoice(profile);
+    if (!hasAnyZhVoice && canPlayHtmlAudio && chunks.length > 0) {
+      playNativeChunks(chunks, 0, 'native-cn', rate, token, options);
       return true;
     }
   }

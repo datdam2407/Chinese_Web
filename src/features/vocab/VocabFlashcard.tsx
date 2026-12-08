@@ -3,7 +3,7 @@ import {
   ArrowLeftRight,
   ArrowRight,
   Check,
-  ExternalLink,
+  PenTool,
   RefreshCw,
   RotateCcw,
   Shuffle,
@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect } from 'react';
 import type { IndexedVocabItem } from '../../data/vocabLoader';
-import { getHanziiWordUrl, resolveVocabExample } from './vocabExampleHelper';
+import { resolveVocabExample } from './vocabExampleHelper';
 import { VocabIllustration } from './VocabIllustration';
 
 interface VocabFlashcardProps {
@@ -34,6 +34,7 @@ interface VocabFlashcardProps {
   onToggleMastered: (id: string) => void;
   onMarkReview: (id: string) => void;
   onSpeak: (text: string) => void;
+  onPracticeWrite: (item: IndexedVocabItem) => void;
 }
 
 export function VocabFlashcard({
@@ -55,6 +56,7 @@ export function VocabFlashcard({
   onToggleMastered,
   onMarkReview,
   onSpeak,
+  onPracticeWrite,
 }: VocabFlashcardProps) {
   const currentCard = deck[currentIndex];
 
@@ -232,19 +234,25 @@ export function VocabFlashcard({
               )}
             </div>
 
-            <div className="relative z-10 pointer-events-none flex items-center gap-3">
+            <div className="relative z-10 pointer-events-none flex flex-wrap items-center justify-center gap-2.5">
               <button
                 type="button"
                 tabIndex={isFlipped ? -1 : 0}
                 onClick={() => onSpeak(currentCard.hanzi)}
-                className="pointer-events-auto inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-800 text-emerald-800 hover:text-white border border-emerald-200 hover:border-emerald-800 text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                className="pointer-events-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-800 text-emerald-800 hover:text-white border border-emerald-200 hover:border-emerald-800 text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
               >
                 <Volume2 className="w-4 h-4" aria-hidden="true" />
                 <span>Nghe phát âm</span>
               </button>
-              <span className="text-xs text-slate-400 hidden sm:inline">
-                Bấm vào thẻ hoặc nút Lật thẻ để xem đáp án
-              </span>
+              <button
+                type="button"
+                tabIndex={isFlipped ? -1 : 0}
+                onClick={() => onPracticeWrite(currentCard)}
+                className="pointer-events-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-50 hover:bg-amber-700 text-amber-800 hover:text-white border border-amber-200 hover:border-amber-700 text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+              >
+                <PenTool className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Tập viết</span>
+              </button>
             </div>
           </div>
 
@@ -311,16 +319,15 @@ export function VocabFlashcard({
                       <Volume1 className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Nghe câu ví dụ</span>
                     </button>
-                    <a
-                      href={getHanziiWordUrl(currentCard.hanzi)}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <button
+                      type="button"
                       tabIndex={isFlipped ? 0 : -1}
-                      className="pointer-events-auto inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-700/70 hover:bg-slate-600 text-xs font-medium text-emerald-200 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                      onClick={() => onPracticeWrite(currentCard)}
+                      className="pointer-events-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-600/90 hover:bg-amber-500 text-xs font-medium text-white transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                     >
-                      <span>Hanzii</span>
-                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                    </a>
+                      <PenTool className="w-3 h-3" aria-hidden="true" />
+                      <span>Tập viết</span>
+                    </button>
                   </div>
                 </div>
                 <div

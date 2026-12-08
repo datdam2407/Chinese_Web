@@ -149,14 +149,14 @@ export const TOOL_GUIDES = [
         desc: 'Tra cứu hơn 130.000 từ bằng Pinyin, bộ thủ, viết tay hoặc quét camera; có phát âm chuẩn bản xứ và phân tích từng chữ Hán.',
       },
       {
-        name: 'Hanzii Dict (Từ điển Trung – Việt)',
-        platform: 'Web / iOS / Android',
-        desc: 'Hỗ trợ giải nghĩa tiếng Việt sát ngữ cảnh, hướng dẫn bút thuận từng nét, tra từ đồng nghĩa/trái nghĩa và bộ đề thi thử HSK.',
-      },
-      {
         name: 'Từ điển Hán–Việt Thiều Chửu / VDICT',
         platform: 'Web',
         desc: 'Tra nghĩa Hán–Việt cổ điển lẫn hiện đại, rất hữu ích khi học chiết tự bộ thủ và đọc từ ghép Hán Việt.',
+      },
+      {
+        name: 'MDBG Chinese Dictionary (CC-CEDICT)',
+        platform: 'Web',
+        desc: 'Kho từ điển mở chuẩn xác giúp đối chiếu âm đọc, phồn/giản thể, bộ thủ và cụm từ ghép theo cấp độ HSK.',
       },
     ],
   },

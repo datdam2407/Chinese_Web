@@ -1,6 +1,6 @@
-import { Check, ExternalLink, Volume1, Volume2 } from 'lucide-react';
+import { Check, PenTool, Volume1, Volume2 } from 'lucide-react';
 import type { IndexedVocabItem } from '../../data/vocabLoader';
-import { getHanziiWordUrl, resolveVocabExample } from './vocabExampleHelper';
+import { resolveVocabExample } from './vocabExampleHelper';
 import { VocabIllustration } from './VocabIllustration';
 
 interface VocabCardGridProps {
@@ -9,6 +9,7 @@ interface VocabCardGridProps {
   reviewSet: Set<string>;
   onToggleMastered: (id: string) => void;
   onSpeak: (text: string) => void;
+  onPracticeWrite: (item: IndexedVocabItem) => void;
 }
 
 export function VocabCardGrid({
@@ -17,6 +18,7 @@ export function VocabCardGrid({
   reviewSet,
   onToggleMastered,
   onSpeak,
+  onPracticeWrite,
 }: VocabCardGridProps) {
   return (
     <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -48,6 +50,15 @@ export function VocabCardGrid({
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => onPracticeWrite(item)}
+                    title="Xem bút thuận & Tập viết"
+                    aria-label={`Tập viết chữ ${item.hanzi}`}
+                    className="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-700 text-amber-800 hover:text-white border border-amber-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                  >
+                    <PenTool className="w-4 h-4" aria-hidden="true" />
+                  </button>
                   <button
                     type="button"
                     onClick={() => onToggleMastered(item.id)}
@@ -129,19 +140,7 @@ export function VocabCardGrid({
                   {example.exPy}
                 </div>
               )}
-              <div className="flex items-baseline justify-between gap-2 text-xs text-slate-600">
-                <span>{example.exVi}</span>
-                <a
-                  href={getHanziiWordUrl(item.hanzi)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="Tra thêm ví dụ trên Hanzii"
-                  className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-emerald-800 hover:underline shrink-0"
-                >
-                  <span>Hanzii</span>
-                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                </a>
-              </div>
+              <div className="text-xs text-slate-600">{example.exVi}</div>
             </div>
           </article>
         );

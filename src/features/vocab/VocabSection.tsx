@@ -9,7 +9,9 @@ import {
   RotateCw,
   Table2,
 } from 'lucide-react';
-import { useCallback, useState } from 'react';
+import { lazy, Suspense, useCallback, useState } from 'react';
+import type { HanziPracticeTarget } from '../../components/hanzi/HanziPracticeModal';
+import type { IndexedVocabItem } from '../../data/vocabLoader';
 import {
   HSK30_TIER_SUMMARY,
   TOTAL_VOCAB_COUNT,
@@ -20,6 +22,10 @@ import { VocabFilterBar } from './VocabFilterBar';
 import { VocabFlashcard } from './VocabFlashcard';
 import { VocabTableView } from './VocabTableView';
 import { useVocabDeck } from './useVocabDeck';
+
+const HanziPracticeModal = lazy(
+  () => import('../../components/hanzi/HanziPracticeModal')
+);
 
 interface VocabSectionProps {
   levelFilter: VocabLevel;
@@ -35,8 +41,23 @@ export function VocabSection({
   onSpeak,
 }: VocabSectionProps) {
   const [showTips, setShowTips] = useState(false);
+  const [practiceTarget, setPracticeTarget] =
+    useState<HanziPracticeTarget | null>(null);
   const deck = useVocabDeck(levelFilter);
   const { setIsFlipped, setReverseFace, setAutoSpeak } = deck;
+
+  const handlePracticeWrite = useCallback((item: IndexedVocabItem) => {
+    setPracticeTarget({
+      text: item.hanzi,
+      pinyin: item.pinyin,
+      meaning: item.meaning,
+      level: `${item.level} · ${item.pos}`,
+    });
+  }, []);
+
+  const handleClosePractice = useCallback(() => {
+    setPracticeTarget(null);
+  }, []);
 
   const toggleFlip = useCallback(() => {
     setIsFlipped((prev) => !prev);
@@ -374,6 +395,7 @@ export function VocabSection({
                     reviewSet={deck.reviewSet}
                     onToggleMastered={deck.toggleMastered}
                     onSpeak={onSpeak}
+                    onPracticeWrite={handlePracticeWrite}
                   />
                 ) : (
                   <VocabCardGrid
@@ -382,6 +404,7 @@ export function VocabSection({
                     reviewSet={deck.reviewSet}
                     onToggleMastered={deck.toggleMastered}
                     onSpeak={onSpeak}
+                    onPracticeWrite={handlePracticeWrite}
                   />
                 )}
               </section>
@@ -443,7 +466,18 @@ export function VocabSection({
           onToggleMastered={deck.toggleMastered}
           onMarkReview={deck.markForReview}
           onSpeak={onSpeak}
+          onPracticeWrite={handlePracticeWrite}
         />
+      )}
+
+      {practiceTarget && (
+        <Suspense fallback={null}>
+          <HanziPracticeModal
+            target={practiceTarget}
+            onClose={handleClosePractice}
+            onSpeak={onSpeak}
+          />
+        </Suspense>
       )}
     </section>
   );

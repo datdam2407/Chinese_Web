@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildNativeAudioUrls,
+  formatSpeechSpeed,
   getSpeechSpeed,
   getVoiceProfile,
   sanitizeSpeechText,
   setSpeechSpeed,
   setVoiceProfile,
+  splitSpeechChunks,
 } from '../utils/speech';
 
 describe('dual-engine Mandarin speech utilities', () => {
@@ -14,23 +16,39 @@ describe('dual-engine Mandarin speech utilities', () => {
     expect(sanitizeSpeechText('  你好，世界！  ')).toBe('你好，世界！');
   });
 
-  it('builds prioritized Youdao + Google MP3 URLs for concise Mandarin words', () => {
+  it('builds prioritized Youdao + Google + Baidu MP3 URLs for concise words and Google + Baidu for sentences', () => {
     const wordUrls = buildNativeAudioUrls('你好', 'native-cn');
-    expect(wordUrls.length).toBe(2);
+    expect(wordUrls.length).toBe(3);
     expect(wordUrls[0]).toContain('dict.youdao.com/dictvoice');
     expect(wordUrls[1]).toContain('translate.google.com/translate_tts');
     expect(wordUrls[1]).toContain('tl=zh-CN');
+    expect(wordUrls[2]).toContain('fanyi.baidu.com/gettts');
 
     const sentenceUrls = buildNativeAudioUrls('今天晚上爸爸做饭。', 'native-cn');
-    expect(sentenceUrls.length).toBe(1);
+    expect(sentenceUrls.length).toBe(2);
     expect(sentenceUrls[0]).toContain('translate.google.com/translate_tts');
+    expect(sentenceUrls[1]).toContain('fanyi.baidu.com/gettts');
 
     const twUrls = buildNativeAudioUrls('你好', 'native-tw');
-    expect(twUrls.length).toBe(1);
+    expect(twUrls.length).toBe(2);
     expect(twUrls[0]).toContain('tl=zh-TW');
+    expect(twUrls[1]).toContain('fanyi.baidu.com/gettts');
 
     expect(buildNativeAudioUrls('你好', 'browser-female')).toEqual([]);
     expect(buildNativeAudioUrls('你好', 'browser-male')).toEqual([]);
+  });
+
+  it('chunks long passages at sentence boundaries and formats speech speeds cleanly', () => {
+    const longText = '今天天气很好。'.repeat(30);
+    const chunks = splitSpeechChunks(longText, 120);
+    expect(chunks.length).toBeGreaterThan(1);
+    expect(chunks.every((c) => c.length <= 120)).toBe(true);
+    expect(chunks.join('')).toBe(longText);
+
+    expect(formatSpeechSpeed(0.7)).toBe('0.7x');
+    expect(formatSpeechSpeed(0.85)).toBe('0.85x');
+    expect(formatSpeechSpeed(1)).toBe('1.0x');
+    expect(formatSpeechSpeed(1.15)).toBe('1.15x');
   });
 
   it('updates and reads voice profile and speech speed cleanly', () => {

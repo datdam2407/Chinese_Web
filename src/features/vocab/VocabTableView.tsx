@@ -1,6 +1,6 @@
-import { Check, ExternalLink, Volume1, Volume2 } from 'lucide-react';
+import { Check, PenTool, Volume1, Volume2 } from 'lucide-react';
 import type { IndexedVocabItem } from '../../data/vocabLoader';
-import { getHanziiWordUrl, resolveVocabExample } from './vocabExampleHelper';
+import { resolveVocabExample } from './vocabExampleHelper';
 
 interface VocabTableViewProps {
   topic: string;
@@ -9,6 +9,7 @@ interface VocabTableViewProps {
   reviewSet: Set<string>;
   onToggleMastered: (id: string) => void;
   onSpeak: (text: string) => void;
+  onPracticeWrite: (item: IndexedVocabItem) => void;
 }
 
 export function VocabTableView({
@@ -18,6 +19,7 @@ export function VocabTableView({
   reviewSet,
   onToggleMastered,
   onSpeak,
+  onPracticeWrite,
 }: VocabTableViewProps) {
   return (
     <div>
@@ -62,6 +64,15 @@ export function VocabTableView({
                 </div>
 
                 <div className="inline-flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => onPracticeWrite(item)}
+                    title={`Tập viết chữ ${item.hanzi}`}
+                    aria-label={`Tập viết bút thuận ${item.hanzi}`}
+                    className="p-2 rounded-lg bg-amber-50 hover:bg-amber-700 text-amber-800 hover:text-white border border-amber-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                  >
+                    <PenTool className="w-4 h-4" aria-hidden="true" />
+                  </button>
                   <button
                     type="button"
                     onClick={() => onToggleMastered(item.id)}
@@ -117,19 +128,7 @@ export function VocabTableView({
                     {example.exPy}
                   </div>
                 )}
-                <div className="flex items-center justify-between gap-2 text-xs text-slate-600">
-                  <span>{example.exVi}</span>
-                  <a
-                    href={getHanziiWordUrl(item.hanzi)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="Tra thêm ví dụ trên Hanzii"
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 hover:underline shrink-0"
-                  >
-                    <span>Hanzii</span>
-                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                  </a>
-                </div>
+                <div className="text-xs text-slate-600">{example.exVi}</div>
               </div>
             </article>
           );
@@ -154,10 +153,10 @@ export function VocabTableView({
               <th scope="col" className="py-3 px-3 lg:px-4">
                 Nghĩa tiếng Việt
               </th>
-              <th scope="col" className="py-3 px-3 lg:px-4 w-[36%]">
+              <th scope="col" className="py-3 px-3 lg:px-4 w-[35%]">
                 Câu ví dụ
               </th>
-              <th scope="col" className="py-3 px-3 lg:px-4 text-right w-28">
+              <th scope="col" className="py-3 px-3 lg:px-4 text-right w-36">
                 Thao tác
               </th>
             </tr>
@@ -179,12 +178,19 @@ export function VocabTableView({
                     {idx + 1}
                   </td>
                   <td className="py-3.5 px-3 lg:px-4 align-top">
-                    <span
-                      lang="zh-Hans"
-                      className="chinese-text text-xl lg:text-2xl font-bold text-slate-900 whitespace-nowrap"
+                    <button
+                      type="button"
+                      onClick={() => onPracticeWrite(item)}
+                      title={`Bấm để xem bút thuận & tập viết ${item.hanzi}`}
+                      className="text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 rounded"
                     >
-                      {item.hanzi}
-                    </span>
+                      <span
+                        lang="zh-Hans"
+                        className="chinese-text text-xl lg:text-2xl font-bold text-slate-900 group-hover:text-emerald-800 whitespace-nowrap transition-colors"
+                      >
+                        {item.hanzi}
+                      </span>
+                    </button>
                   </td>
                   <td className="py-3.5 px-3 lg:px-4 align-top">
                     <div className="pinyin-text font-medium text-amber-700 break-words">
@@ -225,22 +231,19 @@ export function VocabTableView({
                         {example.exPy}
                       </div>
                     )}
-                    <div className="flex items-baseline justify-between gap-2 text-xs text-slate-600">
-                      <span>{example.exVi}</span>
-                      <a
-                        href={getHanziiWordUrl(item.hanzi)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="Tra thêm câu ví dụ trên Hanzii"
-                        className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-emerald-800/80 hover:text-emerald-900 hover:underline shrink-0"
-                      >
-                        <span>Hanzii</span>
-                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                      </a>
-                    </div>
+                    <div className="text-xs text-slate-600">{example.exVi}</div>
                   </td>
                   <td className="py-3.5 px-3 lg:px-4 align-top text-right">
                     <div className="inline-flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => onPracticeWrite(item)}
+                        title="Xem bút thuận & Tập viết"
+                        aria-label={`Tập viết chữ ${item.hanzi}`}
+                        className="p-2 rounded-lg bg-amber-50 hover:bg-amber-700 text-amber-800 hover:text-white border border-amber-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                      >
+                        <PenTool className="w-4 h-4" aria-hidden="true" />
+                      </button>
                       <button
                         type="button"
                         onClick={() => onToggleMastered(item.id)}

@@ -1,12 +1,14 @@
 import { Check, Volume2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import {
+  formatSpeechSpeed,
   getSpeechSpeed,
   getVoiceProfile,
   setSpeechSpeed,
   setVoiceProfile,
   speakChinese,
   SPEECH_SPEED_OPTIONS,
+  stopSpeech,
   VOICE_PROFILES,
   type SpeechSpeed,
   type VoiceProfileId,
@@ -49,6 +51,7 @@ export function VoicePickerControl() {
 
   const activeOption =
     VOICE_PROFILES.find((v) => v.id === profile) ?? VOICE_PROFILES[0];
+  const speedLabel = formatSpeechSpeed(speed);
 
   const handlePreview = (
     nextProfile: VoiceProfileId = profile,
@@ -64,6 +67,15 @@ export function VoicePickerControl() {
     if (!ok) {
       setTesting(false);
     }
+  };
+
+  const handleTogglePreview = () => {
+    if (testing) {
+      stopSpeech();
+      setTesting(false);
+      return;
+    }
+    handlePreview();
   };
 
   const handleSelectProfile = (next: VoiceProfileId) => {
@@ -93,10 +105,13 @@ export function VoicePickerControl() {
             : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-200'
         }`}
       >
-        <Volume2 className="w-4 h-4 text-emerald-800 shrink-0" aria-hidden="true" />
+        <Volume2
+          className="w-4 h-4 text-emerald-800 shrink-0"
+          aria-hidden="true"
+        />
         <span className="hidden 2xl:inline">{activeOption.shortLabel}</span>
         <span className="hidden sm:inline font-mono tabular-nums text-[11px] px-1.5 py-0.5 rounded bg-white border border-slate-200 text-amber-700">
-          {speed}x
+          {speedLabel}
         </span>
       </button>
 
@@ -118,10 +133,10 @@ export function VoicePickerControl() {
             </div>
             <button
               type="button"
-              onClick={() => handlePreview()}
+              onClick={handleTogglePreview}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
                 testing
-                  ? 'bg-emerald-800 text-white'
+                  ? 'bg-emerald-800 text-white hover:bg-emerald-900'
                   : 'bg-emerald-50 hover:bg-emerald-800 text-emerald-800 hover:text-white border border-emerald-200'
               }`}
             >
@@ -131,7 +146,11 @@ export function VoicePickerControl() {
           </div>
 
           {/* Voice Profile List */}
-          <div className="space-y-1.5" role="radiogroup" aria-label="Loại giọng đọc">
+          <div
+            className="space-y-1.5"
+            role="radiogroup"
+            aria-label="Loại giọng đọc"
+          >
             {VOICE_PROFILES.map((item) => {
               const selected = item.id === profile;
               return (
@@ -180,9 +199,11 @@ export function VoicePickerControl() {
           {/* Speed Selector */}
           <div className="pt-3 border-t border-slate-100 space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-700">Tốc độ phát âm</span>
+              <span className="font-semibold text-slate-700">
+                Tốc độ phát âm
+              </span>
               <span className="font-mono tabular-nums font-semibold text-amber-700">
-                {speed}x
+                {speedLabel}
               </span>
             </div>
             <div className="grid grid-cols-4 gap-1.5">
@@ -194,25 +215,34 @@ export function VoicePickerControl() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => handleSelectSpeed(opt.value)}
-                    className={`py-1.5 px-2 rounded-lg text-[11px] font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+                    className={`py-2 px-2.5 rounded-lg text-xs font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
                       active
-                        ? 'bg-slate-900 text-white'
+                        ? 'bg-slate-900 text-white shadow-xs'
                         : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                     }`}
                   >
-                    {opt.value}x
+                    {formatSpeechSpeed(opt.value)}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <p className="text-[11px] text-slate-400 leading-relaxed">
-            Câu mẫu thử:{' '}
-            <span lang="zh-Hans" className="chinese-text text-slate-600 font-medium">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+            <span>
+              Đang áp dụng:{' '}
+              <strong className="text-emerald-800">
+                {activeOption.shortLabel}
+              </strong>{' '}
+              · <strong className="font-mono text-amber-700">{speedLabel}</strong>
+            </span>
+            <span
+              lang="zh-Hans"
+              className="chinese-text text-slate-600 font-medium"
+            >
               {SAMPLE_SENTENCE}
             </span>
-          </p>
+          </div>
         </div>
       )}
     </div>

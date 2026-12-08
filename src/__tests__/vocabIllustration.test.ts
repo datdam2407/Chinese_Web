@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { extractHanziChars } from '../components/hanzi/HanziWriterPad';
 import {
   extractShortGloss,
-  getHanziiWordUrl,
   resolveVocabExample,
 } from '../features/vocab/vocabExampleHelper';
 import { resolveSceneInfo } from '../features/vocab/vocabSceneMatcher';
@@ -132,8 +132,7 @@ describe('contextual bilingual example helper', () => {
     expect(extractShortGloss('(Danh từ) Lễ phép, phép lịch sự; (Tính từ) Lịch sự')).toBe(
       'lễ phép, phép lịch sự'
     );
-    expect(getHanziiWordUrl('礼貌')).toBe(
-      'https://hanzii.net/search/word/%E7%A4%BC%E8%B2%8C?hl=vi'
-    );
+    expect(extractHanziChars('杯子 (bēizi)')).toEqual(['杯', '子']);
+    expect(extractHanziChars('永')).toEqual(['永']);
   });
 });

@@ -10,16 +10,20 @@ interface ErrorBoundaryProps {
 
 interface ErrorBoundaryState {
   hasError: boolean;
+  errorMessage: string | null;
 }
 
 export class ErrorBoundary extends Component<
   ErrorBoundaryProps,
   ErrorBoundaryState
 > {
-  state: ErrorBoundaryState = { hasError: false };
+  state: ErrorBoundaryState = { hasError: false, errorMessage: null };
 
-  static getDerivedStateFromError(): ErrorBoundaryState {
-    return { hasError: true };
+  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    return {
+      hasError: true,
+      errorMessage: error instanceof Error ? `${error.name}: ${error.message}` : String(error),
+    };
   }
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
@@ -28,12 +32,12 @@ export class ErrorBoundary extends Component<
 
   componentDidUpdate(prevProps: ErrorBoundaryProps): void {
     if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
-      this.setState({ hasError: false });
+      this.setState({ hasError: false, errorMessage: null });
     }
   }
 
   handleReset = (): void => {
-    this.setState({ hasError: false });
+    this.setState({ hasError: false, errorMessage: null });
   };
 
   render(): ReactNode {
@@ -57,6 +61,11 @@ export class ErrorBoundary extends Component<
             Nội dung tạm thời không thể tải do lỗi phát sinh. Bạn có thể thử tải
             lại mục này hoặc quay về trang chủ.
           </p>
+          {import.meta.env.DEV && this.state.errorMessage && (
+            <pre className="mt-3 p-3 rounded-lg bg-slate-100 text-left text-xs text-rose-700 overflow-x-auto whitespace-pre-wrap break-words">
+              {this.state.errorMessage}
+            </pre>
+          )}
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <button
@@ -71,7 +80,7 @@ export class ErrorBoundary extends Component<
             <button
               type="button"
               onClick={() => {
-                this.setState({ hasError: false });
+                this.setState({ hasError: false, errorMessage: null });
                 this.props.onGoHome?.();
               }}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors"
