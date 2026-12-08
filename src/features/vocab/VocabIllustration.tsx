@@ -834,8 +834,11 @@ export function VocabIllustration({
       >
         <img
           src={item.imageUrl}
-          alt={item.meaning}
+          alt={`Minh họa từ ${item.hanzi} (${item.pinyin}): ${item.meaning}`}
+          width={size === 'lg' ? 224 : 64}
+          height={size === 'lg' ? 144 : 48}
           loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setFailedSrc(item.imageUrl ?? null)}
           className="w-full h-full object-cover"

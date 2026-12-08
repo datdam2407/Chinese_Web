@@ -9,7 +9,8 @@ import {
   RotateCw,
   Table2,
 } from 'lucide-react';
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { Suspense, useCallback, useState } from 'react';
+import { AdSlot } from '../../components/ads/AdSlot';
 import type { HanziPracticeTarget } from '../../components/hanzi/HanziPracticeModal';
 import type { IndexedVocabItem } from '../../data/vocabLoader';
 import {
@@ -17,13 +18,14 @@ import {
   TOTAL_VOCAB_COUNT,
 } from '../../data/vocabStats';
 import type { VocabLevel } from '../../types/learning';
+import { lazyWithRetry } from '../../utils/lazyWithRetry';
 import { VocabCardGrid } from './VocabCardGrid';
 import { VocabFilterBar } from './VocabFilterBar';
 import { VocabFlashcard } from './VocabFlashcard';
 import { VocabTableView } from './VocabTableView';
 import { useVocabDeck } from './useVocabDeck';
 
-const HanziPracticeModal = lazy(
+const HanziPracticeModal = lazyWithRetry(
   () => import('../../components/hanzi/HanziPracticeModal')
 );
 
@@ -410,6 +412,12 @@ export function VocabSection({
               </section>
             );
           })}
+
+          <AdSlot
+            slotId={(import.meta.env.VITE_ADSENSE_SLOT_VOCAB as string | undefined) ?? ''}
+            variant="horizontal"
+            routeKey={`/tu-vung/${levelFilter}`}
+          />
 
           {/* Quick Bottom Batch Pagination */}
           {deck.batchCount > 1 && deck.batchIndex !== 'ALL' && (

@@ -212,42 +212,57 @@ export function normalizeRoute(route: RouteSelection): NormalizedRoute {
   };
 }
 
-export function routeToHash(route: RouteSelection): string {
+export function routeToPath(route: RouteSelection): string {
   const normalized = normalizeRoute(route);
   switch (normalized.tab) {
     case 'trang-chu':
-      return '#/';
+      return '/';
     case 'gioi-thieu':
-      return '#/trang-chu/gioi-thieu';
+      return '/trang-chu/gioi-thieu';
     case 'giao-trinh':
-      return `#/giao-trinh/${normalized.textbookId}`;
+      return `/giao-trinh/${normalized.textbookId}`;
     case 'tu-vung':
-      return `#/tu-vung/${VOCAB_LEVEL_TO_HASH[normalized.vocabLevel]}`;
+      return `/tu-vung/${VOCAB_LEVEL_TO_HASH[normalized.vocabLevel]}`;
     case 'bo-thu':
-      return `#/bo-thu/${
+      return `/bo-thu/${
         normalized.radicalMode === 'meaning'
           ? 'bo-thu-theo-nhom-y-nghia'
           : 'bo-thu-theo-so-net'
       }`;
     case 'ngu-phap':
-      return `#/ngu-phap/${GRAMMAR_LEVEL_TO_HASH[normalized.grammarLevel]}`;
+      return `/ngu-phap/${GRAMMAR_LEVEL_TO_HASH[normalized.grammarLevel]}`;
     case 'phat-am':
-      return `#/phat-am/${PRONUNCIATION_TAB_TO_HASH[normalized.pronunciationTab]}`;
+      return `/phat-am/${PRONUNCIATION_TAB_TO_HASH[normalized.pronunciationTab]}`;
     case 'giao-tiep':
-      return `#/giao-tiep/${normalized.dialogueId}`;
+      return `/giao-tiep/${normalized.dialogueId}`;
     case 'de-thi-hsk':
-      return `#/de-thi-hsk/${EXAM_LEVEL_TO_HASH[normalized.examLevel]}`;
+      return `/de-thi-hsk/${EXAM_LEVEL_TO_HASH[normalized.examLevel]}`;
     case 'cam-nang':
-      return `#/cam-nang/${GUIDE_TAB_TO_HASH[normalized.guideTab]}`;
+      return `/cam-nang/${GUIDE_TAB_TO_HASH[normalized.guideTab]}`;
     case 'du-lich':
-      return `#/du-lich-trung-quoc/${TRAVEL_TAB_TO_HASH[normalized.travelTab]}`;
+      return `/du-lich-trung-quoc/${TRAVEL_TAB_TO_HASH[normalized.travelTab]}`;
     case 'du-hoc':
-      return `#/du-hoc-trung-quoc/${normalized.studyTab}`;
+      return `/du-hoc-trung-quoc/${normalized.studyTab}`;
+    case 'chinh-sach-bao-mat':
+      return '/chinh-sach-bao-mat';
+    case 'dieu-khoan-su-dung':
+      return '/dieu-khoan-su-dung';
+    case 'lien-he':
+      return '/lien-he';
   }
 }
 
-export function hashToRoute(hash: string): NormalizedRoute | null {
-  const clean = hash.replace(/^#\/?/, '').replace(/\/+$/, '').trim();
+export function routeToHash(route: RouteSelection): string {
+  return `#${routeToPath(route)}`;
+}
+
+export function pathToRoute(pathOrHash: string): NormalizedRoute | null {
+  const clean = pathOrHash
+    .replace(/^#/, '')
+    .split('?')[0]
+    .replace(/^\/+/, '')
+    .replace(/\/+$/, '')
+    .trim();
   if (!clean) return normalizeRoute({ tab: 'trang-chu' });
 
   const parts = clean.split('/');
@@ -258,6 +273,18 @@ export function hashToRoute(hash: string): NormalizedRoute | null {
     case 'trang-chu':
       if (!sub) return normalizeRoute({ tab: 'trang-chu' });
       if (sub === 'gioi-thieu') return normalizeRoute({ tab: 'gioi-thieu' });
+      return null;
+    case 'gioi-thieu':
+      if (!sub) return normalizeRoute({ tab: 'gioi-thieu' });
+      return null;
+    case 'chinh-sach-bao-mat':
+      if (!sub) return normalizeRoute({ tab: 'chinh-sach-bao-mat' });
+      return null;
+    case 'dieu-khoan-su-dung':
+      if (!sub) return normalizeRoute({ tab: 'dieu-khoan-su-dung' });
+      return null;
+    case 'lien-he':
+      if (!sub) return normalizeRoute({ tab: 'lien-he' });
       return null;
     case 'giao-trinh': {
       if (!sub) return normalizeRoute({ tab: 'giao-trinh' });
@@ -352,6 +379,10 @@ export function hashToRoute(hash: string): NormalizedRoute | null {
   }
 }
 
+export function hashToRoute(hash: string): NormalizedRoute | null {
+  return pathToRoute(hash);
+}
+
 export function getBreadcrumbInfo(state: NormalizedRoute): BreadcrumbInfo | null {
   switch (state.tab) {
     case 'trang-chu':
@@ -361,6 +392,24 @@ export function getBreadcrumbInfo(state: NormalizedRoute): BreadcrumbInfo | null
         category: 'Trang Chủ',
         page: 'Giới thiệu',
         hash: '/trang-chu/gioi-thieu',
+      };
+    case 'chinh-sach-bao-mat':
+      return {
+        category: 'Thông tin & Pháp lý',
+        page: 'Chính sách bảo mật',
+        hash: '/chinh-sach-bao-mat',
+      };
+    case 'dieu-khoan-su-dung':
+      return {
+        category: 'Thông tin & Pháp lý',
+        page: 'Điều khoản sử dụng & Bản quyền',
+        hash: '/dieu-khoan-su-dung',
+      };
+    case 'lien-he':
+      return {
+        category: 'Thông tin & Pháp lý',
+        page: 'Liên hệ & Góp ý',
+        hash: '/lien-he',
       };
     case 'giao-trinh':
       return {
@@ -451,4 +500,48 @@ export function getPageTitle(
     return BASE_DOCUMENT_TITLE;
   }
   return `${breadcrumb.page} · ${breadcrumb.category} — Hán Ngữ Tự Học`;
+}
+
+export function getPageDescription(
+  state: NormalizedRoute,
+  isNotFound = false
+): string {
+  if (isNotFound) {
+    return 'Trang bạn tìm kiếm không tồn tại trên Hán Ngữ Tự Học (tailieutuhoctiengtrung.com). Quay về trang chủ để tra cứu 11.084 từ vựng HSK 3.0 và đề thi miễn phí.';
+  }
+
+  switch (state.tab) {
+    case 'trang-chu':
+      return 'Nền tảng tự học tiếng Trung bài bản cho người Việt tại tailieutuhoctiengtrung.com: 11.084 từ vựng Flashcard HSK 3.0 (Cấp 1–9), tập viết bút thuận, 214 bộ thủ, ngữ pháp và đề thi HSK miễn phí.';
+    case 'gioi-thieu':
+      return 'Tìm hiểu sứ mệnh, lộ trình học HSK 3.0 (Cấp 1–9) và quy trình kiểm duyệt học liệu tiếng Trung miễn phí tại Hán Ngữ Tự Học.';
+    case 'chinh-sach-bao-mat':
+      return 'Chính sách bảo mật, quản lý lưu trữ cục bộ (localStorage) và quy định cookie quảng cáo Google AdSense tại tailieutuhoctiengtrung.com.';
+    case 'dieu-khoan-su-dung':
+      return 'Điều khoản sử dụng, miễn trừ trách nhiệm học thuật và chính sách tôn trọng bản quyền tài liệu học tiếng Trung tại Hán Ngữ Tự Học.';
+    case 'lien-he':
+      return 'Liên hệ đội ngũ biên tập Hán Ngữ Tự Học (lienhe@tailieutuhoctiengtrung.com) để góp ý nội dung, báo lỗi phiên âm hoặc yêu cầu bản quyền.';
+    case 'giao-trinh':
+      return `Tổng quan, lộ trình học và mẫu câu trọng tâm của ${TEXTBOOK_ID_TO_LABEL[state.textbookId]} dành cho người tự học tiếng Trung tại Việt Nam.`;
+    case 'tu-vung':
+      return state.vocabLevel === 'ALL'
+        ? 'Trọn bộ 11.084 từ vựng HSK 3.0 (Cấp 1–9) kèm phiên âm Pinyin, nghĩa tiếng Việt, câu ví dụ song ngữ, phát âm bản xứ, Flashcard minh họa và tập viết bút thuận.'
+        : `Danh sách từ vựng ${state.vocabLevel} chuẩn HSK 3.0 có Pinyin, nghĩa tiếng Việt, câu ví dụ, phát âm chuẩn, Flashcard hình ảnh và khung tập viết chữ Hán.`;
+    case 'bo-thu':
+      return 'Tra cứu đầy đủ 214 bộ thủ chữ Hán theo số nét và nhóm ý nghĩa, kèm mẹo chiết tự, chữ ví dụ, phát âm và khung tập viết nét bút thuận 米字格.';
+    case 'ngu-phap':
+      return `Hệ thống điểm ngữ pháp tiếng Trung ${state.grammarLevel === 'ALL' ? 'từ sơ cấp đến cao cấp' : state.grammarLevel} với công thức, ví dụ song ngữ và bài tập trắc nghiệm.`;
+    case 'phat-am':
+      return `Hướng dẫn luyện phát âm tiếng Trung (${PRONUNCIATION_TAB_TO_LABEL[state.pronunciationTab]}) chuẩn phổ thông với âm thanh mẫu, mẹo đặt lưỡi và cặp âm dễ nhầm lẫn.`;
+    case 'giao-tiep':
+      return `Hội thoại giao tiếp tiếng Trung chủ đề ${DIALOGUE_ID_TO_LABEL[state.dialogueId]} có phát âm tự động từng câu, Pinyin, dịch tiếng Việt và từ vựng cốt lõi.`;
+    case 'de-thi-hsk':
+      return `Luyện đề thi thử ${state.examLevel === 'ALL' ? 'HSK 1–6' : state.examLevel} trực tuyến kèm giải thích đáp án chi tiết, cấu trúc bài thi và tài liệu ôn luyện miễn phí.`;
+    case 'cam-nang':
+      return `Cẩm nang tự học tiếng Trung — ${GUIDE_TAB_TO_LABEL[state.guideTab]}: bảng tập viết bút thuận động 米字格, quy tắc viết chữ Hán, công cụ gõ và văn hóa Trung Quốc.`;
+    case 'du-lich':
+      return `Kinh nghiệm du lịch Trung Quốc tự túc: ${TRAVEL_TAB_TO_LABEL[state.travelTab]}, dự trù chi phí, ứng dụng cần cài và mẹo giao tiếp thực tế.`;
+    case 'du-hoc':
+      return `Thông tin ${state.studyTab === 'du-hoc-tieng' ? 'Du học tiếng Trung Quốc ngắn hạn' : 'Du học Trung Quốc & Học bổng CSC, CIS'} cập nhật điều kiện hồ sơ và ứng dụng cần thiết.`;
+  }
 }

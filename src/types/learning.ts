@@ -10,7 +10,10 @@ export type TabId =
   | 'de-thi-hsk'
   | 'cam-nang'
   | 'du-lich'
-  | 'du-hoc';
+  | 'du-hoc'
+  | 'chinh-sach-bao-mat'
+  | 'dieu-khoan-su-dung'
+  | 'lien-he';
 
 export type TextbookId =
   | 'giao-trinh-han-ngu'

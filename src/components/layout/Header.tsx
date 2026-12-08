@@ -2,7 +2,7 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { NAV_GROUPS } from '../../config/navigation';
 import type { RouteSelection, TabId } from '../../types/learning';
-import { routeToHash } from '../../utils/routing';
+import { routeToPath } from '../../utils/routing';
 import { RouteLink } from '../ui/RouteLink';
 import { VoicePickerControl } from './VoicePickerControl';
 
@@ -155,7 +155,7 @@ export function Header({
                       <div className="bg-white rounded-xl border border-slate-200 shadow-xl shadow-slate-900/5 py-2">
                         {group.items.map((item) => {
                           const itemActive =
-                            routeToHash(item.route) === currentHash;
+                            routeToPath(item.route) === currentHash;
                           return (
                             <RouteLink
                               key={item.label}
@@ -240,7 +240,7 @@ export function Header({
                 </div>
                 <div className="grid grid-cols-1 gap-0.5 pt-1">
                   {group.items.map((item) => {
-                    const itemActive = routeToHash(item.route) === currentHash;
+                    const itemActive = routeToPath(item.route) === currentHash;
                     return (
                       <RouteLink
                         key={item.label}

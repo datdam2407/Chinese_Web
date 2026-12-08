@@ -1,6 +1,6 @@
 import type { AnchorHTMLAttributes, MouseEvent } from 'react';
 import type { RouteSelection } from '../../types/learning';
-import { routeToHash } from '../../utils/routing';
+import { routeToPath } from '../../utils/routing';
 
 interface RouteLinkProps
   extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'onClick'> {
@@ -10,9 +10,9 @@ interface RouteLinkProps
 }
 
 /**
- * Semantic `<a href="#/...">` navigation link that preserves native browser
- * behavior (middle-click, Cmd/Ctrl+Click, right-click copy URL) while using
- * SPA navigation for normal left clicks.
+ * Semantic `<a href="/...">` navigation link that preserves native browser
+ * behavior (middle-click, Cmd/Ctrl+Click, Googlebot crawling) while using
+ * History API SPA navigation for normal left clicks.
  */
 export function RouteLink({
   route,
@@ -21,7 +21,7 @@ export function RouteLink({
   children,
   ...rest
 }: RouteLinkProps) {
-  const href = routeToHash(route);
+  const href = routeToPath(route);
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);

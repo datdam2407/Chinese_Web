@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#062820" />
+      <stop offset="55%" stop-color="#0b3b2f" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="10" fill="url(#accent)" />
+  <text x="900" y="540" font-size="380" font-weight="700" fill="#ffffff" fill-opacity="0.05" font-family="sans-serif">漢</text>
+  <rect x="84" y="88" width="84" height="84" rx="20" fill="#065f46" stroke="#34d399" stroke-opacity="0.45" stroke-width="2" />
+  <text x="126" y="148" text-anchor="middle" font-size="48" font-weight="700" fill="#fde68a" font-family="sans-serif">漢</text>
+  <text x="190" y="128" font-size="34" font-weight="700" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif">Hán Ngữ Tự Học</text>
+  <text x="190" y="162" font-size="20" font-weight="500" fill="#6ee7b7" font-family="system-ui, -apple-system, sans-serif">tailieutuhoctiengtrung.com</text>
+  <text x="84" y="275" font-size="54" font-weight="800" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif">Tự Học Tiếng Trung HSK 3.0</text>
+  <text x="84" y="342" font-size="46" font-weight="700" fill="#fcd34d" font-family="system-ui, -apple-system, sans-serif">11.084 Từ Vựng · Tập Viết · 214 Bộ Thủ</text>
+  <text x="84" y="408" font-size="24" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif">Flashcard minh họa, phát âm bản xứ, tập viết bút thuận ô 米字格 và kho đề thi HSK miễn phí.</text>
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600">
+    <rect x="84" y="476" width="230" height="54" rx="14" fill="#065f46" />
+    <text x="199" y="510" text-anchor="middle" fill="#ffffff">HSK 3.0 (Cấp 1–9)</text>
+    <rect x="334" y="476" width="230" height="54" rx="14" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2" />
+    <text x="449" y="510" text-anchor="middle" fill="#fde68a">Tập Viết Bút Thuận</text>
+    <rect x="584" y="476" width="230" height="54" rx="14" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2" />
+    <text x="699" y="510" text-anchor="middle" fill="#a7f3d0">214 Bộ Thủ &amp; Đề HSK</text>
+  </g>
+</svg>

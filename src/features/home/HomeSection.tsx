@@ -9,6 +9,7 @@ import { DRIVE_HSK_PACKS } from '../../data/driveResourcesData';
 import { EXAMS_DATA } from '../../data/examsData';
 import { TOTAL_VOCAB_COUNT } from '../../data/vocabStats';
 import type { ExamItem, RouteSelection } from '../../types/learning';
+import { AdSlot } from '../../components/ads/AdSlot';
 import { RouteLink } from '../../components/ui/RouteLink';
 
 interface HomeSectionProps {
@@ -182,6 +183,14 @@ export function HomeSection({
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AdSlot
+          slotId={(import.meta.env.VITE_ADSENSE_SLOT_HOME as string | undefined) ?? ''}
+          variant="horizontal"
+          routeKey="/"
+        />
       </div>
 
       {/* 11-Category Complete Directory */}

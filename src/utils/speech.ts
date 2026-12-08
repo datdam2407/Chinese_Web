@@ -313,8 +313,9 @@ function pickChineseVoice(profile: VoiceProfileId): {
 
 /**
  * Build ordered public Mandarin MP3 URLs for a given text and profile.
- * Requires `<meta name="referrer" content="no-referrer" />` in index.html so
- * public hosts accept cross-origin `<audio>` playback cleanly.
+ * Prioritizes the same-origin `/api/tts` proxy (Netlify Function in production,
+ * Vite middleware in dev) so the site keeps `strict-origin-when-cross-origin`
+ * for Google AdSense & Analytics while upstream TTS hosts receive no Referer.
  */
 export function buildNativeAudioUrls(
   cleanText: string,
@@ -325,6 +326,7 @@ export function buildNativeAudioUrls(
   const urls: string[] = [];
 
   if (profile === 'native-tw') {
+    urls.push(`/api/tts?lang=zh-TW&text=${encoded}`);
     urls.push(
       `https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-TW&client=tw-ob&q=${encoded}`
     );
@@ -332,6 +334,7 @@ export function buildNativeAudioUrls(
       `https://fanyi.baidu.com/gettts?lan=zh&text=${encoded}&spd=5&source=web`
     );
   } else if (profile === 'native-cn') {
+    urls.push(`/api/tts?lang=zh-CN&text=${encoded}`);
     const isShortPureWord =
       cleanText.length <= 4 && !/[，。！？、；：,.!?;:\s]/.test(cleanText);
     if (isShortPureWord) {

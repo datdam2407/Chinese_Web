@@ -189,10 +189,10 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Column 2: Core Study */}
           <div className="lg:col-span-3 space-y-3.5">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-2">
               <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Kiến thức nền tảng</span>
-            </h2>
+            </p>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               {CORE_STUDY_LINKS.map((link) => (
                 <li key={link.label}>
@@ -210,10 +210,10 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Column 3: Practice & Exams */}
           <div className="lg:col-span-3 space-y-3.5">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
               <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Thực hành &amp; Luyện thi</span>
-            </h2>
+            </p>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               {PRACTICE_EXAM_LINKS.map((link) => (
                 <li key={link.label}>
@@ -231,10 +231,10 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Column 4: Travel, Culture & Study Abroad */}
           <div className="lg:col-span-2 space-y-3.5">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-2">
               <Compass className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Khám phá</span>
-            </h2>
+            </p>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               {EXPLORE_LINKS.map((link) => (
                 <li key={link.label}>
@@ -251,20 +251,49 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        {/* Bottom Copyright + Proverb + Back-to-Top */}
-        <div className="pt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-400">
-          <div className="space-y-1">
+        {/* Bottom Copyright + Legal Policy Links + Proverb + Back-to-Top */}
+        <div className="pt-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs text-slate-400">
+          <div className="space-y-2">
             <p className="text-slate-300 font-medium">
-              © 2026 Hán Ngữ Tự Học · Chia sẻ học liệu miễn phí cho cộng đồng tự
-              học tiếng Trung.
+              © 2026 Hán Ngữ Tự Học (tailieutuhoctiengtrung.com) · Học liệu tự
+              học tiếng Trung miễn phí cho cộng đồng.
             </p>
-            <p className="text-[11px] text-slate-400">
-              Hỗ trợ hiển thị Pinyin linh hoạt, giọng đọc bản xứ và Flashcard
-              minh họa thông minh.
-            </p>
+            <nav
+              aria-label="Thông tin pháp lý và liên hệ"
+              className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-400"
+            >
+              <RouteLink
+                route={{ tab: 'gioi-thieu' }}
+                onNavigate={onNavigate}
+                className="hover:text-emerald-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded"
+              >
+                Giới thiệu
+              </RouteLink>
+              <RouteLink
+                route={{ tab: 'chinh-sach-bao-mat' }}
+                onNavigate={onNavigate}
+                className="hover:text-emerald-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded"
+              >
+                Chính sách bảo mật
+              </RouteLink>
+              <RouteLink
+                route={{ tab: 'dieu-khoan-su-dung' }}
+                onNavigate={onNavigate}
+                className="hover:text-emerald-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded"
+              >
+                Điều khoản &amp; Bản quyền
+              </RouteLink>
+              <RouteLink
+                route={{ tab: 'lien-he' }}
+                onNavigate={onNavigate}
+                className="hover:text-emerald-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded"
+              >
+                Liên hệ
+              </RouteLink>
+            </nav>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 self-stretch md:self-auto justify-between md:justify-end">
+          <div className="flex flex-wrap items-center gap-3 self-stretch lg:self-auto justify-between lg:justify-end">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-slate-200">
               <span
                 lang="zh-Hans"

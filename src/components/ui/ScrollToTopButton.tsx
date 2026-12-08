@@ -60,7 +60,7 @@ export function ScrollToTopButton() {
       onClick={handleScrollToTop}
       aria-label="Cuộn nhanh lên đầu trang"
       title={`Lên đầu trang (${scrollProgress}%)`}
-      className="fixed bottom-20 right-4 sm:right-6 z-40 group inline-flex items-center gap-2 pl-3 pr-3.5 py-2.5 rounded-full bg-emerald-800/95 hover:bg-emerald-900 backdrop-blur-sm text-white shadow-lg shadow-emerald-950/25 border border-emerald-600/60 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+      className="fixed bottom-24 sm:bottom-20 right-4 sm:right-6 z-40 group inline-flex items-center gap-2 pl-3 pr-3.5 py-2.5 rounded-full bg-emerald-800/95 hover:bg-emerald-900 backdrop-blur-sm text-white shadow-lg shadow-emerald-950/25 border border-emerald-600/60 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
     >
       <ArrowDownToLine
         aria-hidden="true"

@@ -16,23 +16,26 @@ describe('dual-engine Mandarin speech utilities', () => {
     expect(sanitizeSpeechText('  你好，世界！  ')).toBe('你好，世界！');
   });
 
-  it('builds prioritized Youdao + Google + Baidu MP3 URLs for concise words and Google + Baidu for sentences', () => {
+  it('builds prioritized /api/tts proxy + Youdao + Google + Baidu MP3 URLs', () => {
     const wordUrls = buildNativeAudioUrls('你好', 'native-cn');
-    expect(wordUrls.length).toBe(3);
-    expect(wordUrls[0]).toContain('dict.youdao.com/dictvoice');
-    expect(wordUrls[1]).toContain('translate.google.com/translate_tts');
-    expect(wordUrls[1]).toContain('tl=zh-CN');
-    expect(wordUrls[2]).toContain('fanyi.baidu.com/gettts');
+    expect(wordUrls.length).toBe(4);
+    expect(wordUrls[0]).toContain('/api/tts?lang=zh-CN');
+    expect(wordUrls[1]).toContain('dict.youdao.com/dictvoice');
+    expect(wordUrls[2]).toContain('translate.google.com/translate_tts');
+    expect(wordUrls[2]).toContain('tl=zh-CN');
+    expect(wordUrls[3]).toContain('fanyi.baidu.com/gettts');
 
     const sentenceUrls = buildNativeAudioUrls('今天晚上爸爸做饭。', 'native-cn');
-    expect(sentenceUrls.length).toBe(2);
-    expect(sentenceUrls[0]).toContain('translate.google.com/translate_tts');
-    expect(sentenceUrls[1]).toContain('fanyi.baidu.com/gettts');
+    expect(sentenceUrls.length).toBe(3);
+    expect(sentenceUrls[0]).toContain('/api/tts?lang=zh-CN');
+    expect(sentenceUrls[1]).toContain('translate.google.com/translate_tts');
+    expect(sentenceUrls[2]).toContain('fanyi.baidu.com/gettts');
 
     const twUrls = buildNativeAudioUrls('你好', 'native-tw');
-    expect(twUrls.length).toBe(2);
-    expect(twUrls[0]).toContain('tl=zh-TW');
-    expect(twUrls[1]).toContain('fanyi.baidu.com/gettts');
+    expect(twUrls.length).toBe(3);
+    expect(twUrls[0]).toContain('/api/tts?lang=zh-TW');
+    expect(twUrls[1]).toContain('tl=zh-TW');
+    expect(twUrls[2]).toContain('fanyi.baidu.com/gettts');
 
     expect(buildNativeAudioUrls('你好', 'browser-female')).toEqual([]);
     expect(buildNativeAudioUrls('你好', 'browser-male')).toEqual([]);

@@ -1,5 +1,6 @@
 import { ArrowRight, PenTool, Sparkles, Volume2 } from 'lucide-react';
 import { useRef, useState } from 'react';
+import { AdSlot } from '../../components/ads/AdSlot';
 import { HanziWriterPad } from '../../components/hanzi/HanziWriterPad';
 import { RouteLink } from '../../components/ui/RouteLink';
 import {
@@ -218,6 +219,12 @@ export function StrokesAndScriptTab({
           ))}
         </div>
       </div>
+
+      <AdSlot
+        slotId={(import.meta.env.VITE_ADSENSE_SLOT_ARTICLE as string | undefined) ?? ''}
+        variant="in-article"
+        routeKey="/cam-nang/but-thuan-va-chu-han"
+      />
 
       {/* 7 Stroke Order Rules */}
       <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-5">

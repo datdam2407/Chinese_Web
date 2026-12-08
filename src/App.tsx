@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { Suspense, useCallback, useState } from 'react';
 import { Breadcrumb } from './components/layout/Breadcrumb';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
@@ -14,37 +14,61 @@ import { isBoolean, useLocalStorage } from './hooks/useLocalStorage';
 import { ToastProvider, useToast } from './hooks/useToast';
 import type { ExamItem, RadicalItem, TextbookItem } from './types/learning';
 import { downloadExamPack, downloadTextbookSummary } from './utils/download';
-import { getBreadcrumbInfo, routeToHash } from './utils/routing';
+import { lazyWithRetry } from './utils/lazyWithRetry';
+import { getBreadcrumbInfo, routeToPath } from './utils/routing';
 import { speakChinese, stopSpeech } from './utils/speech';
 
-// Lazy-loaded feature sections & modals to keep initial bundle lean
-const IntroSection = lazy(() => import('./features/home/IntroSection'));
-const TextbooksSection = lazy(
+// Lazy-loaded feature sections & modals with automatic retry on chunk load hiccups
+const IntroSection = lazyWithRetry(() => import('./features/home/IntroSection'));
+const TextbooksSection = lazyWithRetry(
   () => import('./features/textbooks/TextbooksSection')
 );
-const VocabSection = lazy(() => import('./features/vocab/VocabSection'));
-const RadicalsSection = lazy(
+const VocabSection = lazyWithRetry(
+  () => import('./features/vocab/VocabSection')
+);
+const RadicalsSection = lazyWithRetry(
   () => import('./features/radicals/RadicalsSection')
 );
-const GrammarSection = lazy(() => import('./features/grammar/GrammarSection'));
-const PronunciationSection = lazy(
+const GrammarSection = lazyWithRetry(
+  () => import('./features/grammar/GrammarSection')
+);
+const PronunciationSection = lazyWithRetry(
   () => import('./features/pronunciation/PronunciationSection')
 );
-const DialogueSection = lazy(
+const DialogueSection = lazyWithRetry(
   () => import('./features/dialogue/DialogueSection')
 );
-const ExamsSection = lazy(() => import('./features/exams/ExamsSection'));
-const SelfStudyGuideSection = lazy(
+const ExamsSection = lazyWithRetry(
+  () => import('./features/exams/ExamsSection')
+);
+const SelfStudyGuideSection = lazyWithRetry(
   () => import('./features/guides/SelfStudyGuideSection')
 );
-const TravelSection = lazy(() => import('./features/travel/TravelSection'));
-const StudyAbroadSection = lazy(
+const TravelSection = lazyWithRetry(
+  () => import('./features/travel/TravelSection')
+);
+const StudyAbroadSection = lazyWithRetry(
   () => import('./features/study-abroad/StudyAbroadSection')
 );
-const ExamModal = lazy(() =>
+const PrivacyPolicySection = lazyWithRetry(() =>
+  import('./features/legal/LegalPagesSection').then((m) => ({
+    default: m.PrivacyPolicySection,
+  }))
+);
+const TermsOfServiceSection = lazyWithRetry(() =>
+  import('./features/legal/LegalPagesSection').then((m) => ({
+    default: m.TermsOfServiceSection,
+  }))
+);
+const ContactSection = lazyWithRetry(() =>
+  import('./features/legal/LegalPagesSection').then((m) => ({
+    default: m.ContactSection,
+  }))
+);
+const ExamModal = lazyWithRetry(() =>
   import('./components/ExamModal').then((m) => ({ default: m.ExamModal }))
 );
-const RadicalModal = lazy(() =>
+const RadicalModal = lazyWithRetry(() =>
   import('./components/RadicalModal').then((m) => ({ default: m.RadicalModal }))
 );
 
@@ -126,7 +150,7 @@ function AppShell() {
   );
 
   const breadcrumb = isNotFound ? null : getBreadcrumbInfo(route);
-  const currentHash = routeToHash(route);
+  const currentPath = routeToPath(route);
 
   return (
     <div
@@ -142,7 +166,7 @@ function AppShell() {
 
       <Header
         activeTab={route.tab}
-        currentHash={currentHash}
+        currentHash={currentPath}
         onNavigate={navigate}
         pinyinVisible={pinyinVisible}
         onTogglePinyin={handleTogglePinyin}
@@ -153,7 +177,7 @@ function AppShell() {
       )}
 
       <main id="main-content" className="flex-1">
-        <ErrorBoundary resetKey={currentHash} onGoHome={handleGoHome}>
+        <ErrorBoundary resetKey={currentPath} onGoHome={handleGoHome}>
           {isNotFound ? (
             <NotFoundSection onNavigate={navigate} />
           ) : (
@@ -264,6 +288,15 @@ function AppShell() {
                   }
                   onNavigate={navigate}
                 />
+              )}
+              {route.tab === 'chinh-sach-bao-mat' && (
+                <PrivacyPolicySection onNavigate={navigate} />
+              )}
+              {route.tab === 'dieu-khoan-su-dung' && (
+                <TermsOfServiceSection onNavigate={navigate} />
+              )}
+              {route.tab === 'lien-he' && (
+                <ContactSection onNavigate={navigate} />
               )}
             </Suspense>
           )}

@@ -103,11 +103,12 @@ export function IntroSection({ onNavigate }: IntroSectionProps) {
             <BookOpen className="w-5 h-5" aria-hidden="true" />
           </div>
           <h2 className="font-bold text-lg text-slate-900">
-            Học liệu chuẩn hóa HSK 1–6
+            Học liệu chuẩn hóa HSK 3.0 (Cấp 1–9)
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed">
-            Phân chia rõ ràng từng cấp độ từ HSK 1 đến HSK 6, hỗ trợ ẩn/hiện
-            Pinyin toàn trang để rèn phản xạ nhận diện mặt chữ Hán.
+            Phân chia rõ ràng 11.084 từ vựng theo khung năng lực HSK 3.0 (Sơ cấp
+            1–3, Trung cấp 4–6, Cao cấp 7–9), tích hợp tập viết bút thuận và
+            bật/tắt Pinyin toàn trang.
           </p>
         </div>
 
@@ -145,11 +146,12 @@ export function IntroSection({ onNavigate }: IntroSectionProps) {
       <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-5">
         <div>
           <h2 className="text-xl font-bold text-slate-900">
-            Chuẩn năng lực 6 cấp độ HSK
+            Chuẩn năng lực HSK 3.0 (Cấp 1–9)
           </h2>
           <p className="text-sm text-slate-600 mt-1">
-            Tham khảo yêu cầu từ vựng theo khung HSK 2.0 để chọn đúng cấp độ học
-            tập và bộ đề thi thử phù hợp.
+            Tham khảo yêu cầu từ vựng theo khung năng lực HSK 3.0 mới để chọn
+            đúng cấp độ ôn luyện Flashcard, tập viết chữ Hán và đề thi thử phù
+            hợp.
           </p>
         </div>
 
@@ -185,6 +187,43 @@ export function IntroSection({ onNavigate }: IntroSectionProps) {
             Mẹo: Bấm nút &quot;Pinyin: Bật / Ẩn&quot; ở góc trên bên phải để
             chuyển đổi chế độ luyện đọc chữ Hán bất cứ lúc nào.
           </span>
+        </div>
+      </div>
+
+      {/* E-E-A-T Editorial Standards & Transparency */}
+      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-4">
+        <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+          Tiêu chuẩn biên soạn &amp; Cam kết minh bạch (tailieutuhoctiengtrung.com)
+        </h2>
+        <p className="text-sm text-slate-600 leading-relaxed">
+          Mọi học liệu tại Hán Ngữ Tự Học đều được kiểm tra chuẩn chữ Hán Giản
+          thể, thanh điệu Pinyin, thứ tự nét bút thuận và nghĩa tiếng Việt sát
+          ngữ cảnh thực tế. Website vận hành phi lợi nhuận cho người tự học,
+          không yêu cầu đăng ký tài khoản và luôn tiếp nhận góp ý sửa lỗi trực
+          tiếp từ cộng đồng.
+        </p>
+        <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold">
+          <RouteLink
+            route={{ tab: 'lien-he' }}
+            onNavigate={onNavigate}
+            className="text-emerald-800 hover:underline underline-offset-4"
+          >
+            Liên hệ đội ngũ biên tập →
+          </RouteLink>
+          <RouteLink
+            route={{ tab: 'chinh-sach-bao-mat' }}
+            onNavigate={onNavigate}
+            className="text-emerald-800 hover:underline underline-offset-4"
+          >
+            Chính sách bảo mật →
+          </RouteLink>
+          <RouteLink
+            route={{ tab: 'dieu-khoan-su-dung' }}
+            onNavigate={onNavigate}
+            className="text-emerald-800 hover:underline underline-offset-4"
+          >
+            Điều khoản &amp; Bản quyền →
+          </RouteLink>
         </div>
       </div>
     </section>
