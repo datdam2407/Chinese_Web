@@ -31,14 +31,14 @@ export function ReadingAndSongsTab({ onSpeak }: ReadingAndSongsTabProps) {
   };
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       {/* Bilingual Reading Passages */}
-      <div className="space-y-5">
+      <section id="reading-passages" className="scroll-mt-20 space-y-4">
         <div>
           <p className="text-xs font-semibold text-emerald-800">
             Luyện đọc hiểu &amp; phản xạ HSK 2–4
           </p>
-          <h2 className="text-xl font-bold text-slate-900 mt-0.5 flex items-center gap-2">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5 flex items-center gap-2">
             <BookOpen
               className="w-5 h-5 text-emerald-800"
               aria-hidden="true"
@@ -47,7 +47,7 @@ export function ReadingAndSongsTab({ onSpeak }: ReadingAndSongsTabProps) {
           </h2>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-5">
           {READING_PASSAGES.map((passage) => {
             const picked = selectedAnswers[passage.id];
             const isTranslationHidden = Boolean(hiddenTranslations[passage.id]);
@@ -226,32 +226,32 @@ export function ReadingAndSongsTab({ onSpeak }: ReadingAndSongsTabProps) {
             );
           })}
         </div>
-      </div>
+      </section>
 
       {/* Song Lessons */}
-      <div className="space-y-5">
+      <section id="song-lessons" className="scroll-mt-20 space-y-4">
         <div>
           <p className="text-xs font-semibold text-amber-700">
             Học qua âm nhạc dễ nhớ
           </p>
-          <h2 className="text-xl font-bold text-slate-900 mt-0.5 flex items-center gap-2">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5 flex items-center gap-2">
             <Music className="w-5 h-5 text-amber-700" aria-hidden="true" />
             <span>Học tiếng Trung qua bài hát kinh điển</span>
           </h2>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-6">
+        <div className="grid lg:grid-cols-3 gap-5">
           {SONG_LESSONS.map((song) => (
             <article
               key={song.id}
-              className="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between gap-5"
+              className="bg-white rounded-xl p-5 border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col justify-between gap-5"
             >
               <div className="space-y-4">
                 <div>
-                  <span className="text-xs font-semibold text-amber-700">
+                  <span className="inline-flex px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200/70 text-[11px] font-semibold text-amber-800">
                     {song.level}
                   </span>
-                  <h3 className="text-lg font-bold text-slate-900 mt-0.5">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1.5">
                     {song.title}
                   </h3>
                   <p
@@ -265,13 +265,13 @@ export function ReadingAndSongsTab({ onSpeak }: ReadingAndSongsTabProps) {
                   </p>
                 </div>
 
-                <div className="space-y-2.5">
+                <div className="space-y-2">
                   {song.lyrics.map((line) => (
                     <button
                       key={line.cn}
                       type="button"
                       onClick={() => onSpeak(line.cn)}
-                      className="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-700 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                      className="w-full text-left p-3 rounded-xl bg-slate-50/80 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-700 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <span
@@ -306,7 +306,7 @@ export function ReadingAndSongsTab({ onSpeak }: ReadingAndSongsTabProps) {
                       key={v.cn}
                       type="button"
                       onClick={() => onSpeak(v.cn)}
-                      className="text-left p-2 rounded-lg bg-slate-50 hover:bg-emerald-50 border border-slate-200 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                      className="text-left p-2 rounded-lg bg-slate-50/80 hover:bg-emerald-50 border border-slate-200/80 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
                     >
                       <div className="flex items-baseline gap-1.5">
                         <span
@@ -329,15 +329,18 @@ export function ReadingAndSongsTab({ onSpeak }: ReadingAndSongsTabProps) {
             </article>
           ))}
         </div>
-      </div>
+      </section>
 
       {/* 10 Classic 4-character Idioms */}
-      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-5">
+      <section
+        id="common-idioms"
+        className="scroll-mt-20 bg-white rounded-xl p-5 sm:p-6 border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-5"
+      >
         <div>
           <p className="text-xs font-semibold text-emerald-800">
             Mở rộng vốn diễn đạt tự nhiên
           </p>
-          <h2 className="text-xl font-bold text-slate-900 mt-0.5 flex items-center gap-2">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5 flex items-center gap-2">
             <Sparkles
               className="w-5 h-5 text-emerald-800"
               aria-hidden="true"
@@ -362,7 +365,7 @@ export function ReadingAndSongsTab({ onSpeak }: ReadingAndSongsTabProps) {
               key={item.cn}
               type="button"
               onClick={() => onSpeak(item.cn)}
-              className="text-left p-4 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-700 transition-colors group space-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+              className="text-left p-4 rounded-xl bg-slate-50/80 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-700 transition-colors group space-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
             >
               <div className="flex items-center justify-between gap-2">
                 <span
@@ -383,7 +386,7 @@ export function ReadingAndSongsTab({ onSpeak }: ReadingAndSongsTabProps) {
             </button>
           ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

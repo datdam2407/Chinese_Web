@@ -1,4 +1,8 @@
-import { TabList, type TabOption } from '../../components/ui/TabList';
+import { BookOpen, Keyboard, Landmark, PenTool } from 'lucide-react';
+import {
+  ExplorePageHeader,
+  type ExploreTabItem,
+} from '../../components/ui/ExplorePageHeader';
 import type { GuideSubTab, RouteSelection } from '../../types/learning';
 import { CultureTab } from './CultureTab';
 import { ReadingAndSongsTab } from './ReadingAndSongsTab';
@@ -12,12 +16,26 @@ interface SelfStudyGuideSectionProps {
   onNavigate: (route: RouteSelection) => void;
 }
 
-const SUB_TABS: readonly TabOption<GuideSubTab>[] = [
-  { id: 'but-thuan', label: 'Bút thuận & Chữ Hán' },
-  { id: 'cong-cu', label: 'Công cụ & Phần mềm' },
-  { id: 'doc-bai-hat', label: 'Đọc hiểu & Bài hát' },
-  { id: 'van-hoa', label: 'Văn hóa & Đời sống' },
+const SUB_TABS: readonly ExploreTabItem<GuideSubTab>[] = [
+  { id: 'but-thuan', label: 'Bút thuận & Chữ Hán', icon: PenTool },
+  { id: 'cong-cu', label: 'Công cụ & Phần mềm', icon: Keyboard },
+  { id: 'doc-bai-hat', label: 'Đọc hiểu & Bài hát', icon: BookOpen },
+  { id: 'van-hoa', label: 'Văn hóa & Đời sống', icon: Landmark },
 ];
+
+const CONTEXT_BADGES: Record<GuideSubTab, string> = {
+  'but-thuan': 'Kiến thức nền tảng từ số 0 · Thực hành tương tác',
+  'cong-cu': 'Kiến thức nền tảng từ số 0 · Đọc 3 phút',
+  'doc-bai-hat': 'Luyện đọc & nghe HSK 2–4 · Có âm thanh',
+  'van-hoa': 'Văn hóa & ứng xử bản địa · Đọc 4 phút',
+};
+
+const PAGE_LABELS: Record<GuideSubTab, string> = {
+  'but-thuan': 'Bút thuận & Chữ Hán',
+  'cong-cu': 'Công cụ & Phần mềm',
+  'doc-bai-hat': 'Đọc hiểu & Bài hát',
+  'van-hoa': 'Văn hóa & Đời sống',
+};
 
 export function SelfStudyGuideSection({
   subTab,
@@ -26,31 +44,20 @@ export function SelfStudyGuideSection({
   onNavigate,
 }: SelfStudyGuideSectionProps) {
   return (
-    <section className="py-10 md:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-      {/* Header & Tabs */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div>
-          <p className="text-xs font-semibold text-emerald-800">
-            Thư mục Cẩm Nang Tự Học · Kiến thức nền tảng từ số 0
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
-            Cẩm nang tự học tiếng Trung toàn diện
-          </h1>
-          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
-            Tổng hợp quy tắc viết chữ Hán, phân biệt Giản thể – Phồn thể, cài bộ
-            gõ &amp; từ điển, luyện đọc song ngữ – bài hát và văn hóa ứng xử
-            Trung Quốc.
-          </p>
-        </div>
-
-        <TabList
-          tabs={SUB_TABS}
-          activeId={subTab}
-          onChange={onChangeSubTab}
-          ariaLabel="Phân mục Cẩm nang tự học"
-          idPrefix="guide"
-        />
-      </div>
+    <section className="py-4 md:py-5 max-w-7xl mx-auto px-4 sm:px-6 xl:px-0 space-y-6">
+      <ExplorePageHeader
+        categoryLabel="Cẩm nang tự học"
+        pageLabel={PAGE_LABELS[subTab]}
+        contextBadge={CONTEXT_BADGES[subTab]}
+        title="Cẩm nang tự học tiếng Trung toàn diện"
+        description="Tổng hợp quy tắc viết chữ Hán, phân biệt Giản thể – Phồn thể, cài bộ gõ & từ điển, luyện đọc song ngữ – bài hát và văn hóa ứng xử Trung Quốc."
+        onNavigate={onNavigate}
+        tabs={SUB_TABS}
+        activeTabId={subTab}
+        onChangeTab={onChangeSubTab}
+        tabListAriaLabel="Phân mục Cẩm nang tự học"
+        tabIdPrefix="guide"
+      />
 
       <div
         role="tabpanel"

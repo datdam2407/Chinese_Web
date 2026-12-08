@@ -36,9 +36,6 @@ export function Breadcrumb({ breadcrumb, onNavigate }: BreadcrumbProps) {
             {breadcrumb.page}
           </span>
         </nav>
-        <span className="font-mono text-[11px] text-slate-400 hidden sm:inline">
-          {breadcrumb.hash}
-        </span>
       </div>
     </div>
   );

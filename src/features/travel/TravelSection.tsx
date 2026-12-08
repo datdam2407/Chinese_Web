@@ -2,11 +2,15 @@ import {
   Calendar,
   CheckSquare,
   FileCheck2,
+  RotateCcw,
   Square,
   Wallet,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { TabList, type TabOption } from '../../components/ui/TabList';
+import {
+  ExplorePageHeader,
+  type ExploreTabItem,
+} from '../../components/ui/ExplorePageHeader';
 import {
   COST_PRESETS,
   TRAVEL_SEASONS,
@@ -14,25 +18,42 @@ import {
   VISA_STEPS,
 } from '../../data/guidesData';
 import { isNumberArray, useLocalStorage } from '../../hooks/useLocalStorage';
-import type { TravelSubTab } from '../../types/learning';
+import type { RouteSelection, TravelSubTab } from '../../types/learning';
 
 interface TravelSectionProps {
   subTab: TravelSubTab;
   onChangeSubTab: (subTab: TravelSubTab) => void;
+  onNavigate: (route: RouteSelection) => void;
 }
 
-const SUB_TABS: readonly TabOption<TravelSubTab>[] = [
-  { id: 'visa', label: 'Tự nộp Visa du lịch Trung Quốc' },
-  { id: 'chi-phi', label: 'Chi phí du lịch tự túc' },
-  { id: 'mua-cao-diem', label: 'Các mùa cao điểm' },
+const SUB_TABS: readonly ExploreTabItem<TravelSubTab>[] = [
+  { id: 'visa', label: 'Tự nộp Visa du lịch', icon: FileCheck2 },
+  { id: 'chi-phi', label: 'Dự trù chi phí tự túc', icon: Wallet },
+  { id: 'mua-cao-diem', label: 'Các mùa cao điểm', icon: Calendar },
 ];
+
+const CONTEXT_BADGES: Record<TravelSubTab, string> = {
+  visa: 'Hồ sơ Visa Loại L · Checklist tương tác',
+  'chi-phi': 'Công cụ ước tính ngân sách · Theo tuyến điểm',
+  'mua-cao-diem': 'Lịch tránh đông · Kinh nghiệm tự túc',
+};
+
+const PAGE_LABELS: Record<TravelSubTab, string> = {
+  visa: 'Tự nộp Visa du lịch',
+  'chi-phi': 'Chi phí du lịch tự túc',
+  'mua-cao-diem': 'Các mùa cao điểm',
+};
 
 const VISA_CHECKLIST_STORAGE_KEY = 'hanngutuhoc_visa_checklist';
 
 const formatVnd = (value: number): string =>
   `${new Intl.NumberFormat('vi-VN').format(value)} đ`;
 
-export function TravelSection({ subTab, onChangeSubTab }: TravelSectionProps) {
+export function TravelSection({
+  subTab,
+  onChangeSubTab,
+  onNavigate,
+}: TravelSectionProps) {
   const [checkedDocs, setCheckedDocs] = useLocalStorage<number[]>(
     VISA_CHECKLIST_STORAGE_KEY,
     [],
@@ -70,30 +91,25 @@ export function TravelSection({ subTab, onChangeSubTab }: TravelSectionProps) {
     );
   };
 
-  return (
-    <section className="py-10 md:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div>
-          <p className="text-xs font-semibold text-emerald-800">
-            Cẩm nang Du Lịch Trung Quốc
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
-            Hướng dẫn đi Trung Quốc tự túc từ A–Z
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Từ quy trình tự nộp Visa du lịch, công cụ dự trù chi phí theo từng
-            tuyến điểm đến lịch các mùa cao điểm cần lưu ý.
-          </p>
-        </div>
+  const checklistPct = Math.round(
+    (checkedDocs.length / Math.max(1, VISA_CHECKLIST.length)) * 100
+  );
 
-        <TabList
-          tabs={SUB_TABS}
-          activeId={subTab}
-          onChange={onChangeSubTab}
-          ariaLabel="Phân mục Du Lịch Trung Quốc"
-          idPrefix="travel"
-        />
-      </div>
+  return (
+    <section className="py-4 md:py-5 max-w-7xl mx-auto px-4 sm:px-6 xl:px-0 space-y-6">
+      <ExplorePageHeader
+        categoryLabel="Du lịch Trung Quốc"
+        pageLabel={PAGE_LABELS[subTab]}
+        contextBadge={CONTEXT_BADGES[subTab]}
+        title="Hướng dẫn du lịch Trung Quốc tự túc từ A–Z"
+        description="Từ quy trình tự nộp Visa du lịch Loại L, công cụ dự trù chi phí theo từng tuyến điểm đến lịch các mùa cao điểm cần lưu ý."
+        onNavigate={onNavigate}
+        tabs={SUB_TABS}
+        activeTabId={subTab}
+        onChangeTab={onChangeSubTab}
+        tabListAriaLabel="Phân mục Du Lịch Trung Quốc"
+        tabIdPrefix="travel"
+      />
 
       <div
         role="tabpanel"
@@ -102,25 +118,28 @@ export function TravelSection({ subTab, onChangeSubTab }: TravelSectionProps) {
       >
         {/* Sub-tab 1: Visa */}
         {subTab === 'visa' && (
-          <div className="grid lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-6">
+          <div className="grid lg:grid-cols-12 gap-5 items-start">
+            <section
+              id="visa-steps"
+              className="scroll-mt-20 lg:col-span-7 bg-white rounded-xl p-5 sm:p-6 border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-5"
+            >
               <div className="flex items-center gap-2.5">
                 <FileCheck2
-                  className="w-5 h-5 text-emerald-800"
+                  className="w-5 h-5 text-emerald-800 shrink-0"
                   aria-hidden="true"
                 />
-                <h2 className="text-xl font-bold text-slate-900">
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900">
                   4 bước tự nộp Visa du lịch (Loại L)
                 </h2>
               </div>
 
-              <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
+              <ol className="divide-y divide-slate-100 border-t border-b border-slate-100">
                 {VISA_STEPS.map((item) => (
-                  <div key={item.step} className="py-4 flex items-start gap-4">
-                    <span className="font-mono tabular-nums text-sm font-bold text-emerald-800 w-7 shrink-0 pt-0.5">
-                      {item.step}
+                  <li key={item.step} className="py-4 flex items-start gap-3.5">
+                    <span className="w-7 h-7 rounded-lg bg-emerald-800 text-white font-mono tabular-nums text-xs font-bold inline-flex items-center justify-center shrink-0 mt-0.5">
+                      {item.step.replace('.', '')}
                     </span>
-                    <div className="space-y-1">
+                    <div className="space-y-1 min-w-0">
                       <h3 className="font-bold text-sm sm:text-base text-slate-900">
                         {item.title}
                       </h3>
@@ -128,12 +147,12 @@ export function TravelSection({ subTab, onChangeSubTab }: TravelSectionProps) {
                         {item.desc}
                       </p>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
 
-              <div className="p-4 rounded-xl bg-slate-50 text-xs sm:text-sm text-slate-700 space-y-1">
-                <div className="font-bold text-slate-900">
+              <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/80 text-xs sm:text-sm text-slate-700 space-y-1">
+                <div className="font-bold text-emerald-950">
                   Chi phí tham khảo khi tự nộp (Visa 1 lần nhập cảnh)
                 </div>
                 <p>
@@ -144,16 +163,48 @@ export function TravelSection({ subTab, onChangeSubTab }: TravelSectionProps) {
                   (tùy tỷ giá và thời điểm nộp).
                 </p>
               </div>
-            </div>
+            </section>
 
-            <div className="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg font-bold text-slate-900">
-                  Checklist hồ sơ tự chuẩn bị
-                </h2>
-                <span className="text-xs font-mono tabular-nums font-semibold text-emerald-800">
-                  {checkedDocs.length}/{VISA_CHECKLIST.length}
-                </span>
+            <section
+              id="visa-checklist"
+              className="scroll-mt-20 lg:col-span-5 bg-white rounded-xl p-5 sm:p-6 border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-4"
+            >
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-base sm:text-lg font-bold text-slate-900">
+                    Checklist hồ sơ tự chuẩn bị
+                  </h2>
+                  <div className="flex items-center gap-2">
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-mono tabular-nums font-semibold text-emerald-800">
+                      {checkedDocs.length}/{VISA_CHECKLIST.length}
+                    </span>
+                    {checkedDocs.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setCheckedDocs([])}
+                        title="Đặt lại danh sách"
+                        aria-label="Đặt lại checklist hồ sơ"
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div
+                  role="progressbar"
+                  aria-label="Tiến độ chuẩn bị hồ sơ Visa"
+                  aria-valuenow={checklistPct}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden"
+                >
+                  <div
+                    className="h-full rounded-full bg-emerald-700 transition-all duration-300"
+                    style={{ width: `${checklistPct}%` }}
+                  />
+                </div>
               </div>
 
               <div
@@ -170,10 +221,10 @@ export function TravelSection({ subTab, onChangeSubTab }: TravelSectionProps) {
                       role="checkbox"
                       aria-checked={checked}
                       onClick={() => toggleDoc(idx)}
-                      className={`w-full text-left p-3 rounded-xl border text-xs sm:text-sm flex items-start gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+                      className={`w-full min-h-[44px] text-left p-3 rounded-xl border text-xs sm:text-sm flex items-start gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
                         checked
                           ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
-                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-emerald-700'
+                          : 'bg-slate-50/80 border-slate-200/80 text-slate-700 hover:border-emerald-700'
                       }`}
                     >
                       {checked ? (
@@ -194,20 +245,23 @@ export function TravelSection({ subTab, onChangeSubTab }: TravelSectionProps) {
                   );
                 })}
               </div>
-            </div>
+            </section>
           </div>
         )}
 
         {/* Sub-tab 2: Chi phi */}
         {subTab === 'chi-phi' && (
-          <div className="grid lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 space-y-5">
+          <div className="grid lg:grid-cols-12 gap-5 items-start">
+            <section
+              id="cost-calculator"
+              className="scroll-mt-20 lg:col-span-5 bg-white rounded-xl p-5 sm:p-6 border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-5"
+            >
               <div className="flex items-center gap-2.5">
                 <Wallet
-                  className="w-5 h-5 text-emerald-800"
+                  className="w-5 h-5 text-emerald-800 shrink-0"
                   aria-hidden="true"
                 />
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-base sm:text-lg font-bold text-slate-900">
                   Công cụ dự trù chi phí chuyến đi
                 </h2>
               </div>
@@ -224,7 +278,7 @@ export function TravelSection({ subTab, onChangeSubTab }: TravelSectionProps) {
                     id="destination-select"
                     value={presetId}
                     onChange={(e) => setPresetId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"
+                    className="w-full min-h-[42px] px-3.5 py-2 rounded-lg border border-slate-200 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"
                   >
                     {COST_PRESETS.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -270,9 +324,9 @@ export function TravelSection({ subTab, onChangeSubTab }: TravelSectionProps) {
                         type="button"
                         aria-pressed={hotelTier === tier.id}
                         onClick={() => setHotelTier(tier.id)}
-                        className={`py-2 px-3 rounded-lg text-xs font-semibold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+                        className={`min-h-[40px] py-2 px-3 rounded-lg text-xs font-semibold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
                           hotelTier === tier.id
-                            ? 'bg-emerald-800 text-white border-emerald-800'
+                            ? 'bg-emerald-800 text-white border-emerald-800 shadow-xs'
                             : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                         }`}
                       >
@@ -286,15 +340,18 @@ export function TravelSection({ subTab, onChangeSubTab }: TravelSectionProps) {
                   {activePreset.note}
                 </p>
               </div>
-            </div>
+            </section>
 
-            <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-5">
+            <section
+              id="cost-breakdown"
+              className="scroll-mt-20 lg:col-span-7 bg-white rounded-xl p-5 sm:p-6 border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-5"
+            >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
                 <div>
                   <p className="text-xs font-semibold text-amber-700">
                     Dự toán tham khảo / 1 người
                   </p>
-                  <h2 className="text-xl font-bold text-slate-900 mt-0.5">
+                  <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
                     {activePreset.city}
                   </h2>
                 </div>
@@ -328,52 +385,59 @@ export function TravelSection({ subTab, onChangeSubTab }: TravelSectionProps) {
                 ].map((row) => (
                   <div
                     key={row.label}
-                    className="py-3.5 flex items-center justify-between gap-4"
+                    className="py-3 flex items-center justify-between gap-4"
                   >
-                    <span className="text-slate-600">{row.label}</span>
-                    <span className="font-mono tabular-nums font-semibold text-slate-900">
+                    <span className="text-slate-600 text-xs sm:text-sm">
+                      {row.label}
+                    </span>
+                    <span className="font-mono tabular-nums font-semibold text-slate-900 whitespace-nowrap">
                       {formatVnd(row.value)}
                     </span>
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
           </div>
         )}
 
         {/* Sub-tab 3: Mua cao diem */}
         {subTab === 'mua-cao-diem' && (
-          <div className="grid md:grid-cols-2 gap-6">
+          <section
+            id="travel-seasons"
+            className="scroll-mt-20 grid md:grid-cols-2 gap-5"
+          >
             {TRAVEL_SEASONS.map((s) => (
               <article
                 key={s.season}
-                className="bg-white rounded-2xl p-6 border border-slate-200 space-y-3"
+                className="bg-white rounded-xl p-5 sm:p-6 border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-3"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-emerald-800 font-semibold text-xs">
-                    <Calendar className="w-4 h-4" aria-hidden="true" />
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200/70 text-emerald-800 font-semibold text-xs">
+                    <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{s.months}</span>
                   </div>
-                  <span className="text-xs font-semibold text-amber-700">
+                  <span className="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-[11px] font-semibold text-amber-800">
                     {s.rating}
                   </span>
                 </div>
 
-                <h2 className="text-lg font-bold text-slate-900">{s.season}</h2>
+                <h2 className="text-base sm:text-lg font-bold text-slate-900">
+                  {s.season}
+                </h2>
 
                 <div className="space-y-2 text-xs sm:text-sm leading-relaxed">
                   <p className="text-slate-700">
                     <strong className="text-slate-900">Điểm nổi bật: </strong>
                     {s.highlights}
                   </p>
-                  <p className="text-slate-600">
+                  <p className="text-slate-600 pt-2 border-t border-slate-100">
                     <strong className="text-amber-800">Lưu ý cao điểm: </strong>
                     {s.caution}
                   </p>
                 </div>
               </article>
             ))}
-          </div>
+          </section>
         )}
       </div>
     </section>

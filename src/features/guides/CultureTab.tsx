@@ -11,12 +11,15 @@ interface CultureTabProps {
 export function CultureTab({ onSpeak }: CultureTabProps) {
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-5">
+      <section
+        id="culture-topics"
+        className="scroll-mt-20 bg-white rounded-xl p-5 sm:p-6 border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-5"
+      >
         <div>
           <p className="text-xs font-semibold text-emerald-800">
             Hiểu văn hóa để giao tiếp tinh tế
           </p>
-          <h2 className="text-xl font-bold text-slate-900 mt-0.5 flex items-center gap-2">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5 flex items-center gap-2">
             <Landmark
               className="w-5 h-5 text-emerald-800"
               aria-hidden="true"
@@ -25,17 +28,17 @@ export function CultureTab({ onSpeak }: CultureTabProps) {
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-5">
+        <div className="grid md:grid-cols-2 gap-4">
           {CULTURE_TOPICS.map((topic) => (
             <article
               key={topic.title}
-              className="p-5 sm:p-6 rounded-xl bg-slate-50 border border-slate-200 space-y-3"
+              className="p-5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-3"
             >
               <div>
-                <span className="text-xs font-semibold text-amber-700">
+                <span className="inline-flex px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200/70 text-[11px] font-semibold text-amber-800">
                   {topic.category}
                 </span>
-                <h3 className="text-lg font-bold text-slate-900 mt-0.5">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1.5">
                   {topic.title}
                 </h3>
               </div>
@@ -58,16 +61,19 @@ export function CultureTab({ onSpeak }: CultureTabProps) {
             </article>
           ))}
         </div>
-      </div>
+      </section>
 
       {/* Everyday Slang & Breakfast Culture */}
-      <div className="grid lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-4">
+      <div className="grid lg:grid-cols-2 gap-5">
+        <section
+          id="everyday-slang"
+          className="scroll-mt-20 bg-white rounded-xl p-5 sm:p-6 border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-4"
+        >
           <div>
             <p className="text-xs font-semibold text-amber-700">
               Khẩu ngữ đời thường
             </p>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
+            <h2 className="text-lg font-bold text-slate-900 mt-0.5">
               Từ lóng quen thuộc không nên dịch theo nghĩa đen
             </h2>
           </div>
@@ -78,7 +84,7 @@ export function CultureTab({ onSpeak }: CultureTabProps) {
                 key={item.cn}
                 type="button"
                 onClick={() => onSpeak(item.cn)}
-                className="text-left p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-700 transition-colors group space-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                className="text-left p-3.5 rounded-xl bg-slate-50/80 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-700 transition-colors group space-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
@@ -104,14 +110,17 @@ export function CultureTab({ onSpeak }: CultureTabProps) {
               </button>
             ))}
           </div>
-        </div>
+        </section>
 
-        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-4">
+        <section
+          id="breakfast-culture"
+          className="scroll-mt-20 bg-white rounded-xl p-5 sm:p-6 border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-4"
+        >
           <div>
             <p className="text-xs font-semibold text-emerald-800">
               Ẩm thực bản địa
             </p>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5 flex items-center gap-2">
+            <h2 className="text-lg font-bold text-slate-900 mt-0.5 flex items-center gap-2">
               <Utensils
                 className="w-5 h-5 text-emerald-800"
                 aria-hidden="true"
@@ -151,7 +160,7 @@ export function CultureTab({ onSpeak }: CultureTabProps) {
               </button>
             ))}
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

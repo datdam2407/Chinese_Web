@@ -2,7 +2,10 @@ import { Suspense, useCallback, useRef, useState } from 'react';
 import { AdBottomAnchor } from './components/ads/AdBottomAnchor';
 import { AdSlot } from './components/ads/AdSlot';
 import { AdVignetteOverlay } from './components/ads/AdVignetteOverlay';
-import { ContentWithAdSidebar } from './components/ads/ContentWithAdSidebar';
+import {
+  ContentWithAdSidebar,
+  type SidebarTocItem,
+} from './components/ads/ContentWithAdSidebar';
 import { Breadcrumb } from './components/layout/Breadcrumb';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
@@ -29,7 +32,11 @@ import type {
 } from './types/learning';
 import { downloadExamPack, downloadTextbookSummary } from './utils/download';
 import { lazyWithRetry } from './utils/lazyWithRetry';
-import { getBreadcrumbInfo, routeToPath } from './utils/routing';
+import {
+  getBreadcrumbInfo,
+  routeToPath,
+  type NormalizedRoute,
+} from './utils/routing';
 import { speakChinese, stopSpeech } from './utils/speech';
 
 // Lazy-loaded feature sections & modals with automatic retry on chunk load hiccups
@@ -89,6 +96,61 @@ const RadicalModal = lazyWithRetry(() =>
 const PINYIN_STORAGE_KEY = 'hanngutuhoc_pinyin_visible';
 const VIGNETTE_SESSION_KEY = 'hanngutuhoc_vignette_shown_at';
 const VIGNETTE_COOLDOWN_MS = 180_000;
+
+const EXPLORE_TOC: Record<string, readonly SidebarTocItem[]> = {
+  'cam-nang:but-thuan': [
+    { id: 'hanzi-studio', label: 'Bảng tập viết ô lưới 米字格' },
+    { id: 'basic-strokes', label: '8 nét cơ bản chữ Hán' },
+    { id: 'stroke-rules', label: '7 quy tắc bút thuận' },
+    { id: 'script-comparison', label: 'Giản thể · Phồn thể · Tiếng bồi' },
+  ],
+  'cam-nang:cong-cu': [
+    { id: 'ime-setup', label: 'Cài bộ gõ Pinyin (4 OS) & Gõ thử' },
+    { id: 'dictionaries-apps', label: 'Từ điển & App tự học' },
+    { id: 'podcasts-movies', label: 'Podcast & Phim luyện nghe' },
+    { id: 'shadowing-method', label: '4 bước kỹ thuật Shadowing' },
+  ],
+  'cam-nang:doc-bai-hat': [
+    { id: 'reading-passages', label: 'Bài đọc song ngữ & Trắc nghiệm' },
+    { id: 'song-lessons', label: 'Học qua bài hát kinh điển' },
+    { id: 'common-idioms', label: '10 thành ngữ 4 chữ thông dụng' },
+  ],
+  'cam-nang:van-hoa': [
+    { id: 'culture-topics', label: 'Lễ hội, Di sản & Ứng xử' },
+    { id: 'everyday-slang', label: 'Từ lóng khẩu ngữ đời thường' },
+    { id: 'breakfast-culture', label: 'Văn hóa bữa sáng Trung Quốc' },
+  ],
+  'du-lich:visa': [
+    { id: 'visa-steps', label: '4 bước tự nộp Visa (Loại L)' },
+    { id: 'visa-checklist', label: 'Checklist hồ sơ cần chuẩn bị' },
+  ],
+  'du-lich:chi-phi': [
+    { id: 'cost-calculator', label: 'Chọn tuyến điểm & Hạng phòng' },
+    { id: 'cost-breakdown', label: 'Bảng dự toán chi phí chi tiết' },
+  ],
+  'du-lich:mua-cao-diem': [
+    { id: 'travel-seasons', label: '4 mùa du lịch & Lưu ý cao điểm' },
+  ],
+  'du-hoc:du-hoc-trung-quoc': [
+    { id: 'scholarships', label: 'Các chương trình học bổng' },
+    { id: 'hsk-requirement', label: 'Yêu cầu chứng chỉ HSK' },
+    { id: 'essential-apps', label: '8 ứng dụng thiết yếu' },
+  ],
+  'du-hoc:du-hoc-tieng': [
+    { id: 'language-program', label: 'Chương trình Du học Tiếng' },
+    { id: 'study-budget', label: 'Dự trù chi phí 1 năm tự túc' },
+    { id: 'essential-apps', label: '8 ứng dụng thiết yếu' },
+  ],
+};
+
+function getExploreSidebarToc(
+  route: NormalizedRoute
+): readonly SidebarTocItem[] | undefined {
+  if (route.tab === 'cam-nang') return EXPLORE_TOC[`cam-nang:${route.guideTab}`];
+  if (route.tab === 'du-lich') return EXPLORE_TOC[`du-lich:${route.travelTab}`];
+  if (route.tab === 'du-hoc') return EXPLORE_TOC[`du-hoc:${route.studyTab}`];
+  return undefined;
+}
 
 function AppShell() {
   const { showToast } = useToast();
@@ -206,10 +268,28 @@ function AppShell() {
     route.tab === 'chinh-sach-bao-mat' ||
     route.tab === 'dieu-khoan-su-dung' ||
     route.tab === 'lien-he';
+  const isExploreRoute =
+    !isNotFound &&
+    (route.tab === 'cam-nang' ||
+      route.tab === 'du-lich' ||
+      route.tab === 'du-hoc' ||
+      route.tab === 'gioi-thieu');
   const hasRightAdSidebar =
     !isLegalOrErrorRoute &&
     route.tab !== 'trang-chu' &&
     route.tab !== 'gioi-thieu';
+
+  // Hide heavy audio/Pinyin buttons on pure reading pages where no audio table exists
+  const showHeaderAudioTools =
+    route.tab !== 'tu-vung' &&
+    !isLegalOrErrorRoute &&
+    route.tab !== 'du-lich' &&
+    route.tab !== 'du-hoc' &&
+    route.tab !== 'gioi-thieu' &&
+    !(route.tab === 'cam-nang' && route.guideTab === 'cong-cu');
+
+  // Dynamic "Trong trang này" sidebar TOC for all Explore / Docs routes
+  const sidebarTocItems = getExploreSidebarToc(route);
 
   return (
     <div
@@ -229,9 +309,10 @@ function AppShell() {
         onNavigate={navigate}
         pinyinVisible={pinyinVisible}
         onTogglePinyin={handleTogglePinyin}
+        showAudioTools={showHeaderAudioTools}
       />
 
-      {breadcrumb && (
+      {breadcrumb && !isExploreRoute && (
         <Breadcrumb breadcrumb={breadcrumb} onNavigate={navigate} />
       )}
 
@@ -256,6 +337,7 @@ function AppShell() {
                   routeKey={currentPath}
                   onNavigate={navigate}
                   onPreviewVignette={handlePreviewVignette}
+                  tocItems={sidebarTocItems}
                 >
                   {route.tab === 'giao-trinh' && (
                     <TextbooksSection
@@ -345,6 +427,7 @@ function AppShell() {
                       onChangeSubTab={(sub) =>
                         navigate({ tab: 'du-lich', travelTab: sub })
                       }
+                      onNavigate={navigate}
                     />
                   )}
                   {route.tab === 'du-hoc' && (

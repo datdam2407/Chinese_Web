@@ -118,26 +118,178 @@ export const SCRIPT_COMPARISON = {
   },
 };
 
-export const IME_INSTALL_STEPS = [
+export type ImeOsId = 'windows' | 'macos' | 'ios' | 'android';
+
+export interface ImeStepItem {
+  num: string;
+  title: string;
+  menuPath?: string[];
+  copyText?: string;
+  copySubLabel?: string;
+  shortcuts?: string[][];
+  description: string;
+}
+
+export interface ImePlatformGuide {
+  id: ImeOsId;
+  label: string;
+  subtitle: string;
+  recommendedIme: string;
+  steps: ImeStepItem[];
+}
+
+export const IME_PLATFORM_GUIDES: readonly ImePlatformGuide[] = [
   {
-    os: 'Windows 10 / 11 (Microsoft Pinyin)',
+    id: 'windows',
+    label: 'Windows',
+    subtitle: 'Windows 10 / 11',
+    recommendedIme: 'Microsoft Pinyin (tích hợp sẵn)',
     steps: [
-      'Mở Settings → Time & language → Language & region → Add a language.',
-      'Tìm "Chinese (Simplified, China)" (中文 - 简体) rồi chọn Next và Install.',
-      'Nhấn tổ hợp phím Windows + Space hoặc Alt + Shift để chuyển nhanh giữa bàn phím Việt / Anh / Trung.',
-      'Mẹo gõ nhanh: Nhấn Shift để bật/tắt gõ chữ cái Latinh; gõ chữ "v" thay cho "ü" (ví dụ gõ "nv" ra 女, gõ "lv" ra 绿).',
+      {
+        num: '01',
+        title: 'Mở phần thêm ngôn ngữ trong Cài đặt',
+        menuPath: [
+          'Settings',
+          'Time & language',
+          'Language & region',
+          'Add a language',
+        ],
+        description:
+          'Mở thanh cài đặt Windows rồi đi theo đúng đường dẫn trên để vào danh sách gói ngôn ngữ.',
+      },
+      {
+        num: '02',
+        title: 'Tìm và cài đặt gói tiếng Trung Giản thể',
+        copyText: 'Chinese (Simplified, China)',
+        copySubLabel: '中文 - 简体',
+        description:
+          'Dán cụm từ trên vào ô tìm kiếm, chọn đúng mục hiện ra rồi bấm Next → Install (chờ 1–2 phút tải gói bộ gõ).',
+      },
+      {
+        num: '03',
+        title: 'Chuyển đổi nhanh bàn phím Việt / Anh / Trung',
+        shortcuts: [
+          ['Windows', 'Space'],
+          ['Alt', 'Shift'],
+          ['Shift'],
+        ],
+        description:
+          'Nhấn Windows + Space (hoặc Alt + Shift) để đổi sang bộ gõ Microsoft Pinyin. Khi đang ở bộ gõ Trung, nhấn phím Shift để bật/tắt gõ chữ cái Latinh.',
+      },
     ],
   },
   {
-    os: 'macOS & Điện thoại (iOS / Android)',
+    id: 'macos',
+    label: 'macOS',
+    subtitle: 'MacBook / iMac',
+    recommendedIme: 'Pinyin - Simplified (tích hợp sẵn)',
     steps: [
-      'Trên macOS: System Settings → Keyboard → Input Sources → bấm (+) và chọn Chinese, Simplified → Pinyin - Simplified.',
-      'Trên iPhone/iPad: Cài đặt → Cài đặt chung → Bàn phím → Thêm bàn phím mới → Tiếng Trung (Giản thể) – Bính âm (Pinyin) và Chữ viết tay.',
-      'Trên Android: Cài Google Gboard → Thêm ngôn ngữ Chinese (Simplified) - Pinyin.',
-      'Luyện gõ không cần dấu thanh (ví dụ gõ "nihao" sẽ tự gợi ý 你好) và chọn đúng chữ Hán bằng phím số 1–5.',
+      {
+        num: '01',
+        title: 'Mở nguồn nhập bàn phím (Input Sources)',
+        menuPath: [
+          'System Settings',
+          'Keyboard',
+          'Text Input',
+          'Input Sources',
+          'Edit… → +',
+        ],
+        description:
+          'Truy cập cài đặt bàn phím trên macOS rồi bấm nút dấu cộng (+) ở góc trái dưới.',
+      },
+      {
+        num: '02',
+        title: 'Thêm bộ gõ Pinyin Giản thể',
+        copyText: 'Chinese, Simplified',
+        copySubLabel: 'Chọn: Pinyin - Simplified',
+        description:
+          'Tìm ngôn ngữ trên, chọn mục Pinyin - Simplified ở cột phải rồi nhấn Add để kích hoạt ngay.',
+      },
+      {
+        num: '03',
+        title: 'Phím tắt chuyển ngôn ngữ tức thì',
+        shortcuts: [
+          ['Control', 'Space'],
+          ['🌐 Fn'],
+          ['Caps Lock'],
+        ],
+        description:
+          'Dùng Control + Space hoặc phím quả cầu 🌐 để chuyển đổi qua lại giữa bộ gõ Việt và Pinyin; bấm nhanh Caps Lock để gõ xen tiếng Anh.',
+      },
+    ],
+  },
+  {
+    id: 'ios',
+    label: 'iOS',
+    subtitle: 'iPhone / iPad',
+    recommendedIme: 'Bính âm – QWERTY & Chữ viết tay',
+    steps: [
+      {
+        num: '01',
+        title: 'Vào phần thêm bàn phím mới',
+        menuPath: [
+          'Cài đặt',
+          'Cài đặt chung',
+          'Bàn phím',
+          'Bàn phím',
+          'Thêm bàn phím mới…',
+        ],
+        description:
+          'Không cần tải app ngoài — iOS đã tích hợp sẵn bộ gõ tiếng Trung siêu nhạy và hỗ trợ vẽ tay tra chữ.',
+      },
+      {
+        num: '02',
+        title: 'Chọn đúng Bính âm QWERTY + Viết tay',
+        copyText: 'Tiếng Trung (Giản thể)',
+        copySubLabel: 'Bính âm – QWERTY + Chữ viết tay',
+        description:
+          'Tìm mục trên, tích chọn Bính âm – QWERTY để gõ nhanh hàng ngày và tích thêm Chữ viết tay để vẽ lại chữ Hán chưa biết cách đọc.',
+      },
+      {
+        num: '03',
+        title: 'Chuyển bàn phím khi nhắn tin / tra từ',
+        shortcuts: [['🌐 Quả cầu'], ['1–5']],
+        description:
+          'Chạm giữ biểu tượng 🌐 ở góc dưới bên trái bàn phím để chuyển sang Pinyin. Gõ không cần dấu thanh rồi chọn chữ Hán trên thanh gợi ý.',
+      },
+    ],
+  },
+  {
+    id: 'android',
+    label: 'Android',
+    subtitle: 'Samsung / Xiaomi / Pixel…',
+    recommendedIme: 'Google Gboard (khuyên dùng)',
+    steps: [
+      {
+        num: '01',
+        title: 'Mở cài đặt ngôn ngữ trên Google Gboard',
+        menuPath: ['Gboard', 'Cài đặt', 'Ngôn ngữ', 'Thêm bàn phím'],
+        description:
+          'Cài Google Gboard từ CH Play (nếu chưa có), đặt làm bàn phím mặc định rồi mở mục Thêm bàn phím.',
+      },
+      {
+        num: '02',
+        title: 'Kích hoạt Pinyin Giản thể',
+        copyText: 'Chinese (Simplified)',
+        copySubLabel: 'Bố cục: Pinyin · 9-key hoặc QWERTY',
+        description:
+          'Tìm cụm ngôn ngữ trên, chọn bố cục Pinyin (QWERTY) và tích thêm Handwriting nếu muốn viết tay rồi bấm Xong.',
+      },
+      {
+        num: '03',
+        title: 'Đổi nhanh bàn phím trong 1 chạm',
+        shortcuts: [['🌐'], ['Giữ Space']],
+        description:
+          'Chạm biểu tượng 🌐 hoặc nhấn giữ phím Space để chuyển nhanh giữa tiếng Việt và Pinyin mà không cần thoát ứng dụng đang học.',
+      },
     ],
   },
 ];
+
+export const IME_INSTALL_STEPS = IME_PLATFORM_GUIDES.map((g) => ({
+  os: `${g.label} (${g.subtitle})`,
+  steps: g.steps.map((s) => `${s.title}: ${s.description}`),
+}));
 
 export const TOOL_GUIDES = [
   {
