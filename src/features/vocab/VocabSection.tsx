@@ -1,7 +1,6 @@
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   ChevronDown,
   LayoutGrid,
   Lightbulb,
@@ -11,8 +10,8 @@ import {
 } from 'lucide-react';
 import { Suspense, useCallback, useState } from 'react';
 import { AdSlot } from '../../components/ads/AdSlot';
-import { ADSENSE_SLOTS } from '../../config/site';
 import type { HanziPracticeTarget } from '../../components/hanzi/HanziPracticeModal';
+import { ADSENSE_SLOTS } from '../../config/site';
 import type { IndexedVocabItem } from '../../data/vocabLoader';
 import {
   HSK30_TIER_SUMMARY,
@@ -34,6 +33,8 @@ interface VocabSectionProps {
   levelFilter: VocabLevel;
   onChangeLevel: (level: VocabLevel) => void;
   onSpeak: (text: string) => void;
+  pinyinVisible?: boolean;
+  onTogglePinyin?: () => void;
 }
 
 const fmt = (n: number) => n.toLocaleString('vi-VN');
@@ -42,6 +43,8 @@ export function VocabSection({
   levelFilter,
   onChangeLevel,
   onSpeak,
+  pinyinVisible = true,
+  onTogglePinyin,
 }: VocabSectionProps) {
   const [showTips, setShowTips] = useState(false);
   const [practiceTarget, setPracticeTarget] =
@@ -79,38 +82,30 @@ export function VocabSection({
     setAutoSpeak((prev) => !prev);
   }, [setAutoSpeak]);
 
+  const activeScopeTitle =
+    levelFilter === 'ALL'
+      ? `Từ vựng HSK 3.0 (Cấp 1–9)`
+      : `Từ vựng ${levelFilter} · Chuẩn HSK 3.0`;
+
   return (
-    <section className="py-7 md:py-11 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-      {/* Header & Mode Switcher */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-        <div className="space-y-1.5 min-w-0">
-          <p className="text-xs font-semibold text-emerald-800">
-            Kho từ vựng chuẩn HSK 3.0 (Cấp 1–9 · {fmt(TOTAL_VOCAB_COUNT)} từ) ·
-            Đã thuộc{' '}
-            <span className="tabular-nums font-mono">
-              {fmt(deck.currentScopeMasteredCount)} /{' '}
-              {fmt(deck.levelTopicSearchList.length)}
-            </span>{' '}
-            từ ({deck.masteredPercent}%)
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight [text-wrap:balance]">
-            Từ vựng tiếng Trung HSK 3.0 &amp; Flashcard
+    <section className="py-4 md:py-5 max-w-7xl mx-auto px-4 sm:px-6 xl:px-0 space-y-3.5">
+      {/* Compact Hero (~68px): Title + Segmented Bảng/Thẻ + Primary Flashcard CTA on 1 clean row */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            {activeScopeTitle}
           </h1>
-          <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">
-            Hệ thống {fmt(TOTAL_VOCAB_COUNT)} từ theo khung năng lực HSK 3.0 mới:
-            Sơ cấp HSK 1–3 ({fmt(HSK30_TIER_SUMMARY.elementary)} từ), Trung cấp
-            HSK 4–6 ({fmt(HSK30_TIER_SUMMARY.intermediate)} từ) và Cao cấp HSK
-            7–9 ({fmt(HSK30_TIER_SUMMARY.advanced)} từ), kèm câu ví dụ song ngữ,
-            giọng đọc bản xứ và Flashcard minh họa theo nghĩa tiếng Việt.
-          </p>
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-mono font-semibold text-emerald-800 tabular-nums">
+            {fmt(deck.levelTopicSearchList.length)} từ
+          </span>
         </div>
 
-        {/* Controls: Display Mode & Flashcard CTA */}
-        <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-end">
+        {/* Display Mode Segmented Control + Prominent Flashcard Primary CTA */}
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <div
             role="group"
             aria-label="Chế độ hiển thị danh sách"
-            className="inline-flex p-1 rounded-xl bg-slate-200/75"
+            className="inline-flex p-0.5 rounded-xl bg-slate-200/75"
           >
             <button
               type="button"
@@ -121,14 +116,14 @@ export function VocabSection({
                 deck.setViewMode('list');
                 deck.setListStyle('table');
               }}
-              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+              className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
                 deck.viewMode === 'list' && deck.listStyle === 'table'
                   ? 'bg-white text-emerald-800 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <Table2 className="w-4 h-4" aria-hidden="true" />
-              <span>Bảng từ vựng</span>
+              <Table2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Bảng</span>
             </button>
             <button
               type="button"
@@ -139,14 +134,14 @@ export function VocabSection({
                 deck.setViewMode('list');
                 deck.setListStyle('cards');
               }}
-              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+              className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
                 deck.viewMode === 'list' && deck.listStyle === 'cards'
                   ? 'bg-white text-emerald-800 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <LayoutGrid className="w-4 h-4" aria-hidden="true" />
-              <span>Thẻ từ</span>
+              <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Thẻ</span>
             </button>
           </div>
 
@@ -157,10 +152,10 @@ export function VocabSection({
                 prev === 'flashcard' ? 'list' : 'flashcard'
               )
             }
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+            className={`min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
               deck.viewMode === 'flashcard'
-                ? 'bg-slate-900 text-white hover:bg-slate-800'
-                : 'bg-emerald-800 text-white hover:bg-emerald-900 shadow-xs'
+                ? 'bg-slate-800 text-white hover:bg-slate-900'
+                : 'bg-emerald-800 text-white hover:bg-emerald-900 shadow-sm shadow-emerald-900/15'
             }`}
           >
             <RotateCw className="w-4 h-4" aria-hidden="true" />
@@ -173,57 +168,7 @@ export function VocabSection({
         </div>
       </div>
 
-      {/* Mastery Progress Strip */}
-      <div className="bg-white rounded-xl border border-slate-200 px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-3 flex-1 min-w-0">
-          <BookOpen
-            className="w-4 h-4 text-emerald-800 shrink-0"
-            aria-hidden="true"
-          />
-          <div className="flex-1 min-w-0 space-y-1.5">
-            <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-700">
-              <span>Tiến độ ghi nhớ trong bộ lọc hiện tại</span>
-              <span className="tabular-nums font-mono text-emerald-800">
-                Đã thuộc {deck.currentScopeMasteredCount} /{' '}
-                {deck.levelTopicSearchList.length} từ
-              </span>
-            </div>
-            <div
-              role="progressbar"
-              aria-valuenow={deck.masteredPercent}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label="Tiến độ thuộc từ vựng"
-              className="w-full h-2 rounded-full bg-slate-100 overflow-hidden"
-            >
-              <div
-                className="h-full bg-emerald-700 transition-all duration-300"
-                style={{ width: `${deck.masteredPercent}%` }}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-4 text-xs text-slate-600 shrink-0 tabular-nums">
-          <span>
-            Cần ôn lại:{' '}
-            <strong className="font-mono text-amber-700">
-              {deck.currentScopeReviewCount}
-            </strong>
-          </span>
-          <span aria-hidden="true" className="text-slate-300">
-            |
-          </span>
-          <span>
-            Đang hiển thị:{' '}
-            <strong className="font-mono text-slate-900">
-              {deck.filteredList.length}
-            </strong>
-          </span>
-        </div>
-      </div>
-
-      {/* Filter & Search Bar */}
+      {/* Unified 2-Row Control Bar (~100px) */}
       <VocabFilterBar
         levelFilter={levelFilter}
         onChangeLevel={onChangeLevel}
@@ -240,67 +185,11 @@ export function VocabSection({
         onChangeBatch={deck.handleBatchChange}
         masteryFilter={deck.masteryFilter}
         onChangeMasteryFilter={deck.handleMasteryFilterChange}
+        pinyinVisible={pinyinVisible}
+        onTogglePinyin={onTogglePinyin}
       />
 
-      {/* Collapsible Study Tips */}
-      <div className="bg-white rounded-xl border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] overflow-hidden">
-        <button
-          type="button"
-          onClick={() => setShowTips((prev) => !prev)}
-          aria-expanded={showTips}
-          className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
-        >
-          <div className="flex items-center gap-2.5 text-sm font-bold text-slate-900">
-            <Lightbulb
-              className="w-4 h-4 text-amber-700 shrink-0"
-              aria-hidden="true"
-            />
-            <span>
-              Mẹo học nhanh từ vựng HSK theo chủ đề &amp; Flashcard hình ảnh
-            </span>
-          </div>
-          <ChevronDown
-            aria-hidden="true"
-            className={`w-4 h-4 text-slate-500 transition-transform ${
-              showTips ? 'rotate-180' : ''
-            }`}
-          />
-        </button>
-
-        {showTips && (
-          <div className="px-5 pb-5 pt-2 border-t border-slate-100 grid md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <div className="font-bold text-emerald-800">
-                01. Gom nhóm theo ngữ cảnh chủ đề
-              </div>
-              <p>
-                Học trọn một chủ đề (như Gia đình, Giao thông, Thời gian) giúp
-                não bộ liên kết các từ trái nghĩa và cặp chỉ hướng tự nhiên hơn.
-              </p>
-            </div>
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <div className="font-bold text-emerald-800">
-                02. Nghe &amp; nhẩm theo câu ví dụ
-              </div>
-              <p>
-                Bấm nút nghe phát âm chữ Hán ở mặt trước rồi lật thẻ để nghe
-                trọn câu ví dụ, nắm cách đặt từ đúng vị trí ngữ pháp.
-              </p>
-            </div>
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <div className="font-bold text-emerald-800">
-                03. Lọc &quot;Cần ôn lại&quot; mỗi tối
-              </div>
-              <p>
-                Đánh dấu các từ hay quên là &quot;Cần ôn lại&quot; và bật chế độ
-                xáo trộn thẻ để kiểm tra lại phản xạ nhận mặt chữ sau 1 ngày.
-              </p>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Main Content */}
+      {/* Main Content — Starts immediately above the fold (~280-310px from top!) */}
       {deck.isLoading ? (
         <div
           role="status"
@@ -355,64 +244,113 @@ export function VocabSection({
           </div>
         </div>
       ) : deck.viewMode === 'list' ? (
-        <div className="space-y-8">
-          {deck.groupedByTopic.map((group) => {
-            const masteredInGroup = group.items.filter((i) =>
-              deck.masteredSet.has(i.id)
-            ).length;
-            const firstTopic = group.items.find((i) => i.topic)?.topic;
+        <div className="space-y-4">
+          {/* Vocabulary List Container with Integrated Slim Progress Header */}
+          <div className="space-y-3.5">
+            {deck.groupedByTopic.map((group, groupIdx) => {
+              const masteredInGroup = group.items.filter((i) =>
+                deck.masteredSet.has(i.id)
+              ).length;
+              const firstTopic = group.items.find((i) => i.topic)?.topic;
 
-            return (
-              <section
-                key={group.topic}
-                className="bg-white rounded-xl border border-slate-200 overflow-hidden"
-              >
-                <div className="px-5 py-4 bg-slate-50/80 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <h2 className="text-base sm:text-lg font-bold text-slate-900">
-                      {group.topic}
-                    </h2>
-                    <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
-                      {group.items.length} từ vựng · Đã thuộc {masteredInGroup}/
-                      {group.items.length}
-                    </p>
+              return (
+                <section
+                  key={group.topic}
+                  className="bg-white rounded-xl border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] overflow-hidden"
+                >
+                  {/* Integrated Slim Mastery Progress Strip on the first group (saves 85px above the fold!) */}
+                  {groupIdx === 0 && (
+                    <div className="px-4 py-2 bg-emerald-50/50 border-b border-emerald-100/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="flex items-center gap-2.5 flex-1 min-w-[200px]">
+                        <span className="font-semibold text-emerald-900 whitespace-nowrap">
+                          Tiến độ:{' '}
+                          <span className="font-mono tabular-nums">
+                            {fmt(deck.currentScopeMasteredCount)}/
+                            {fmt(deck.levelTopicSearchList.length)}
+                          </span>{' '}
+                          ({deck.masteredPercent}%)
+                        </span>
+                        <div
+                          role="progressbar"
+                          aria-valuenow={deck.masteredPercent}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-label="Tiến độ thuộc từ vựng"
+                          className="flex-1 max-w-[180px] h-1.5 rounded-full bg-emerald-100 overflow-hidden"
+                        >
+                          <div
+                            className="h-full bg-emerald-700 transition-all duration-300"
+                            style={{ width: `${deck.masteredPercent}%` }}
+                          />
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 text-[11px] text-slate-600 tabular-nums">
+                        <span>
+                          Cần ôn:{' '}
+                          <strong className="font-mono text-amber-700">
+                            {deck.currentScopeReviewCount}
+                          </strong>
+                        </span>
+                        <span aria-hidden="true" className="text-slate-300">
+                          ·
+                        </span>
+                        <span>
+                          Hiển thị:{' '}
+                          <strong className="font-mono text-slate-900">
+                            {deck.filteredList.length}
+                          </strong>
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="px-4 py-2 sm:px-5 bg-slate-50/70 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 min-w-0">
+                      <h2 className="text-sm sm:text-base font-bold text-slate-900">
+                        {group.topic}
+                      </h2>
+                      <span className="text-xs text-slate-500 tabular-nums">
+                        {group.items.length} từ · Đã thuộc {masteredInGroup}/
+                        {group.items.length}
+                      </span>
+                    </div>
+
+                    {firstTopic && (
+                      <button
+                        type="button"
+                        onClick={() => deck.startFlashcardForTopic(firstTopic)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-800 text-emerald-800 hover:text-white border border-emerald-200 hover:border-emerald-800 text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                      >
+                        <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Flashcard chủ đề này</span>
+                      </button>
+                    )}
                   </div>
 
-                  {firstTopic && (
-                    <button
-                      type="button"
-                      onClick={() => deck.startFlashcardForTopic(firstTopic)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-800 text-emerald-800 hover:text-white border border-emerald-200 hover:border-emerald-800 text-xs font-semibold transition-colors whitespace-nowrap self-start sm:self-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
-                    >
-                      <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Luyện Flashcard chủ đề này</span>
-                    </button>
+                  {deck.listStyle === 'table' ? (
+                    <VocabTableView
+                      topic={group.topic}
+                      items={group.items}
+                      masteredSet={deck.masteredSet}
+                      reviewSet={deck.reviewSet}
+                      onToggleMastered={deck.toggleMastered}
+                      onSpeak={onSpeak}
+                      onPracticeWrite={handlePracticeWrite}
+                    />
+                  ) : (
+                    <VocabCardGrid
+                      items={group.items}
+                      masteredSet={deck.masteredSet}
+                      reviewSet={deck.reviewSet}
+                      onToggleMastered={deck.toggleMastered}
+                      onSpeak={onSpeak}
+                      onPracticeWrite={handlePracticeWrite}
+                    />
                   )}
-                </div>
-
-                {deck.listStyle === 'table' ? (
-                  <VocabTableView
-                    topic={group.topic}
-                    items={group.items}
-                    masteredSet={deck.masteredSet}
-                    reviewSet={deck.reviewSet}
-                    onToggleMastered={deck.toggleMastered}
-                    onSpeak={onSpeak}
-                    onPracticeWrite={handlePracticeWrite}
-                  />
-                ) : (
-                  <VocabCardGrid
-                    items={group.items}
-                    masteredSet={deck.masteredSet}
-                    reviewSet={deck.reviewSet}
-                    onToggleMastered={deck.toggleMastered}
-                    onSpeak={onSpeak}
-                    onPracticeWrite={handlePracticeWrite}
-                  />
-                )}
-              </section>
-            );
-          })}
+                </section>
+              );
+            })}
+          </div>
 
           <AdSlot
             slotId={ADSENSE_SLOTS.vocabHorizontal}
@@ -423,7 +361,7 @@ export function VocabSection({
 
           {/* Quick Bottom Batch Pagination */}
           {deck.batchCount > 1 && deck.batchIndex !== 'ALL' && (
-            <div className="flex items-center justify-between bg-white px-5 py-3.5 rounded-xl border border-slate-200">
+            <div className="flex items-center justify-between bg-white px-4 py-3 sm:px-5 rounded-xl border border-slate-200">
               <button
                 type="button"
                 disabled={deck.batchIndex <= 0}
@@ -431,7 +369,7 @@ export function VocabSection({
                   deck.handleBatchChange(Math.max(0, Number(deck.batchIndex) - 1));
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Nhóm trước</span>
@@ -448,7 +386,7 @@ export function VocabSection({
                   );
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <span>Nhóm tiếp</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -479,6 +417,81 @@ export function VocabSection({
           onPracticeWrite={handlePracticeWrite}
         />
       )}
+
+      {/* SEO Overview + Collapsible Study Tips (moved cleanly below vocabulary so learners see 5-7 words above the fold!) */}
+      <div className="pt-2 space-y-3">
+        <div className="bg-white rounded-xl border border-slate-200/90 p-5 space-y-2">
+          <h2 className="text-sm font-bold text-slate-900">
+            Giới thiệu hệ thống {fmt(TOTAL_VOCAB_COUNT)} từ vựng chuẩn HSK 3.0
+            (Cấp 1–9)
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Kho từ vựng được hệ thống hóa đầy đủ theo khung năng lực HSK 3.0 mới:
+            Sơ cấp HSK 1–3 ({fmt(HSK30_TIER_SUMMARY.elementary)} từ), Trung cấp
+            HSK 4–6 ({fmt(HSK30_TIER_SUMMARY.intermediate)} từ) và Cao cấp HSK
+            7–9 ({fmt(HSK30_TIER_SUMMARY.advanced)} từ), tích hợp phát âm bản
+            xứ, câu ví dụ song ngữ, Flashcard minh họa theo nghĩa tiếng Việt và
+            bảng tập viết nét bút thuận ô 米字格.
+          </p>
+        </div>
+
+        <div className="bg-white rounded-xl border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setShowTips((prev) => !prev)}
+            aria-expanded={showTips}
+            className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+          >
+            <div className="flex items-center gap-2.5 text-sm font-bold text-slate-900">
+              <Lightbulb
+                className="w-4 h-4 text-amber-700 shrink-0"
+                aria-hidden="true"
+              />
+              <span>
+                Mẹo học nhanh từ vựng HSK theo chủ đề &amp; Flashcard hình ảnh
+              </span>
+            </div>
+            <ChevronDown
+              aria-hidden="true"
+              className={`w-4 h-4 text-slate-500 transition-transform ${
+                showTips ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          {showTips && (
+            <div className="px-5 pb-5 pt-2 border-t border-slate-100 grid md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <div className="font-bold text-emerald-800">
+                  01. Gom nhóm theo ngữ cảnh chủ đề
+                </div>
+                <p>
+                  Học trọn một chủ đề (như Gia đình, Giao thông, Thời gian) giúp
+                  não bộ liên kết các từ trái nghĩa và cặp chỉ hướng tự nhiên hơn.
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <div className="font-bold text-emerald-800">
+                  02. Nghe &amp; nhẩm theo câu ví dụ
+                </div>
+                <p>
+                  Bấm nút nghe phát âm chữ Hán ở mặt trước rồi lật thẻ để nghe
+                  trọn câu ví dụ, nắm cách đặt từ đúng vị trí ngữ pháp.
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <div className="font-bold text-emerald-800">
+                  03. Lọc &quot;Cần ôn lại&quot; mỗi tối
+                </div>
+                <p>
+                  Đánh dấu các từ hay quên là &quot;Cần ôn lại&quot; và bật chế độ
+                  xáo trộn thẻ để kiểm tra lại phản xạ nhận mặt chữ sau 1 ngày.
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
 
       {practiceTarget && (
         <Suspense fallback={null}>

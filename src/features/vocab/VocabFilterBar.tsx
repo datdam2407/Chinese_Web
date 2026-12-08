@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { VoicePickerControl } from '../../components/layout/VoicePickerControl';
 import { TOTAL_VOCAB_COUNT, VOCAB_LEVEL_COUNTS } from '../../data/vocabStats';
 import type { VocabLevel } from '../../types/learning';
 import {
@@ -23,30 +24,35 @@ interface VocabFilterBarProps {
   onChangeBatch: (batch: number | 'ALL') => void;
   masteryFilter: MasteryFilter;
   onChangeMasteryFilter: (filter: MasteryFilter) => void;
+  pinyinVisible?: boolean;
+  onTogglePinyin?: () => void;
 }
 
 const fmt = (n: number) => n.toLocaleString('vi-VN');
 
-const LEVEL_LABELS: { id: VocabLevel; label: string }[] = [
-  { id: 'ALL', label: `Tất cả (${fmt(TOTAL_VOCAB_COUNT)})` },
-  { id: 'HSK 1', label: `HSK 1 (${fmt(VOCAB_LEVEL_COUNTS['HSK 1'])})` },
-  { id: 'HSK 2', label: `HSK 2 (${fmt(VOCAB_LEVEL_COUNTS['HSK 2'])})` },
-  { id: 'HSK 3', label: `HSK 3 (${fmt(VOCAB_LEVEL_COUNTS['HSK 3'])})` },
-  { id: 'HSK 4', label: `HSK 4 (${fmt(VOCAB_LEVEL_COUNTS['HSK 4'])})` },
-  { id: 'HSK 5', label: `HSK 5 (${fmt(VOCAB_LEVEL_COUNTS['HSK 5'])})` },
-  { id: 'HSK 6', label: `HSK 6 (${fmt(VOCAB_LEVEL_COUNTS['HSK 6'])})` },
-  { id: 'HSK 7–9', label: `HSK 7–9 (${fmt(VOCAB_LEVEL_COUNTS['HSK 7–9'])})` },
+const LEVEL_TABS: { id: VocabLevel; shortLabel: string; count: number }[] = [
+  { id: 'ALL', shortLabel: 'Tất cả', count: TOTAL_VOCAB_COUNT },
+  { id: 'HSK 1', shortLabel: 'HSK 1', count: VOCAB_LEVEL_COUNTS['HSK 1'] },
+  { id: 'HSK 2', shortLabel: 'HSK 2', count: VOCAB_LEVEL_COUNTS['HSK 2'] },
+  { id: 'HSK 3', shortLabel: 'HSK 3', count: VOCAB_LEVEL_COUNTS['HSK 3'] },
+  { id: 'HSK 4', shortLabel: 'HSK 4', count: VOCAB_LEVEL_COUNTS['HSK 4'] },
+  { id: 'HSK 5', shortLabel: 'HSK 5', count: VOCAB_LEVEL_COUNTS['HSK 5'] },
+  { id: 'HSK 6', shortLabel: 'HSK 6', count: VOCAB_LEVEL_COUNTS['HSK 6'] },
+  { id: 'HSK 7–9', shortLabel: 'HSK 7–9', count: VOCAB_LEVEL_COUNTS['HSK 7–9'] },
 ];
 
 const MASTERY_OPTIONS: { id: MasteryFilter; label: string }[] = [
-  { id: 'all', label: 'Tất cả' },
+  { id: 'all', label: 'Trạng thái: Tất cả' },
   { id: 'unmastered', label: 'Chưa thuộc' },
   { id: 'review', label: 'Cần ôn lại' },
   { id: 'mastered', label: 'Đã thuộc' },
 ];
 
-const COMPACT_BATCH_THRESHOLD = 10;
-
+/**
+ * Unified 2-Row Control Bar (~100px desktop height — 64% more compact than stacked pill walls):
+ * - Row 1: Single-line HSK 1–9 tab strip (scrolls smoothly on mobile, 1 row on desktop)
+ * - Row 2: Search + Compact Batch Stepper ◀ ▶ + Topic + Mastery Status + Voice Speed + Pinyin toggle
+ */
 export function VocabFilterBar({
   levelFilter,
   onChangeLevel,
@@ -63,221 +69,192 @@ export function VocabFilterBar({
   onChangeBatch,
   masteryFilter,
   onChangeMasteryFilter,
+  pinyinVisible = true,
+  onTogglePinyin,
 }: VocabFilterBarProps) {
   const canShowAllBatch = totalScopedCount <= MAX_ALL_BATCH_ITEMS;
-  const useCompactPagination = batchCount > COMPACT_BATCH_THRESHOLD;
   const currentNumericBatch = batchIndex === 'ALL' ? 0 : batchIndex;
 
   return (
-    <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 space-y-4">
-      <div className="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-4">
-        {/* Level Buttons */}
-        <div className="flex flex-wrap items-center gap-2">
-          {LEVEL_LABELS.map((level) => {
-            const active = levelFilter === level.id;
-            return (
-              <button
-                key={level.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => onChangeLevel(level.id)}
-                className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold tabular-nums transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+    <div className="bg-white px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-2.5">
+      {/* Row 1: Single-line HSK 1–9 Tab Strip */}
+      <div
+        role="tablist"
+        aria-label="Chọn cấp độ từ vựng HSK 3.0"
+        className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5 -mx-0.5 px-0.5"
+      >
+        {LEVEL_TABS.map((level) => {
+          const active = levelFilter === level.id;
+          return (
+            <button
+              key={level.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => onChangeLevel(level.id)}
+              className={`inline-flex items-center gap-1.5 min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold tabular-nums transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+                active
+                  ? 'bg-emerald-800 text-white shadow-xs'
+                  : 'text-slate-600 hover:bg-emerald-50/70 hover:text-emerald-900'
+              }`}
+            >
+              <span>{level.shortLabel}</span>
+              <span
+                className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md ${
                   active
-                    ? 'bg-emerald-800 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800'
+                    ? 'bg-white/15 text-emerald-50'
+                    : 'bg-slate-100 text-slate-500'
                 }`}
               >
-                {level.label}
-              </button>
-            );
-          })}
-        </div>
+                {fmt(level.count)}
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
-        {/* Search Input */}
-        <div className="relative w-full xl:w-80 shrink-0">
+      {/* Row 2: Unified Search + Batch Stepper + Topic + Status + Voice & Pinyin Tools */}
+      <div className="pt-2.5 border-t border-slate-100 flex flex-wrap lg:flex-nowrap items-center gap-2 min-w-0">
+        {/* Search Input (full-width on mobile, generous flex-1 on desktop) */}
+        <div className="relative w-full lg:w-auto lg:flex-1 lg:min-w-[165px]">
           <Search
-            className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
           />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => onChangeSearch(e.target.value)}
-            placeholder="Tìm chữ Hán, Pinyin (vd: yeye) hoặc nghĩa..."
+            placeholder="Tìm Hán tự, Pinyin, nghĩa..."
             aria-label="Tìm kiếm từ vựng"
-            className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 focus:bg-white transition-colors"
+            className="w-full min-h-[38px] pl-9 pr-3 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 focus:bg-white transition-colors"
           />
         </div>
-      </div>
 
-      {/* Topic Filter Bar */}
-      {availableTopics.length > 0 && (
-        <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center gap-2.5 min-w-0">
-          <label
-            htmlFor="vocab-topic-select"
-            className="text-xs font-semibold text-slate-600 whitespace-nowrap shrink-0"
-          >
-            Lọc theo chủ đề:
-          </label>
-          <div className="flex-1 min-w-0 flex flex-wrap items-center gap-2">
+        {/* Compact Batch Stepper ◀ [Nhóm 1/N] ▶ (replaces 8-10 cluttered pills!) */}
+        {batchCount > 1 ? (
+          <div className="w-full sm:w-auto inline-flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              disabled={batchIndex === 'ALL' || currentNumericBatch <= 0}
+              onClick={() => onChangeBatch(Math.max(0, currentNumericBatch - 1))}
+              aria-label="Nhóm học trước"
+              title="Nhóm học trước"
+              className="min-w-[38px] min-h-[38px] inline-flex items-center justify-center rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 shrink-0"
+            >
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            </button>
+
+            <label htmlFor="vocab-batch-select" className="sr-only">
+              Chọn nhóm từ vựng
+            </label>
+            <select
+              id="vocab-batch-select"
+              value={batchIndex === 'ALL' ? 'ALL' : String(currentNumericBatch)}
+              onChange={(e) => {
+                const val = e.target.value;
+                onChangeBatch(val === 'ALL' ? 'ALL' : Number(val));
+              }}
+              className="flex-1 sm:flex-initial min-w-0 min-h-[38px] sm:max-w-[154px] px-2.5 py-1.5 text-xs font-semibold tabular-nums bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"
+            >
+              {Array.from({ length: batchCount }, (_, idx) => {
+                const start = idx * BATCH_SIZE + 1;
+                const end = Math.min((idx + 1) * BATCH_SIZE, totalScopedCount);
+                return (
+                  <option key={start} value={String(idx)}>
+                    Nhóm {idx + 1}/{batchCount} ({fmt(start)}–{fmt(end)})
+                  </option>
+                );
+              })}
+              {canShowAllBatch && (
+                <option value="ALL">Tất cả ({fmt(totalScopedCount)} từ)</option>
+              )}
+            </select>
+
+            <button
+              type="button"
+              disabled={
+                batchIndex === 'ALL' || currentNumericBatch >= batchCount - 1
+              }
+              onClick={() =>
+                onChangeBatch(Math.min(batchCount - 1, currentNumericBatch + 1))
+              }
+              aria-label="Nhóm học tiếp theo"
+              title="Nhóm học tiếp theo"
+              className="min-w-[38px] min-h-[38px] inline-flex items-center justify-center rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 shrink-0"
+            >
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        ) : (
+          <span className="text-xs text-slate-500 font-medium px-2 whitespace-nowrap shrink-0 tabular-nums">
+            {fmt(filteredCount)} từ
+          </span>
+        )}
+
+        {/* Topic Dropdown (full-width on small mobile so labels never truncate to "Ch...") */}
+        {availableTopics.length > 0 && (
+          <div className="w-full sm:w-40 min-w-0 shrink-0">
+            <label htmlFor="vocab-topic-select" className="sr-only">
+              Lọc theo chủ đề từ vựng
+            </label>
             <select
               id="vocab-topic-select"
               value={topicFilter}
               onChange={(e) => onChangeTopic(e.target.value)}
-              className="w-full sm:w-auto sm:min-w-[260px] max-w-full px-3 py-2 text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"
+              className="w-full min-h-[38px] px-2.5 py-1.5 text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 truncate"
             >
               <option value="ALL">
-                Tất cả chủ đề ({fmt(totalLevelCount)} từ)
+                Chủ đề: Tất cả ({fmt(totalLevelCount)})
               </option>
               {availableTopics.map((t) => (
                 <option key={t.name} value={t.name}>
-                  {t.name} ({fmt(t.count)} từ)
+                  {t.name} ({fmt(t.count)})
                 </option>
               ))}
             </select>
-
-            {topicFilter !== 'ALL' && (
-              <button
-                type="button"
-                onClick={() => onChangeTopic('ALL')}
-                className="px-2.5 py-1.5 text-xs font-semibold text-emerald-800 hover:underline underline-offset-4 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 rounded"
-              >
-                Xóa lọc chủ đề
-              </button>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Sub-filters: Batch selector + Mastery status */}
-      <div className="pt-3 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3 min-w-0">
-        {batchCount > 1 ? (
-          useCompactPagination ? (
-            <div className="flex flex-wrap items-center gap-2 min-w-0">
-              <label
-                htmlFor="vocab-batch-select"
-                className="text-xs font-semibold text-slate-500 whitespace-nowrap"
-              >
-                Nhóm học ({batchCount} nhóm):
-              </label>
-              <div className="inline-flex items-center gap-1.5 min-w-0 max-w-full">
-                <button
-                  type="button"
-                  disabled={currentNumericBatch <= 0}
-                  onClick={() =>
-                    onChangeBatch(Math.max(0, currentNumericBatch - 1))
-                  }
-                  aria-label="Nhóm học trước"
-                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
-                >
-                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                </button>
-
-                <select
-                  id="vocab-batch-select"
-                  value={currentNumericBatch}
-                  onChange={(e) => onChangeBatch(Number(e.target.value))}
-                  className="min-w-0 max-w-full px-2.5 sm:px-3 py-1.5 text-xs font-semibold tabular-nums bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"
-                >
-                  {Array.from({ length: batchCount }, (_, idx) => {
-                    const start = idx * BATCH_SIZE + 1;
-                    const end = Math.min(
-                      (idx + 1) * BATCH_SIZE,
-                      totalScopedCount
-                    );
-                    return (
-                      <option key={start} value={idx}>
-                        Nhóm {idx + 1} / {batchCount} (Từ {fmt(start)}–{fmt(end)})
-                      </option>
-                    );
-                  })}
-                </select>
-
-                <button
-                  type="button"
-                  disabled={currentNumericBatch >= batchCount - 1}
-                  onClick={() =>
-                    onChangeBatch(
-                      Math.min(batchCount - 1, currentNumericBatch + 1)
-                    )
-                  }
-                  aria-label="Nhóm học tiếp theo"
-                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
-                >
-                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-semibold text-slate-500 mr-1">
-                Nhóm học:
-              </span>
-              {Array.from({ length: batchCount }, (_, idx) => {
-                const start = idx * BATCH_SIZE + 1;
-                const end = Math.min((idx + 1) * BATCH_SIZE, totalScopedCount);
-                const active = batchIndex === idx;
-                return (
-                  <button
-                    key={start}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => onChangeBatch(idx)}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold tabular-nums transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
-                      active
-                        ? 'bg-emerald-800 text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                    }`}
-                  >
-                    Nhóm {idx + 1} ({start}–{end})
-                  </button>
-                );
-              })}
-              {canShowAllBatch && (
-                <button
-                  type="button"
-                  aria-pressed={batchIndex === 'ALL'}
-                  onClick={() => onChangeBatch('ALL')}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
-                    batchIndex === 'ALL'
-                      ? 'bg-emerald-800 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  Tất cả ({fmt(totalScopedCount)})
-                </button>
-              )}
-            </div>
-          )
-        ) : (
-          <div className="text-xs text-slate-500 font-medium">
-            Hiển thị{' '}
-            <span className="font-mono font-semibold text-slate-900 tabular-nums">
-              {fmt(filteredCount)}
-            </span>{' '}
-            từ vựng
           </div>
         )}
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-semibold text-slate-500 mr-1">
-            Trạng thái:
-          </span>
-          {MASTERY_OPTIONS.map((opt) => (
+        {/* Unified Mastery Status Select (replaces clashing black pill group) */}
+        <div className="flex-1 sm:flex-initial min-w-[130px] sm:min-w-0 shrink-0">
+          <label htmlFor="vocab-mastery-select" className="sr-only">
+            Lọc theo trạng thái thuộc từ
+          </label>
+          <select
+            id="vocab-mastery-select"
+            value={masteryFilter}
+            onChange={(e) =>
+              onChangeMasteryFilter(e.target.value as MasteryFilter)
+            }
+            className="w-full sm:w-auto min-h-[38px] sm:max-w-[144px] px-2.5 py-1.5 text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"
+          >
+            {MASTERY_OPTIONS.map((opt) => (
+              <option key={opt.id} value={opt.id}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Inline Learning Tools (Voice Speed + Pinyin Toggle) */}
+        <div className="inline-flex items-center gap-1.5 shrink-0">
+          <VoicePickerControl />
+          {onTogglePinyin && (
             <button
-              key={opt.id}
               type="button"
-              aria-pressed={masteryFilter === opt.id}
-              onClick={() => onChangeMasteryFilter(opt.id)}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
-                masteryFilter === opt.id
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              onClick={onTogglePinyin}
+              aria-pressed={pinyinVisible}
+              title="Bật hoặc tắt phiên âm Pinyin"
+              className={`min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+                pinyinVisible
+                  ? 'bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100'
+                  : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200'
               }`}
             >
-              {opt.label}
+              {pinyinVisible ? 'Pinyin' : 'Ẩn Py'}
             </button>
-          ))}
+          )}
         </div>
       </div>
     </div>

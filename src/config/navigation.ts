@@ -88,35 +88,32 @@ const STUDY_LINKS: NavLinkItem[] = [
 
 export const NAV_GROUPS: NavGroup[] = [
   {
-    id: 'home',
-    label: 'Trang chủ',
-    matchTabs: ['trang-chu', 'gioi-thieu'],
-    defaultRoute: { tab: 'trang-chu' },
+    id: 'foundation',
+    label: 'Học cơ bản',
+    matchTabs: ['trang-chu', 'phat-am', 'bo-thu', 'giao-trinh'],
+    defaultRoute: { tab: 'phat-am', pronunciationTab: 'phu-am' },
     items: [
-      { label: 'Tổng quan & Sơ đồ công cụ', route: { tab: 'trang-chu' } },
-      { label: 'Giới thiệu công cụ tự học', route: { tab: 'gioi-thieu' } },
-    ],
-  },
-  {
-    id: 'textbooks',
-    label: 'Giáo trình',
-    matchTabs: ['giao-trinh'],
-    defaultRoute: { tab: 'giao-trinh', textbookId: 'giao-trinh-han-ngu' },
-    items: TEXTBOOK_LINKS,
-  },
-  {
-    id: 'core-knowledge',
-    label: 'Từ vựng & Ngữ pháp',
-    matchTabs: ['tu-vung', 'bo-thu', 'ngu-phap', 'phat-am'],
-    defaultRoute: { tab: 'tu-vung', vocabLevel: 'HSK 1' },
-    items: [
-      { label: 'Từ vựng HSK 3.0 · Cấp 1–9 (Flashcard)', route: { tab: 'tu-vung', vocabLevel: 'ALL' } },
-      { label: 'Bộ Thủ theo số nét', route: { tab: 'bo-thu', radicalMode: 'strokes' } },
-      { label: 'Bộ Thủ theo nhóm ý nghĩa', route: { tab: 'bo-thu', radicalMode: 'meaning' } },
-      { label: 'Ngữ pháp sơ / trung / cao cấp', route: { tab: 'ngu-phap', grammarLevel: 'ALL' } },
       { label: 'Phát âm: Phụ Âm & Nguyên Âm', route: { tab: 'phat-am', pronunciationTab: 'phu-am' } },
       { label: 'Thanh điệu & Từ đa âm', route: { tab: 'phat-am', pronunciationTab: 'thanh-dieu' } },
       { label: 'Các quy tắc biến điệu', route: { tab: 'phat-am', pronunciationTab: 'bien-dieu' } },
+      { label: '214 Bộ thủ theo số nét', route: { tab: 'bo-thu', radicalMode: 'strokes' } },
+      { label: '214 Bộ thủ theo nhóm ý nghĩa', route: { tab: 'bo-thu', radicalMode: 'meaning' } },
+      { label: 'Bút thuận & Tập viết chữ Hán (米字格)', route: { tab: 'cam-nang', guideTab: 'but-thuan' } },
+      ...TEXTBOOK_LINKS.slice(0, 3),
+    ],
+  },
+  {
+    id: 'vocab-grammar',
+    label: 'Từ vựng & Ngữ pháp',
+    matchTabs: ['tu-vung', 'ngu-phap'],
+    defaultRoute: { tab: 'tu-vung', vocabLevel: 'HSK 1' },
+    items: [
+      { label: 'Trọn bộ Từ vựng HSK 3.0 (11.084 từ)', route: { tab: 'tu-vung', vocabLevel: 'ALL' } },
+      { label: 'HSK 1 (300 từ) · Sơ cấp', route: { tab: 'tu-vung', vocabLevel: 'HSK 1' } },
+      { label: 'HSK 2 (277 từ) · Sơ cấp', route: { tab: 'tu-vung', vocabLevel: 'HSK 2' } },
+      { label: 'HSK 3 (507 từ) · Sơ cấp', route: { tab: 'tu-vung', vocabLevel: 'HSK 3' } },
+      { label: 'HSK 4–6 (Trung cấp) & HSK 7–9', route: { tab: 'tu-vung', vocabLevel: 'HSK 4' } },
+      { label: 'Ngữ pháp sơ – trung – cao cấp', route: { tab: 'ngu-phap', grammarLevel: 'ALL' } },
     ],
   },
   {
@@ -137,18 +134,16 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    id: 'guides',
-    label: 'Cẩm nang',
-    matchTabs: ['cam-nang'],
+    id: 'explore',
+    label: 'Khám phá',
+    matchTabs: ['cam-nang', 'du-lich', 'du-hoc', 'gioi-thieu'],
     defaultRoute: { tab: 'cam-nang', guideTab: 'but-thuan' },
-    items: GUIDE_LINKS,
-  },
-  {
-    id: 'travel-study',
-    label: 'Du lịch & Du học',
-    matchTabs: ['du-lich', 'du-hoc'],
-    defaultRoute: { tab: 'du-lich', travelTab: 'visa' },
-    items: [...TRAVEL_LINKS, ...STUDY_LINKS],
+    items: [
+      ...GUIDE_LINKS,
+      ...TRAVEL_LINKS,
+      ...STUDY_LINKS,
+      { label: 'Giới thiệu nền tảng tự học', route: { tab: 'gioi-thieu' } },
+    ],
   },
 ];
 

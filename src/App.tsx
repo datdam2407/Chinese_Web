@@ -275,6 +275,8 @@ function AppShell() {
                         navigate({ tab: 'tu-vung', vocabLevel: lvl })
                       }
                       onSpeak={handleSpeak}
+                      pinyinVisible={pinyinVisible}
+                      onTogglePinyin={handleTogglePinyin}
                     />
                   )}
                   {route.tab === 'bo-thu' && (

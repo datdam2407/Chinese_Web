@@ -11,7 +11,7 @@ interface BreadcrumbProps {
 export function Breadcrumb({ breadcrumb, onNavigate }: BreadcrumbProps) {
   return (
     <div className="bg-white border-b border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
         <nav aria-label="Đường dẫn trang" className="flex items-center gap-1.5">
           <RouteLink
             route={{ tab: 'trang-chu' }}

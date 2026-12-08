@@ -45,6 +45,7 @@ export function useLocalStorage<T>(
   useEffect(() => {
     try {
       window.localStorage.setItem(key, JSON.stringify(state));
+      window.dispatchEvent(new CustomEvent('hanngu:storage', { detail: { key } }));
     } catch {
       // Ignore storage quota or private browsing errors
     }

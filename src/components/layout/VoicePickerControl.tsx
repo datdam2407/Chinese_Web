@@ -99,7 +99,7 @@ export function VoicePickerControl() {
         aria-haspopup="dialog"
         aria-controls="voice-picker-popover"
         title="Chọn giọng đọc & tốc độ phát âm tiếng Trung"
-        className={`p-2 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+        className={`min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-1.5 border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
           open
             ? 'bg-emerald-50 text-emerald-900 border-emerald-300'
             : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-200'
@@ -110,7 +110,7 @@ export function VoicePickerControl() {
           aria-hidden="true"
         />
         <span className="hidden 2xl:inline">{activeOption.shortLabel}</span>
-        <span className="hidden sm:inline font-mono tabular-nums text-[11px] px-1.5 py-0.5 rounded bg-white border border-slate-200 text-amber-700">
+        <span className="font-mono tabular-nums text-[11px] px-1.5 py-0.5 rounded bg-white border border-slate-200 text-amber-700">
           {speedLabel}
         </span>
       </button>

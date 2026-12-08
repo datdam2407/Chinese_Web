@@ -222,12 +222,12 @@ export function AdSlot({
     );
   }
 
-  // Right Sidebar Square / Medium Rectangle (300×250) matching Design.png
+  // Right Sidebar Square / Medium Rectangle (300×250) — calm editorial frame (never steals spotlight from primary CTA)
   if (showTestPreview && variant === 'sidebar-square') {
     return (
       <aside
         aria-label="Quảng cáo"
-        className={`ad-slot-shell ad-slot-sidebar-square bg-white shadow-xs ${className}`.trim()}
+        className={`ad-slot-shell ad-slot-sidebar-square bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)] ${className}`.trim()}
       >
         <ins
           key={`${slotId}-${routeKey}`}
@@ -239,33 +239,33 @@ export function AdSlot({
           data-adtest="on"
           data-full-width-responsive="true"
         />
-        <div className="relative w-full h-full flex flex-col justify-between bg-gradient-to-br from-[#062820] via-[#0c3f32] to-[#1e293b] text-white p-5">
+        <div className="relative w-full h-full flex flex-col justify-between bg-gradient-to-b from-slate-50/90 via-white to-emerald-50/35 text-slate-800 p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-bold uppercase tracking-wider">
+            <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200/80 text-[10px] font-bold uppercase tracking-wider">
               Test Ad · 300×250
             </span>
-            <AdChoicesBadge dark />
+            <AdChoicesBadge />
           </div>
 
-          <div className="py-5 space-y-2.5 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-amber-200 chinese-text text-2xl font-bold mx-auto flex items-center justify-center">
+          <div className="py-4 space-y-2 text-center">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 chinese-text text-xl font-bold mx-auto flex items-center justify-center">
               漢
             </div>
-            <div className="text-lg font-extrabold tracking-tight leading-snug">
+            <div className="text-[15px] font-bold tracking-tight text-slate-900 leading-snug">
               {placementLabel ?? 'Quảng cáo Sidebar Vuông'}
             </div>
-            <p className="text-xs text-emerald-100/80 leading-relaxed">
-              Vị trí đầu cột phải (Medium Rectangle) tối ưu hiển thị ngay màn hình đầu tiên trên Desktop.
+            <p className="text-[11px] text-slate-500 leading-relaxed">
+              Vị trí đầu cột phải (300×250) khung dịu nhẹ, giữ 100% hiển thị và Zero-CLS mà không lấn át bài học.
             </p>
             <div className="pt-1">
-              <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold shadow-sm">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold shadow-2xs">
                 <span>Tìm hiểu ngay</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
             </div>
           </div>
 
-          <div className="pt-2.5 border-t border-white/15 flex items-center justify-between text-[10px] text-emerald-200/80 font-mono">
+          <div className="pt-2 border-t border-slate-200/70 flex items-center justify-between text-[10px] text-slate-400 font-mono">
             <span>Google AdSense</span>
             <span>Slot {slotId}</span>
           </div>
@@ -274,12 +274,12 @@ export function AdSlot({
     );
   }
 
-  // Right Sidebar Sticky Vertical Skyscraper (300×600) matching image_2.png
+  // Right Sidebar Sticky Vertical Skyscraper (300×600) — calm vertical editorial frame
   if (showTestPreview && variant === 'sidebar-skyscraper') {
     return (
       <aside
         aria-label="Quảng cáo"
-        className={`ad-slot-shell ad-slot-sidebar-skyscraper bg-white shadow-xs ${className}`.trim()}
+        className={`ad-slot-shell ad-slot-sidebar-skyscraper bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)] ${className}`.trim()}
       >
         <ins
           key={`${slotId}-${routeKey}`}
@@ -291,51 +291,51 @@ export function AdSlot({
           data-adtest="on"
           data-full-width-responsive="true"
         />
-        <div className="relative w-full h-[600px] flex flex-col justify-between bg-gradient-to-b from-emerald-900 via-[#0e4434] to-[#081c17] text-white p-5 overflow-hidden">
+        <div className="relative w-full h-[600px] flex flex-col justify-between bg-gradient-to-b from-slate-50 via-white to-emerald-50/40 text-slate-800 p-5 overflow-hidden">
           <span
             aria-hidden="true"
             lang="zh-Hans"
-            className="pointer-events-none select-none chinese-text text-[11rem] font-black text-white/[0.04] leading-none absolute -right-6 top-28"
+            className="pointer-events-none select-none chinese-text text-[10rem] font-black text-emerald-900/[0.04] leading-none absolute -right-5 top-28"
           >
             學
           </span>
 
           <div className="relative flex items-center justify-between gap-2">
-            <span className="px-2 py-0.5 rounded bg-white/15 text-emerald-100 border border-white/20 text-[10px] font-bold uppercase tracking-wider">
+            <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200/80 text-[10px] font-bold uppercase tracking-wider">
               Test Ad · 300×600
             </span>
-            <AdChoicesBadge dark />
+            <AdChoicesBadge />
           </div>
 
-          <div className="relative my-auto space-y-5 text-center">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold">
+          <div className="relative my-auto space-y-4 text-center">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Sticky Half-Page Ad</span>
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-2xl font-extrabold tracking-tight leading-tight text-white">
+              <h3 className="text-xl font-bold tracking-tight leading-snug text-slate-900">
                 {placementLabel ?? 'Quảng cáo dọc trượt theo trang'}
               </h3>
-              <p className="text-xs text-emerald-100/80 leading-relaxed">
-                Định dạng 300×600 doanh thu cao nhất trên Desktop — tự trượt theo thanh cuộn khi người học tra bảng từ vựng dài mà không che nội dung.
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Định dạng 300×600 doanh thu cao trên Desktop — tự trượt theo thanh cuộn khi tra bảng từ vựng dài mà không che nội dung chính.
               </p>
             </div>
 
-            <div className="rounded-xl bg-white/[0.07] border border-white/15 p-4 space-y-1.5 text-left text-xs text-emerald-100/90">
-              <div className="font-bold text-amber-300">Thông số vị trí:</div>
+            <div className="rounded-xl bg-slate-50/90 border border-slate-200/80 p-3.5 space-y-1.5 text-left text-xs text-slate-600">
+              <div className="font-bold text-slate-800">Thông số vị trí:</div>
               <div>• Kích thước: 300 × 600 px</div>
-              <div>• Publisher: {ADSENSE_CLIENT_ID}</div>
-              <div>• Slot ID: {slotId}</div>
+              <div className="font-mono text-[11px] truncate">• Publisher: {ADSENSE_CLIENT_ID}</div>
+              <div className="font-mono text-[11px]">• Slot ID: {slotId}</div>
             </div>
 
-            <span className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-black/20">
+            <span className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-white text-emerald-800 border border-emerald-300 font-semibold text-xs shadow-2xs">
               <span>Xem chi tiết mẫu</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
           </div>
 
-          <div className="relative pt-3 border-t border-white/10 text-center text-[10px] text-emerald-200/70">
+          <div className="relative pt-3 border-t border-slate-200/70 text-center text-[10px] text-slate-400">
             Google AdSense Test Mode · Zero-CLS
           </div>
         </div>
