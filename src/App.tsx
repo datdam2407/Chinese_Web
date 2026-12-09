@@ -28,9 +28,8 @@ import type {
   ExamItem,
   RadicalItem,
   RouteSelection,
-  TextbookItem,
 } from './types/learning';
-import { downloadExamPack, downloadTextbookSummary } from './utils/download';
+import { downloadExamPack } from './utils/download';
 import { lazyWithRetry } from './utils/lazyWithRetry';
 import {
   getBreadcrumbInfo,
@@ -240,18 +239,6 @@ function AppShell() {
     [showToast]
   );
 
-  const handleDownloadTextbook = useCallback(
-    (book: TextbookItem) => {
-      const ok = downloadTextbookSummary(book);
-      showToast(
-        ok
-          ? `Đã tải xuống đề cương giáo trình: "${book.title}"`
-          : 'Không thể tải tệp xuống trên trình duyệt này.'
-      );
-    },
-    [showToast]
-  );
-
   const handleCloseExam = useCallback(() => setSelectedExam(null), []);
   const handleCloseRadical = useCallback(() => setSelectedRadical(null), []);
   const handleCloseVignette = useCallback(() => setVignetteOpen(false), []);
@@ -346,7 +333,6 @@ function AppShell() {
                         navigate({ tab: 'giao-trinh', textbookId: id })
                       }
                       onSpeak={handleSpeak}
-                      onDownloadSummary={handleDownloadTextbook}
                       onNavigate={navigate}
                     />
                   )}
